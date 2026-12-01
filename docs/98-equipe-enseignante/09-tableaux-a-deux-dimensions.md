@@ -45,7 +45,7 @@ passé à une fonction n'est pas copié.
 | Quoi                              | Détail                                                                                                                                                                                                   |
 | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Imprimer les cartes               | [Le PDF des cartes](materiel/09-grilles-cartes.pdf), 49 pages, **en couleur**, recto seul. Les cartes Code et Sortie sont en paysage, Diagramme et Grille en portrait                                    |
-| Imprimer les questionnaires       | [Le questionnaire 09](../00-organisation/questionnaire-09.pdf), 5 pages, un par personne, recto verso. Aussi en [grand format](../00-organisation/questionnaire-09-verdana-16.pdf) (Verdana 16, 8 pages) |
+| Imprimer les questionnaires       | [Le questionnaire 09](../00-organisation/questionnaire-09.pdf), 4 pages, un par personne, recto verso. Aussi en [grand format](../00-organisation/questionnaire-09-verdana-16.pdf) (Verdana 16, 7 pages) |
 | Ramasser les questionnaires 08    | Au début de la séance. Ils reviennent annotés en séance 10                                                                                                                                               |
 | Exécuter l'étape 2 du code secret | Les trois solutions de la page, et la version avec l'essai compté trop tôt, pour montrer le message à deux lignes `at`                                                                                   |
 | Préparer la solution de l'étape 1 | Pour la reprise de 01:45 : la solution de la partie 3 de l'étape 1, prête à projeter                                                                                                                     |
@@ -147,6 +147,10 @@ copié : les deux noms désignent le même tableau"_ suffit pour cette séance.
   à _Réparer_.
 - Pour le programme E, demander _"pourquoi la première moyenne est-elle juste
   ?"_. C'est ce qui rend le bug facile à manquer.
+- Le programme F reprend la question de la grille carrée, d'abord posée dans le
+  questionnaire 09 et devenue exercice pour garder le questionnaire à trois
+  questions de raisonnement. Les personnes qui n'ont pas le temps le font à la
+  maison ; il n'est pas corrigé en classe.
 - La partie _Écrire une fonction_ se termine à la maison si nécessaire.
 
 ## Reprise de l'étape 1
@@ -204,15 +208,14 @@ justesse.
 | :------- | :---------------------------------------------------------------------------------------- | :-------------------------------------- |
 | 1        | Le tableau de comptage refait, chiffre par chiffre (réponse : 1 bien placé, 2 mal placés) | Les deux nombres seuls                  |
 | 2        | La ligne 0 qui reste à `0 0 0 0`, l'essai de retard, et la ligne 10 qui n'existe pas      | _"Ça plante"_                           |
-| 3        | L'idée que le tableau n'est pas copié, opposée à la note copiée de la séance 05           | Une définition de `void` recopiée       |
-| 4        | La quatrième note jamais additionnée, et une grille carrée pour l'erreur invisible        | _"Ça marche quand même"_                |
-| 5        | Une fonction nommée, et une façon de la tester seule, même imaginée après coup            | _"Tout était facile"_ sans rien d'autre |
-| 6        | Les cases cochées, et une description si une partie ne marche pas                         | Rien                                    |
-| 7        | Une question qu'on pourrait poser en classe                                               | _"Rien"_                                |
-| 8        | Une réponse, même _"aucune"_                                                              | Vide                                    |
+| 3        | L'idée que le tableau n'est pas copié, contrairement à un `int` ou un `double`            | Une définition de `void` recopiée       |
+| 4        | Une fonction nommée, et une façon de la tester seule, même imaginée après coup            | _"Tout était facile"_ sans rien d'autre |
+| 5        | Les cases cochées, et une description si une partie ne marche pas                         | Rien                                    |
+| 6        | Une question qu'on pourrait poser en classe                                               | _"Rien"_                                |
+| 7        | Une réponse, même _"aucune"_                                                              | Vide                                    |
 
 Annoter brièvement, rendre les feuilles en séance 11. Relever deux ou trois
-réponses à la question 7, anonymisées, et y répondre en début de séance 10.
+réponses à la question 6, anonymisées, et y répondre en début de séance 10.
 
 ## Si la séance déborde
 
