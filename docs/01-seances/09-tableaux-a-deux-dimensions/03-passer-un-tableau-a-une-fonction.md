@@ -79,6 +79,8 @@ Personne 2 : 4.0
 Personne 3 : 4.5
 ```
 
+Dans l'onglet _Après_ :
+
 - **Ligne 2, `double[] values`** : la fonction reçoit un tableau de `double`. Sa
   taille n'est pas écrite : `values.length` la donne, ligne 4. La même fonction
   marche pour quatre notes comme pour trente.
