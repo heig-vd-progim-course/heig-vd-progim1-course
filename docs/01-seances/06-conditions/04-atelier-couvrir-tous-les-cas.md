@@ -145,7 +145,7 @@ ensuite. Écrivez d'abord le tableau de tests, puis exécutez.
 
 ```java title="Main.java" linenums="1"
 public class Main {
-    public static int ticketPrice(int age) {
+    public static int computeTicketPrice(int age) {
         if (age < 16) {
             return 10;
         } else if (age < 6) {
@@ -156,9 +156,9 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        System.out.println(ticketPrice(4));
-        System.out.println(ticketPrice(10));
-        System.out.println(ticketPrice(30));
+        System.out.println(computeTicketPrice(4));
+        System.out.println(computeTicketPrice(10));
+        System.out.println(computeTicketPrice(30));
     }
 }
 ```
@@ -220,7 +220,7 @@ public class Main {
 
     ```java title="Main.java" linenums="1" hl_lines="3-6"
     public class Main {
-        public static int ticketPrice(int age) {
+        public static int computeTicketPrice(int age) {
             if (age < 6) {
                 return 0;
             } else if (age < 16) {
@@ -231,9 +231,9 @@ public class Main {
         }
 
         public static void main(String[] args) {
-            System.out.println(ticketPrice(4));
-            System.out.println(ticketPrice(10));
-            System.out.println(ticketPrice(30));
+            System.out.println(computeTicketPrice(4));
+            System.out.println(computeTicketPrice(10));
+            System.out.println(computeTicketPrice(30));
         }
     }
     ```
@@ -319,7 +319,7 @@ public class Main {
 Pour chaque fonction : signature, tableau de tests écrit à la main, corps,
 appels de test dans `main`.
 
-1. **Le prix du billet, complet.** `ticketPrice` : gratuit avant 6 ans, 10
+1. **Le prix du billet, complet.** `computeTicketPrice` : gratuit avant 6 ans, 10
    francs avant 16 ans, 15 francs dès 65 ans, 20 francs sinon. Testez 4, 6,
    15, 16 et 70.
 2. **Le week-end.** `isWeekend`, qui reçoit un numéro de jour, 1 pour lundi à 7
@@ -337,7 +337,7 @@ appels de test dans `main`.
             return (((year % 4) == 0) && ((year % 100) != 0)) || ((year % 400) == 0);
         }
 
-        public static int ticketPrice(int age) {
+        public static int computeTicketPrice(int age) {
             if (age < 6) {
                 return 0;
             } else if (age < 16) {
@@ -358,11 +358,11 @@ appels de test dans `main`.
             System.out.println(isLeapYear(2023));
             System.out.println(isLeapYear(1900));
             System.out.println(isLeapYear(2000));
-            System.out.println(ticketPrice(4));
-            System.out.println(ticketPrice(6));
-            System.out.println(ticketPrice(15));
-            System.out.println(ticketPrice(16));
-            System.out.println(ticketPrice(70));
+            System.out.println(computeTicketPrice(4));
+            System.out.println(computeTicketPrice(6));
+            System.out.println(computeTicketPrice(15));
+            System.out.println(computeTicketPrice(16));
+            System.out.println(computeTicketPrice(70));
             System.out.println(isWeekend(5));
             System.out.println(isWeekend(6));
         }
@@ -721,7 +721,7 @@ un seul `printf`.
 ### Étape 2 - Réécrire avec `switch`
 
 1. Réécrivez `isWeekend` avec un `switch` qui rend un `boolean`.
-2. Écrivez `daysInMonth`, qui reçoit un numéro de mois et une année, et rend le
+2. Écrivez `getDaysInMonth`, qui reçoit un numéro de mois et une année, et rend le
    nombre de jours du mois. Février a 29 jours les années bissextiles : servez
    vous d'`isLeapYear` et de l'opérateur ternaire. Rendez 0 pour un mois qui
    n'existe pas.
@@ -736,7 +736,7 @@ Testez février 2024, février 2026, avril 2026 et le mois 13.
             return (((year % 4) == 0) && ((year % 100) != 0)) || ((year % 400) == 0);
         }
 
-        public static int daysInMonth(int month, int year) {
+        public static int getDaysInMonth(int month, int year) {
             return switch (month) {
                 case 1, 3, 5, 7, 8, 10, 12 -> 31;
                 case 4, 6, 9, 11 -> 30;
@@ -753,10 +753,10 @@ Testez février 2024, février 2026, avril 2026 et le mois 13.
         }
 
         public static void main(String[] args) {
-            System.out.println(daysInMonth(2, 2024));
-            System.out.println(daysInMonth(2, 2026));
-            System.out.println(daysInMonth(4, 2026));
-            System.out.println(daysInMonth(13, 2026));
+            System.out.println(getDaysInMonth(2, 2024));
+            System.out.println(getDaysInMonth(2, 2026));
+            System.out.println(getDaysInMonth(4, 2026));
+            System.out.println(getDaysInMonth(13, 2026));
             System.out.println(isWeekend(5));
             System.out.println(isWeekend(7));
         }
@@ -783,7 +783,7 @@ Ce programme ne compile pas. Lisez le message, puis corrigez-le en ajoutant
 
 ```java title="Main.java" linenums="1"
 public class Main {
-    public static String dayName(int day) {
+    public static String getDayName(int day) {
         return switch (day) {
             case 1 -> "lundi";
             case 2 -> "mardi";
@@ -796,7 +796,7 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        System.out.println(dayName(6));
+        System.out.println(getDayName(6));
     }
 }
 ```

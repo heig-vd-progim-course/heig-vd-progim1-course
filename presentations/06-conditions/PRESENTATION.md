@@ -514,7 +514,7 @@ Le résultat est un `int`, pas le `boolean` de la condition.
 
 ```java
 public class Main {
-    public static String dayName(int day) {
+    public static String getDayName(int day) {
         return switch (day) {
             case 1 -> "lundi";
             case 2 -> "mardi";
@@ -532,9 +532,9 @@ public class Main {
 
 ```java
     public static void main(String[] args) {
-        System.out.println(dayName(1));
-        System.out.println(dayName(5));
-        System.out.println(dayName(9));
+        System.out.println(getDayName(1));
+        System.out.println(getDayName(5));
+        System.out.println(getDayName(9));
     }
 }
 ```
@@ -609,7 +609,7 @@ Pour laquelle un `switch` est-il le bon choix ?
 
 A. `describe(double average)`, l'appréciation d'une moyenne
 
-B. `ticketPrice(int age)`, gratuit avant 6 ans, 10 francs avant 16
+B. `computeTicketPrice(int age)`, gratuit avant 6 ans, 10 francs avant 16
 
 C. `monthName(int month)`, _"janvier"_ pour 1, _"février"_ pour 2...
 
@@ -641,7 +641,7 @@ Dans le doute, `if` et `else` marchent toujours.
 
 Le verdict du fil rouge avec le ternaire.
 
-`isWeekend` et `daysInMonth` avec `switch`.
+`isWeekend` et `getDaysInMonth` avec `switch`.
 
 Le jour oublié.
 

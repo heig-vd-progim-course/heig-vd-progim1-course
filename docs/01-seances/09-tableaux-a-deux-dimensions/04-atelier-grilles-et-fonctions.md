@@ -259,12 +259,13 @@ le nombre total de notes suffisantes du groupe, 9. Elle peut appeler
 
 ## Discussion
 
-- Dans les programmes D et E, lequel des deux bugs est le plus dangereux ?
-  Celui qui s'arrête, ou celui qui donne un résultat ?
+- Dans les programmes D et E, lequel des deux bugs est le plus dangereux ? Celui
+  qui s'arrête, ou celui qui donne un résultat ?
 - `countPassed` ne voit qu'une ligne. Qu'est-ce que cela change pour la tester ?
 
 <!-- URLs -->
 
 [licence]:
 	https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md
-[compter]: ../08-tableaux-et-lancement-du-mini-projet/03-parcourir-pour-calculer.md#compter
+[compter]:
+	../08-tableaux-et-lancement-du-mini-projet/03-parcourir-pour-calculer.md#compter

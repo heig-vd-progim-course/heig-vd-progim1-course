@@ -12,7 +12,8 @@ Ce travail est sous licence [CC BY-SA 4.0][licence].
   [Lien vers le PDF](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/presentations/09-tableaux-a-deux-dimensions/09-tableaux-a-deux-dimensions-presentation.pdf)
 - Théorie : [Des lignes et des colonnes](01-des-lignes-et-des-colonnes.md)
 - Activité : [Des grilles en quatuor](02-activite-des-grilles-en-quatuor.md)
-- Théorie : [Passer un tableau à une fonction](03-passer-un-tableau-a-une-fonction.md)
+- Théorie :
+  [Passer un tableau à une fonction](03-passer-un-tableau-a-une-fonction.md)
 - Atelier : [Grilles et fonctions](04-atelier-grilles-et-fonctions.md)
 - Mini-projet : [Code secret - Étape 2](05-code-secret-etape-2.md)
 - Questionnaire à rendre en séance 10 :
@@ -46,18 +47,18 @@ personnes, et une partie compte plusieurs essais : il faut ranger des valeurs en
 Quatre périodes de 45 minutes, soit 180 minutes d'enseignement, plus 30 minutes
 de pause.
 
-| Temps       |  Durée | Contenu                                                                                                       |
-| :---------- | -----: | :------------------------------------------------------------------------------------------------------------ |
+| Temps       |  Durée | Contenu                                                                                                                          |
+| :---------- | -----: | :------------------------------------------------------------------------------------------------------------------------------- |
 | 00:00-00:10 | 10 min | [Rappel de la séance 08 : les notes de tout un groupe](01-des-lignes-et-des-colonnes.md#le-probleme-les-notes-de-tout-un-groupe) |
-| 00:10-00:40 | 30 min | [Théorie - Des lignes et des colonnes](01-des-lignes-et-des-colonnes.md)                                      |
-| 00:40-01:00 | 20 min | [Activité - Des grilles en quatuor](02-activite-des-grilles-en-quatuor.md)                                    |
-| 01:00-01:15 | 15 min | [Théorie - Passer un tableau à une fonction](03-passer-un-tableau-a-une-fonction.md)                          |
-| 01:15-01:30 | 15 min | Pause                                                                                                         |
-| 01:30-01:45 | 15 min | [Atelier - Grilles et fonctions](04-atelier-grilles-et-fonctions.md)                                          |
-| 01:45-02:00 | 15 min | Reprise de l'étape 1 du code secret : la solution, et les questions du questionnaire 08                       |
-| 02:00-02:15 | 15 min | Pause                                                                                                         |
-| 02:15-03:20 | 65 min | [Mini-projet - Code secret, étape 2](05-code-secret-etape-2.md)                                               |
-| 03:20-03:30 | 10 min | Bilan de l'étape 2, distribution du questionnaire 09                                                          |
+| 00:10-00:40 | 30 min | [Théorie - Des lignes et des colonnes](01-des-lignes-et-des-colonnes.md)                                                         |
+| 00:40-01:00 | 20 min | [Activité - Des grilles en quatuor](02-activite-des-grilles-en-quatuor.md)                                                       |
+| 01:00-01:15 | 15 min | [Théorie - Passer un tableau à une fonction](03-passer-un-tableau-a-une-fonction.md)                                             |
+| 01:15-01:30 | 15 min | Pause                                                                                                                            |
+| 01:30-01:45 | 15 min | [Atelier - Grilles et fonctions](04-atelier-grilles-et-fonctions.md)                                                             |
+| 01:45-02:00 | 15 min | Reprise de l'étape 1 du code secret : la solution, et les questions du questionnaire 08                                          |
+| 02:00-02:15 | 15 min | Pause                                                                                                                            |
+| 02:15-03:20 | 65 min | [Mini-projet - Code secret, étape 2](05-code-secret-etape-2.md)                                                                  |
+| 03:20-03:30 | 10 min | Bilan de l'étape 2, distribution du questionnaire 09                                                                             |
 
 ### Note sur la gestion du temps
 

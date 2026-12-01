@@ -154,7 +154,7 @@ dimanche :
 
     ```java title="Main.java" linenums="1" hl_lines="3-19"
     public class Main {
-        public static String dayName(int day) {
+        public static String getDayName(int day) {
             if (day == 1) {
                 return "lundi";
             } else if (day == 2) {
@@ -175,9 +175,9 @@ dimanche :
         }
 
         public static void main(String[] args) {
-            System.out.println(dayName(1));
-            System.out.println(dayName(5));
-            System.out.println(dayName(9));
+            System.out.println(getDayName(1));
+            System.out.println(getDayName(5));
+            System.out.println(getDayName(9));
         }
     }
     ```
@@ -186,7 +186,7 @@ dimanche :
 
     ```java title="Main.java" linenums="1" hl_lines="3-12"
     public class Main {
-        public static String dayName(int day) {
+        public static String getDayName(int day) {
             return switch (day) {
                 case 1 -> "lundi";
                 case 2 -> "mardi";
@@ -200,9 +200,9 @@ dimanche :
         }
 
         public static void main(String[] args) {
-            System.out.println(dayName(1));
-            System.out.println(dayName(5));
-            System.out.println(dayName(9));
+            System.out.println(getDayName(1));
+            System.out.println(getDayName(5));
+            System.out.println(getDayName(9));
         }
     }
     ```
@@ -233,7 +233,7 @@ Un `case` peut accepter plusieurs valeurs, séparées par des virgules :
 
 ```java title="Main.java" linenums="1" hl_lines="3-8"
 public class Main {
-    public static int daysInMonth(int month) {
+    public static int getDaysInMonth(int month) {
         return switch (month) {
             case 1, 3, 5, 7, 8, 10, 12 -> 31;
             case 4, 6, 9, 11 -> 30;
@@ -243,10 +243,10 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        System.out.println(daysInMonth(1));
-        System.out.println(daysInMonth(4));
-        System.out.println(daysInMonth(2));
-        System.out.println(daysInMonth(13));
+        System.out.println(getDaysInMonth(1));
+        System.out.println(getDaysInMonth(4));
+        System.out.println(getDaysInMonth(2));
+        System.out.println(getDaysInMonth(13));
     }
 }
 ```
@@ -268,7 +268,7 @@ l'atelier.
 
 ```java title="Main.java" linenums="1" hl_lines="3"
 public class Main {
-    public static String dayName(int day) {
+    public static String getDayName(int day) {
         return switch (day) {
             case 1 -> "lundi";
             case 2 -> "mardi";
@@ -281,7 +281,7 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        System.out.println(dayName(1));
+        System.out.println(getDayName(1));
     }
 }
 ```
@@ -422,7 +422,7 @@ idée : on a vu qu'on ne compare pas deux `double` avec `==`.
 Pour laquelle de ces fonctions un `switch` est-il le bon choix ?
 
 - [ ] `describe(double average)`, qui rend l'appréciation d'une moyenne
-- [ ] `ticketPrice(int age)`, gratuit avant 6 ans, 10 francs avant 16 ans
+- [ ] `computeTicketPrice(int age)`, gratuit avant 6 ans, 10 francs avant 16 ans
 - [x] `monthName(int month)`, qui rend _"janvier"_ pour 1, _"février"_ pour 2...
 - [ ] `isValidGrade(double grade)`, entre 1 et 6
 

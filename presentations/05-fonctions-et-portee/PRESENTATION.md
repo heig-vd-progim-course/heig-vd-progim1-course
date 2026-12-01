@@ -341,14 +341,14 @@ Fonction ou **méthode** ? En Java, officiellement : méthode.
 
 ```java
 public class Main {
-    public static double walkingMinutes(double distanceKm,
+    public static double computeWalkingMinutes(double distanceKm,
                                         double speedKmh) {
         return (distanceKm / speedKmh) * 60;
     }
 
     public static void main(String[] args) {
-        System.out.println(walkingMinutes(10, 5));
-        System.out.println(walkingMinutes(5, 10));
+        System.out.println(computeWalkingMinutes(10, 5));
+        System.out.println(computeWalkingMinutes(5, 10));
     }
 }
 ```
@@ -376,9 +376,9 @@ Mauvais type, `roundToTenth("Virginie")` :
 
 `error: incompatible types: String cannot be converted to double`
 
-Mauvais nombre, `walkingMinutes(10)` :
+Mauvais nombre, `computeWalkingMinutes(10)` :
 
-`error: method walkingMinutes in class Main cannot be applied to given types;`
+`error: method computeWalkingMinutes in class Main cannot be applied to given types;`
 
 Messages complets dans le support.
 

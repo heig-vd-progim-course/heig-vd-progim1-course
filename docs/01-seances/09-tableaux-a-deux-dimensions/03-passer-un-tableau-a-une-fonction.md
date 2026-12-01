@@ -146,10 +146,10 @@ La raison : à l'appel, ligne 13, Java ne copie pas le tableau. Le paramètre
 `values` et la variable `grades` désignent **le même tableau**. Quand la
 fonction écrit dans `values[i]`, ligne 6, elle écrit dans les cases de `grades`.
 
-| Ce qu'on passe            | À l'appel, Java copie... | Une modification dans la fonction... |
-| :------------------------ | :----------------------- | :----------------------------------- |
-| Un `int`, un `double`...  | la valeur                | ne change rien dans `main`           |
-| Un tableau, une grille    | rien : c'est le même     | change les cases vues par `main`     |
+| Ce qu'on passe           | À l'appel, Java copie... | Une modification dans la fonction... |
+| :----------------------- | :----------------------- | :----------------------------------- |
+| Un `int`, un `double`... | la valeur                | ne change rien dans `main`           |
+| Un tableau, une grille   | rien : c'est le même     | change les cases vues par `main`     |
 
 C'est utile : le code secret s'en sert pour ranger un essai dans l'historique,
 sans rien rendre. C'est aussi un piège : une fonction qui écrit dans un tableau
@@ -160,8 +160,8 @@ prévenir. Une fonction qui ne doit que lire un tableau ne fait que le lire.
 
 Une fonction `public static void clear(int[] values)` met chaque case de
 `values` à 0. Dans `main`, on écrit `int[] scores = {7, 3, 9};`, puis
-`clear(scores);`, puis `System.out.println(scores[0]);`. Qu'affiche le
-programme ?
+`clear(scores);`, puis `System.out.println(scores[0]);`. Qu'affiche le programme
+?
 
 - [x] `0`
 - [ ] `7`
@@ -182,12 +182,12 @@ primitifs.
 
 ## Résumé
 
-| Écriture                                   | Ce qu'elle dit                                |
-| :----------------------------------------- | :-------------------------------------------- |
-| `double computeAverage(double[] values)`   | La fonction reçoit un tableau                 |
-| `double[] computeAverages(double[][] g)`   | Elle reçoit une grille et rend un tableau     |
-| `computeAverage(grades[i])`                | Une ligne de la grille passée en argument     |
-| `void addBonus(double[] values, ...)`      | Elle modifie le tableau reçu, sans rien rendre |
+| Écriture                                 | Ce qu'elle dit                                 |
+| :--------------------------------------- | :--------------------------------------------- |
+| `double computeAverage(double[] values)` | La fonction reçoit un tableau                  |
+| `double[] computeAverages(double[][] g)` | Elle reçoit une grille et rend un tableau      |
+| `computeAverage(grades[i])`              | Une ligne de la grille passée en argument      |
+| `void addBonus(double[] values, ...)`    | Elle modifie le tableau reçu, sans rien rendre |
 
 - La taille d'un tableau reçu ne s'écrit pas dans le paramètre : `length` la
   donne.

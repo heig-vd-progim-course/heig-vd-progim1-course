@@ -322,7 +322,7 @@ Les trois questions du support. Ce qu'il faut faire émerger :
 
 ## Pendant le second atelier
 
-- **Le bug 1 (`ticketPrice`)** demande d'écrire le tableau de tests avant
+- **Le bug 1 (`computeTicketPrice`)** demande d'écrire le tableau de tests avant
   d'exécuter. Ceux qui exécutent d'abord ne voient pas le problème : 10 francs
   pour 4 ans _"paraît possible"_.
 - **Le bug 2 (`||`)** : demander une valeur pour laquelle la condition est
@@ -340,7 +340,7 @@ L'objectif est qu'ils sachent **lire** ces deux formes et choisir.
 
 - **Le ternaire** : partir du `verdict` du fil rouge, la version avec
   `if` et `else` à gauche, la version ternaire à droite.
-- **Le `switch`** : partir de la suite de `else if` de `dayName`, qui est
+- **Le `switch`** : partir de la suite de `else if` de `getDayName`, qui est
   longue et répétitive exprès.
 - **Le `String` et `==`** : faire voter avant d'exécuter. La quasi-totalité de
   la salle pense que `choice == "a"` marche. Ne pas expliquer pourquoi : _"en

@@ -416,9 +416,14 @@ PDF sont **versionnés**, et se régénèrent à chaque modification d'une sourc
   l'exemple. La concaténation de texte (`"a" + b + "c"`) n'est pas concernée.
   Règle en vigueur à partir de la séance 05.
 - **Des valeurs calculables de tête.** Choisir des arguments qui donnent des
-  résultats ronds, vérifiables sans calculatrice (`walkingMinutes(10, 5)`
+  résultats ronds, vérifiables sans calculatrice (`computeWalkingMinutes(10, 5)`
   donne 120), sauf quand l'exemple porte précisément sur un résultat
   surprenant (virgule flottante, division entière).
+- **Une fonction commence par un verbe anglais.** Une fonction fait une
+  action : son nom le dit. `computeAverage`, `readGuess`, `printHistory`,
+  `getDayName`, `convertToFahrenheit`, et non `average` ou `dayName`. Les
+  prédicats qui rendent un `boolean` commencent par `is`, `has` ou `can` :
+  `isValidGrade`, `hasPassed`, `canVote`. Une variable, elle, porte un nom.
 
 ### Toujours le fichier entier (à partir de la séance 05)
 
@@ -470,7 +475,7 @@ qui précède.
 |      — | Évaluation écrite (50 %), entre les séances 06 et 07       |
 |     07 | Boucles                                                    |
 |     08 | Tableaux à une dimension, `Arrays.toString`, `String[] args`. Lancement du mini-projet |
-|     09 | Tableaux à deux dimensions, tableau en paramètre de fonction |
+|     09 | Tableaux à deux dimensions, tableau en paramètre de fonction, `System.out.print` |
 |     10 | Exceptions                                                 |
 |     11 | Hasard et tri                                              |
 |     12 | Git, rendu du mini-projet, bilan du cours                  |

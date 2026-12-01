@@ -152,7 +152,7 @@ fonction"_.
 ### Ce qu'il faut faire
 
 - **Faire prédire.** Avant chaque sortie, demander à la salle ce qui va
-  s'afficher. Surtout pour `walkingMinutes(5, 3)` et pour la valeur rendue
+  s'afficher. Surtout pour `computeWalkingMinutes(5, 3)` et pour la valeur rendue
   ignorée (`Moyenne : 3.9499999999999997`).
 - **Dérouler l'exécution à voix haute, avec les numéros de ligne.** _"Ligne 12,
   `main` se met en pause. Ligne 3, `value` vaut 3.95. Ligne 4, on rend 4.0.
@@ -182,7 +182,7 @@ fonction"_.
 Une démonstration en quatre étapes, enregistrée le 2 novembre 2026 et publiée
 sans son dans
 [Live coding - L'ordre des arguments](../01-seances/05-fonctions-et-portee/03-live-coding-ordre-des-arguments.md).
-Elle part de `walkingMinutes(10, 5)` et `walkingMinutes(5, 10)`, et réécrit le
+Elle part de `computeWalkingMinutes(10, 5)` et `computeWalkingMinutes(5, 10)`, et réécrit le
 programme sans jamais changer l'affichage (`120.0` puis `30.0`) :
 
 1. les valeurs écrites dans l'appel ;
@@ -190,7 +190,7 @@ programme sans jamais changer l'affichage (`120.0` puis `30.0`) :
 3. les arguments rangés dans `coucou` et `velo`, des noms qui ne veulent rien
    dire ;
 4. ces variables renommées `distanceKm` et `speedKmh`, comme les paramètres,
-   avec `walkingMinutes(speedKmh, distanceKm)` qui donne toujours `30.0`.
+   avec `computeWalkingMinutes(speedKmh, distanceKm)` qui donne toujours `30.0`.
 
 Ce qu'il faut faire émerger : chaque étape est équivalente à la précédente, et
 seule la position de l'argument décide du paramètre qui le reçoit. L'étape 4

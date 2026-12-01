@@ -303,7 +303,7 @@ chaque tour de la boucle `i`, la boucle `j` fait tous ses tours :
 |   0 |   1 |            6.0 |                 11.0 |
 |   0 |   2 |            4.0 |                 15.0 |
 |   0 |   3 |            5.0 |                 20.0 |
-|   0 |     |                |   on affiche 20.0 / 4 |
+|   0 |     |                |  on affiche 20.0 / 4 |
 |   1 |   0 |            4.0 |                  4.0 |
 |   1 | ... |            ... |                  ... |
 
@@ -378,8 +378,8 @@ de huit sièges. Que vaut `seats[0].length` ?
 
 `seats[0]` est la rangée 0, un tableau de huit sièges. `seats.length` vaut 5, le
 nombre de rangées. Ce n'est pas 40 : une grille ne connaît pas son nombre total
-de cases, il faut le calculer. Et `0` est la valeur de chaque case, pas
-une taille.
+de cases, il faut le calculer. Et `0` est la valeur de chaque case, pas une
+taille.
 
 </div>
 
@@ -450,9 +450,9 @@ public class Main {
 ```
 
 ```text
-1 2 3 4 
-2 4 6 8 
-3 6 9 12 
+1 2 3 4
+2 4 6 8
+3 6 9 12
 ```
 
 - **Ligne 3, `new int[3][4]`** crée trois lignes de quatre cases, toutes à `0`.
@@ -468,15 +468,15 @@ une colonne par chiffre.
 
 ## Résumé
 
-| Écriture                           | Ce qu'elle fait                                     |
-| :--------------------------------- | :-------------------------------------------------- |
-| `double[][] grades = {{...}, ...};` | Crée une grille avec ses valeurs, ligne par ligne  |
-| `int[][] table = new int[3][4];`   | Crée 3 lignes de 4 cases, remplies de `0`           |
-| `grades[i][j]`                     | La case de la ligne `i`, colonne `j`                |
-| `grades[i]`                        | La ligne `i` entière, un tableau à une dimension    |
-| `grades.length`                    | Le nombre de lignes                                 |
-| `grades[i].length`                 | Le nombre de colonnes de la ligne `i`               |
-| `System.out.print(...)`            | Affiche sans passer à la ligne                      |
+| Écriture                            | Ce qu'elle fait                                   |
+| :---------------------------------- | :------------------------------------------------ |
+| `double[][] grades = {{...}, ...};` | Crée une grille avec ses valeurs, ligne par ligne |
+| `int[][] table = new int[3][4];`    | Crée 3 lignes de 4 cases, remplies de `0`         |
+| `grades[i][j]`                      | La case de la ligne `i`, colonne `j`              |
+| `grades[i]`                         | La ligne `i` entière, un tableau à une dimension  |
+| `grades.length`                     | Le nombre de lignes                               |
+| `grades[i].length`                  | Le nombre de colonnes de la ligne `i`             |
+| `System.out.print(...)`             | Affiche sans passer à la ligne                    |
 
 - La ligne d'abord, la colonne ensuite, toujours.
 - Deux boucles imbriquées : `i` à l'extérieur pour les lignes, `j` à l'intérieur
