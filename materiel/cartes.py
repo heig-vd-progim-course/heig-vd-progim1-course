@@ -38,6 +38,7 @@ KINDS = {
     "output": ("Sortie", BAND_OUTPUT),
     "diagram": ("Diagramme", BAND_DIAGRAM),
     "array": ("Tableau", BAND_ARRAY),
+    "grid": ("Grille", BAND_ARRAY),
 }
 
 KEYWORDS = {
@@ -186,6 +187,56 @@ def array_steps_body(name, steps, note=None, marks=None, icons=None):
 </div>"""
 
 
+def grid_steps_body(name, steps, marks=None, icons=None):
+    """Toutes les étapes par lesquelles une grille passe, une petite grille par
+    étape, sur une page en portrait.
+
+    `steps` est une liste de couples (étiquette, lignes), `lignes` étant une
+    liste de listes. `marks` est une liste parallèle, un dict
+    {(ligne, colonne): 'read' | 'write' | 'both'} par étape, pour colorer une
+    case et y poser une icône, comme `array_steps_body`. Jusqu'à trois étapes,
+    les grilles sont grandes et en une colonne ; au-delà, plus petites et en
+    deux colonnes, lues de gauche à droite puis de haut en bas.
+    """
+    marks = marks if marks is not None else [{}] * len(steps)
+    count = len(steps)
+    layout = "grid-steps-big" if count <= 3 else ("grid-steps-medium" if count == 4 else "grid-steps-small")
+    column_count = len(steps[0][1][0])
+
+    def cell(value, mark):
+        if mark is None:
+            return f"<td>{html.escape(str(value))}</td>"
+        parts = []
+        if mark in ("read", "both"):
+            parts.append(f'<span class="cell-icon icon-read">{icons["read"]}</span>')
+        if mark in ("write", "both"):
+            parts.append(f'<span class="cell-icon icon-write">{icons["write"]}</span>')
+        stacked = " cell-icons-stacked" if mark == "both" else ""
+        return (f'<td class="cell-{mark}"><span class="cell-icons{stacked}">{"".join(parts)}</span>'
+                f"{html.escape(str(value))}</td>")
+
+    blocks = []
+    for (label, rows), step_marks in zip(steps, marks):
+        head = "<tr class=\"indices\"><th></th>" + "".join(f"<th>{j}</th>" for j in range(column_count)) + "</tr>"
+        body = "".join(
+            f'<tr><th class="row-index">{i}</th>'
+            + "".join(cell(v, step_marks.get((i, j))) for j, v in enumerate(row))
+            + "</tr>"
+            for i, row in enumerate(rows)
+        )
+        blocks.append(f'<figure class="grid-step"><figcaption>{html.escape(label)}</figcaption>'
+                      f'<table class="array grid">{head}{body}</table></figure>')
+    return f"""<div class="grid-steps {layout}">
+  <p class="grid-name"><code>{html.escape(name)}</code></p>
+  <div class="grid-step-list">{"".join(blocks)}</div>
+</div>"""
+
+
+def one_per_page_portrait(cards):
+    """Une carte par page, en A4 portrait : pour ce qui est plus haut que large."""
+    return [f'<div class="page portrait">{card_html}</div>' for card_html in cards]
+
+
 def one_per_page(cards):
     """Une carte par page, en A4 paysage : grande, lisible du fond de la salle."""
     return [f'<div class="page landscape">{card_html}</div>' for card_html in cards]
@@ -304,6 +355,10 @@ pre {{ font-family: "DejaVu Sans Mono", "JetBrains Mono", monospace; margin: 0; 
 .landscape > .card .statement {{ font-size: 46pt; }}
 .landscape > .card .code {{ font-size: 32pt; }}
 .landscape > .card .console {{ font-size: 40pt; padding: 6mm 24mm; min-width: 100mm; min-height: 40mm; }}
+.portrait > .card {{ width: 210mm; height: 297mm; border-bottom: none; }}
+.portrait > .card header {{ font-size: 26pt; padding: 5mm 12mm; }}
+.portrait > .card footer {{ font-size: 10pt; right: 8mm; bottom: 6mm; }}
+.portrait > .card .card-body {{ padding: 8mm 12mm; }}
 .solutions {{ padding: 14mm 14mm; font-size: 9.5pt; }}
 .solutions h1 {{ font-size: 15pt; margin: 0 0 3mm; }}
 .solutions p {{ margin: 0 0 3mm; }}
