@@ -18,6 +18,8 @@ math: mathjax
 
 # Boucles
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 07](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!--
 _class: lead
 _paginate: false
@@ -34,12 +36,16 @@ _paginate: false
 
 ## _Retrouvez plus de détails dans le support de cours_
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 07](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 _Cette présentation est un résumé du support de cours. Pour plus de détails,
 consultez le [support de cours][cours]._
 
 ## Les boucles sont à l'évaluation finale
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 07](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 
@@ -50,6 +56,8 @@ séance 08.
 
 ## La séance précédente : les conditions
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 06](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - Le **losange** devient `if` et `else` : exactement un des deux blocs
   s'exécute.
 - Une condition vaut `true` ou `false`. `=` range, `==` compare.
@@ -58,6 +66,8 @@ séance 08.
 - `switch` pour des valeurs exactes, le ternaire pour choisir une valeur.
 
 ## Le fil rouge, à la fin de la séance 06
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 06](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 
@@ -68,6 +78,8 @@ Il traite **trois** personnes de **deux** notes, pas une de plus.
 Pour faire mieux, il faut **répéter**.
 
 ## Rappel : prédisez
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 06](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -87,6 +99,8 @@ A. `0 1 2 Fin` - B. `0 Fin` - C. `0 1 2 3 Fin` - D. `Fin`
 
 ## B. `0 Fin`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 06](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Le bloc s'exécute **une fois**, puis Java continue à la ligne 9.
@@ -97,6 +111,8 @@ Si vous avez répondu A, vous avez lu ce programme comme une boucle.
 
 ## Objectifs de cette séance (1/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 À la fin de cette séance, vous devriez être capable de :
 
 - traduire une flèche qui remonte en boucle `while` ;
@@ -106,6 +122,8 @@ Si vous avez répondu A, vous avez lu ce programme comme une boucle.
 
 ## Objectifs de cette séance (2/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - repérer une boucle infinie et un tour de trop ou de moins ;
 - accumuler une somme et compter dans une boucle ;
 - réécrire une boucle qui compte avec `for` ;
@@ -113,9 +131,13 @@ Si vous avez répondu A, vous avez lu ce programme comme une boucle.
 
 ## La flèche qui remonte
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ![h:420](./images/diagramme-boucle.svg)
 
 ## Remplacer `if` par `while` (ligne 5)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Remplacer if par while](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#remplacer-if-par-while) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -135,6 +157,8 @@ public class Main {
 
 ## Du diagramme au code
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Remplacer if par while](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#remplacer-if-par-while) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 | Dans le diagramme     | En Java                                     |
 | :-------------------- | :------------------------------------------ |
 | Le losange            | `while`                                     |
@@ -146,6 +170,8 @@ public class Main {
 Une exécution du corps est un **tour**.
 
 ## Les trois ingrédients (lignes 3, 5 et 7)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Les trois ingrédients d'une boucle](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#les-trois-ingredients-dune-boucle) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -163,6 +189,8 @@ public class Main {
 
 ## Situation initiale, condition, mise à jour
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Les trois ingrédients d'une boucle](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#les-trois-ingredients-dune-boucle) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 | Ingrédient                | Ligne | Rôle                                   |
 | :------------------------ | :---: | :------------------------------------- |
 | La **situation initiale** |   3   | `int i = 0;` : d'où l'on part, avant   |
@@ -172,6 +200,8 @@ public class Main {
 Sans mise à jour, la boucle ne s'arrête plus.
 
 ## Dérouler une boucle : le tableau de trace
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Dérouler une boucle à la main](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#derouler-une-boucle-a-la-main) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 | Condition posée |  i  |  i <= 5  | Affiche | i en fin de tour |
 | :-------------- | --: | :------: | :------ | -----------------: |
@@ -184,6 +214,8 @@ Sans mise à jour, la boucle ne s'arrête plus.
 **Sept** fois la condition, **six** tours. _"De 0 à 5"_, c'est six nombres.
 
 ## Quiz : combien de `Bonjour` ?
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Dérouler une boucle à la main](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#derouler-une-boucle-a-la-main) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -202,6 +234,8 @@ A. 4 fois - B. 5 fois - C. 6 fois - D. Sans fin
 
 ## B. 5 fois
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Dérouler une boucle à la main](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#derouler-une-boucle-a-la-main) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 `i` vaut 0, 1, 2, 3 et 4 dans le corps. À 5, `5 < 5` est faux.
@@ -209,6 +243,8 @@ A. 4 fois - B. 5 fois - C. 6 fois - D. Sans fin
 `<` ou `<=` : un caractère, **un tour** de différence.
 
 ## Quiz : la mise à jour avant l'affichage
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La mise à jour oubliée](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#la-mise-a-jour-oubliee) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -228,6 +264,8 @@ A. `0 1 2 Fin` - B. `1 2 Fin` - C. `1 2 3 Fin` - D. `0 1 2 3 Fin`
 
 ## C. `1 2 3 Fin`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La mise à jour oubliée](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#la-mise-a-jour-oubliee) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Au 3e tour, `i` passe à 3 : la condition devient fausse... mais Java ne la
@@ -237,6 +275,8 @@ La condition est une **porte à l'entrée du tour**. Elle n'est pas surveillée
 en permanence.
 
 ## Zéro tour, ou une infinité
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La mise à jour oubliée](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#la-mise-a-jour-oubliee) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 - `int i = 10;` puis `while (i <= 5)` : **zéro tour**. Seul `Fin`
   s'affiche. C'est permis.
@@ -248,6 +288,8 @@ en permanence.
 Pour arrêter : le **carré rouge** d'IntelliJ.
 
 ## Accumuler au fil des tours (lignes 3 et 7)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Accumuler au fil des tours](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#accumuler-au-fil-des-tours) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -266,6 +308,8 @@ public class Main {
 
 ## L'accumulateur se déclare avant la boucle
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : L'accumulateur déclaré dans la boucle](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#laccumulateur-declare-dans-la-boucle) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 Le programme affiche `Somme : 10`. `sum` est un **accumulateur** : elle part
 de 0, et chaque tour lui ajoute quelque chose.
 
@@ -279,6 +323,8 @@ Déclaré dans le corps, `int sum = 0;` :
 Un **compteur** est un accumulateur qui ajoute 1 : `count++`.
 
 ## Redemander tant que c'est faux (1/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Redemander tant que la réponse est fausse](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#redemander-tant-que-la-reponse-est-fausse) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -297,6 +343,8 @@ public class Main {
 
 ## Redemander tant que c'est faux (2/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Redemander tant que la réponse est fausse](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/01-repeter-avec-while/#redemander-tant-que-la-reponse-est-fausse) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ```java
         System.out.println("Note acceptée : " + grade);
     }
@@ -311,6 +359,8 @@ public class Main {
 
 ## Activité - Des boucles en chair et en os
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Activité - Des boucles en chair et en os](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/02-activite-boucles-en-chair-et-en-os/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 **Avant de rejoindre qui que ce soit, déroulez votre boucle dans votre tête,
@@ -318,12 +368,16 @@ tour par tour.**
 
 ## Atelier - Dérouler et réparer
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Atelier - Dérouler et réparer](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/03-atelier-derouler-et-reparer/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 **Pour toute boucle, nommez ses trois ingrédients avant d'écrire la moindre
 ligne, ou avant de chercher le moindre bug.**
 
 ## Les trois ingrédients sur une ligne
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Les trois mêmes ingrédients, sur une ligne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/04-for-et-do-while/#les-trois-memes-ingredients-sur-une-ligne) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -342,6 +396,8 @@ Même sortie que le `while` de 0 à 5.
 
 ## Dans quel ordre s'exécute un `for` ?
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Les trois mêmes ingrédients, sur une ligne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/04-for-et-do-while/#les-trois-memes-ingredients-sur-une-ligne) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 1. La situation initiale, **une seule fois**.
 2. La condition : si elle est fausse, on sort.
 3. Le corps.
@@ -352,6 +408,8 @@ Un doute ? **Réécrivez-le en `while`** : c'est la même boucle.
 
 ## Quiz
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Les trois mêmes ingrédients, sur une ligne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/04-for-et-do-while/#les-trois-memes-ingredients-sur-une-ligne) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Dans la version `while` de 0 à 5, que vaut `i` quand on affiche `Fin` ?
@@ -360,6 +418,8 @@ A. 5 - B. 6 - C. 0 - D. `i` n'existe plus
 
 ## B. 6
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Les trois mêmes ingrédients, sur une ligne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/04-for-et-do-while/#les-trois-memes-ingredients-sur-une-ligne) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 La boucle s'arrête quand `i <= 5` devient faux : à 6.
@@ -367,6 +427,8 @@ La boucle s'arrête quand `i <= 5` devient faux : à 6.
 Dans la version `for`, la réponse serait **D** : `i` n'existe plus.
 
 ## La variable du `for` reste dans le `for`
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La variable du for n'existe que dans le…](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/04-for-et-do-while/#la-variable-du-for-nexiste-que-dans-le-for) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 `System.out.println("i vaut " + i);` après la boucle :
 
@@ -377,12 +439,16 @@ Dans la version `for`, la réponse serait **D** : `i` n'existe plus.
 
 ## Compter autrement
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Compter autrement](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/04-for-et-do-while/#compter-autrement) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - À rebours : `for (int i = 5; i >= 1; i--)` affiche `5 4 3 2 1`.
 - De 2 en 2 : `for (int i = 0; i <= 8; i += 2)` affiche `0 2 4 6 8`.
 
 Les trois ingrédients s'écrivent comme on veut.
 
 ## `for` ou `while` ?
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : for ou while ?](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/04-for-et-do-while/#for-ou-while) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 | Avant d'entrer dans la boucle, je sais...     | Boucle  |
 | :-------------------------------------------- | :------ |
@@ -395,6 +461,8 @@ Le nombre de saisies d'une note fausse ne l'est pas : `while`.
 
 ## Quiz
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : for ou while ?](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/04-for-et-do-while/#for-ou-while) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Un programme demande un mot de passe jusqu'à ce que le bon soit tapé.
@@ -403,6 +471,8 @@ A. `for` - B. `while` - C. `if` - D. Aucune
 
 ## B. `while`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : for ou while ?](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/04-for-et-do-while/#for-ou-while) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Personne ne sait combien d'essais il faudra.
@@ -410,6 +480,8 @@ Personne ne sait combien d'essais il faudra.
 On peut **compter** les essais dans un `while` sans en faire un `for`.
 
 ## `do-while` : au moins un tour (1/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : do-while : au moins un tour](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/04-for-et-do-while/#do-while-au-moins-un-tour) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -428,6 +500,8 @@ public class Main {
 
 ## `do-while` : au moins un tour (2/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : do-while : au moins un tour](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/04-for-et-do-while/#do-while-au-moins-un-tour) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - La condition est posée **à la fin** du tour : toujours au moins un tour.
 - La lecture n'est écrite **qu'une fois**.
 - Le `;` après la condition est **obligatoire**. Après un `while`, il est un
@@ -437,6 +511,8 @@ Rare dans du vrai code : sachez la **reconnaître**.
 
 ## Trois boucles
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : do-while : au moins un tour](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/04-for-et-do-while/#do-while-au-moins-un-tour) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 | Boucle     | Condition posée | Tours minimum | Quand                     |
 | :--------- | :-------------- | :-----------: | :------------------------ |
 | `for`      | au début        |       0       | Nombre de tours connu     |
@@ -445,12 +521,16 @@ Rare dans du vrai code : sachez la **reconnaître**.
 
 ## Atelier - `for` et FizzBuzz
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Atelier - for et FizzBuzz](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/05-atelier-for-et-fizzbuzz/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 **Avant d'écrire une boucle : est-ce que je sais combien de tours elle va
 faire ? Oui : `for`. Non : `while`.**
 
 ## FizzBuzz
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : 3. FizzBuzz](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/05-atelier-for-et-fizzbuzz/#3-fizzbuzz) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 De 1 à 15, un nombre par ligne, mais :
 
@@ -464,6 +544,8 @@ Un multiple de 3 : `(i % 3) == 0`.
 
 ## Le piège de l'ordre
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le piège de l'ordre](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/05-atelier-for-et-fizzbuzz/#le-piege-de-lordre) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Tester 3, puis 5, puis 15 : `FizzBuzz` ne s'affiche **jamais**.
@@ -474,12 +556,16 @@ Ce bug ne se voit qu'au **15e tour**.
 
 ## À vous de jouer !
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : À faire pour la séance suivante](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/#a-faire-pour-la-seance-suivante) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - Terminer le fil rouge jusqu'à l'étape 2 de l'atelier _`for` et FizzBuzz_.
 - La partie _Écrire_ du premier atelier, puis la même chose avec `for`.
 - Le tableau de trace de FizzBuzz quand `i` vaut 14, 15, puis 16.
 - Avant la séance suivante, refaire les quiz et les remises en ordre.
 
 ## Questions
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 07](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/07-boucles/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 

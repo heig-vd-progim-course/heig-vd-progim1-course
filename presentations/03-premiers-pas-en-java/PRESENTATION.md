@@ -18,6 +18,8 @@ math: mathjax
 
 # Premiers pas en Java
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 03](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!--
 _class: lead
 _paginate: false
@@ -34,12 +36,16 @@ _paginate: false
 
 ## _Retrouvez plus de détails dans le support de cours_
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 03](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 _Cette présentation est un résumé du support de cours. Pour plus de détails,
 consultez le [support de cours][cours]._
 
 ## La séance précédente
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 02](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Programmer sans texte, et buter sur cinq limites :
 
@@ -53,6 +59,8 @@ Programmer sans texte, et buter sur cinq limites :
 
 ## Objectifs de cette séance (1/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 À la fin de cette séance, vous devriez être capable de :
 
 - installer IntelliJ et exécuter un programme Java ;
@@ -60,11 +68,15 @@ Programmer sans texte, et buter sur cinq limites :
 
 ## Objectifs de cette séance (2/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - distinguer une erreur de compilation d'une erreur d'exécution ;
 - déclarer une variable avec un type adapté ;
 - expliquer pourquoi `0.1 + 0.2` ne vaut pas `0.3`.
 
 ## Pourquoi Java
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Pourquoi Java, et pourquoi pas autre chose](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/#pourquoi-java-et-pourquoi-pas-autre-chose) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Ce n'est ni le plus simple, ni le plus moderne.
 
@@ -77,6 +89,8 @@ six séances plus tard.
 
 ## Ce qu'on n'installe pas
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Ce que nous n'installons pas](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/#ce-que-nous-ninstallons-pas) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 Pas de Maven, pas de Gradle, pas de gestionnaire de versions, pas de framework.
 
 Ces outils résolvent des problèmes que vous n'avez pas encore. Vous les verrez
@@ -86,6 +100,8 @@ Aujourd'hui : un IDE, un JDK, un fichier.
 
 ## Atelier - installation
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Atelier - Installer son environnement](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/01-installer-son-environnement/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Les consignes détaillées sont sur le [support de cours][cours].
@@ -93,6 +109,8 @@ Les consignes détaillées sont sur le [support de cours][cours].
 Checklist de sortie au tableau. Vous ne partez pas sans l'avoir cochée.
 
 ## Trois choses à savoir avant de télécharger
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Atelier - Installer son environnement](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/01-installer-son-environnement/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 1. **Community Edition n'existe plus.** Depuis la version 2025.3, un seul
    installateur, dont les fonctionnalités Java sont gratuites.
@@ -102,6 +120,8 @@ Checklist de sortie au tableau. Vous ne partez pas sans l'avoir cochée.
    _"Download JDK..."_, version 25, vendeur Eclipse Temurin.
 
 ## Quand vous avez fini
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Atelier - Installer son environnement](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/01-installer-son-environnement/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Levez la main, je passe valider. Puis **allez aider quelqu'un**.
 
@@ -113,6 +133,8 @@ séances. Ce n'est pas négociable.
 
 ## La machine virtuelle
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La machine virtuelle et la compilation](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Vous avez cliqué sur une flèche verte et du texte est apparu.
@@ -120,6 +142,8 @@ Vous avez cliqué sur une flèche verte et du texte est apparu.
 Qu'est-ce qui s'est passé entre les deux ?
 
 ## Une machine ne comprend qu'une chose
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une machine ne comprend qu'une chose](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#une-machine-ne-comprend-quune-chose) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Un processeur n'exécute que du **code machine** : des suites de nombres
 correspondant à des opérations élémentaires.
@@ -131,6 +155,8 @@ existent.
 
 ## Compiler
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une machine ne comprend qu'une chose](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#une-machine-ne-comprend-quune-chose) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 Un programme lit tout votre code et produit un exécutable, une fois pour toutes.
 
 - La traduction a lieu **avant** l'exécution.
@@ -140,6 +166,8 @@ Un programme lit tout votre code et produit un exécutable, une fois pour toutes
 C'est le modèle du C et du C++.
 
 ## Interpréter
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : L'interprétation](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#linterpretation) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Un programme lit et exécute votre code ligne par ligne.
 
@@ -151,6 +179,8 @@ C'est le modèle de Python et de JavaScript.
 
 ## Java fait les deux
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Java fait les deux](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#java-fait-les-deux) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 Java compile, mais **pas en code machine**.
 
 Il compile en **bytecode** : un langage intermédiaire, illisible pour vous comme
@@ -161,6 +191,8 @@ le traduit en code machine au moment de l'exécution.
 
 ## La chaîne complète
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La compilation](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#la-compilation) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ```text
 Main.java   --javac-->   Main.class   --java-->   JVM   -->   processeur
 code source              bytecode                 traduit     exécute
@@ -168,6 +200,8 @@ code source              bytecode                 traduit     exécute
 ```
 
 ## Pourquoi cette étape en plus
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Pourquoi s'embêter avec une étape de plus](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#pourquoi-sembeter-avec-une-etape-de-plus) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Parce qu'un seul fichier compilé fonctionne partout.
 
@@ -180,6 +214,8 @@ Ce n'est pas la JVM qui est portable. C'est **votre programme** qui le devient.
 
 ## JDK, JRE, JVM
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : JDK, JRE, JVM](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#jdk-jre-jvm) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 | Sigle | Contient                            | Pour qui              |
 | :---- | :---------------------------------- | :-------------------- |
 | JVM   | Le moteur qui exécute le bytecode   | Personne seule        |
@@ -189,6 +225,8 @@ Ce n'est pas la JVM qui est portable. C'est **votre programme** qui le devient.
 Vous avez installé un **JDK**. JDK contient JRE, qui contient JVM.
 
 ## Le faire à la main (1/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le faire à la main, une fois](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#le-faire-a-la-main-une-fois) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```sh
 javac Bonjour.java
@@ -200,6 +238,8 @@ bien passé.
 Un fichier `Bonjour.class` est apparu : c'est le bytecode.
 
 ## Le faire à la main (2/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le faire à la main, une fois](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#le-faire-a-la-main-une-fois) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```sh
 java Bonjour
@@ -214,11 +254,15 @@ fichier.
 
 ## Les deux moments où ça casse
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Les deux moments où ça casse](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#les-deux-moments-ou-ca-casse) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 C'est le point à retenir de la matinée.
 
 ## Erreur de compilation
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Erreur de compilation](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#erreur-de-compilation) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Avant le démarrage. Le compilateur a refusé de traduire.
 
@@ -236,6 +280,8 @@ Casse.java:3: error: ';' expected
 Fichier, ligne, colonne, nature du problème. **Rien ne s'est exécuté.**
 
 ## Erreur à l'exécution
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Erreur à l'exécution](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#erreur-a-lexecution) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Pendant que le programme tourne. Le code était cohérent, la situation ne l'était
 pas.
@@ -255,6 +301,8 @@ Le programme a démarré, puis s'est arrêté net.
 
 ## La distinction qui compte
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La distinction qui compte](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#la-distinction-qui-compte) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 |              | Compilation        | Exécution               |
 | :----------- | :----------------- | :---------------------- |
 | Quand        | Avant le démarrage | Pendant                 |
@@ -265,6 +313,8 @@ Le programme a démarré, puis s'est arrêté net.
 Un langage strict **déplace des erreurs de la droite vers la gauche**.
 
 ## Un message d'erreur n'est pas une punition
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La distinction qui compte](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/02-machine-virtuelle-et-compilation/#la-distinction-qui-compte) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 
@@ -277,9 +327,13 @@ C'est un luxe. Lisez-le.
 
 ## Les types et les variables
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Les types et les variables](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 ## Une variable, c'est l'état de la séance 01
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une variable est remplacée par sa valeur](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#une-variable-est-remplacee-par-sa-valeur) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Dans la dictée de dessin, il fallait savoir d'où partait le crayon pour que
 l'instruction suivante ait un sens.
@@ -293,6 +347,8 @@ int age = 20;
 - `20` : la **valeur**.
 
 ## Une variable est remplacée par sa valeur (1/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une variable est remplacée par sa valeur](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#une-variable-est-remplacee-par-sa-valeur) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Avant d'exécuter une ligne, Java **remplace chaque variable par sa valeur**.
 
@@ -308,6 +364,8 @@ public class Main {
 Affiche exactement la même chose que `System.out.println(4.5);`
 
 ## Une variable est remplacée par sa valeur (2/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une variable est remplacée par sa valeur](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#une-variable-est-remplacee-par-sa-valeur) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -325,6 +383,8 @@ public class Main {
 
 ## `=` n'est pas le signe des maths
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une variable est remplacée par sa valeur](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#une-variable-est-remplacee-par-sa-valeur) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ```java
 age = age + 1;
 ```
@@ -336,6 +396,8 @@ C'est une **affectation** : calcule `age + 1`, et range le résultat dans `age`.
 Seul le `age` de droite est remplacé : `age = 20 + 1;`.
 
 ## Pourquoi déclarer un type
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Pourquoi déclarer un type](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#pourquoi-declarer-un-type) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 int age = "vingt";
@@ -352,6 +414,8 @@ plus tard, ailleurs, sans indiquer d'où ça vient.
 
 ## Les huit types primitifs - entiers
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Les huit types primitifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#les-huit-types-primitifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 | Type    | Taille  |                   Maximum |
 | :------ | :------ | ------------------------: |
 | `byte`  | 8 bits  |                       127 |
@@ -362,6 +426,8 @@ plus tard, ailleurs, sans indiquer d'où ça vient.
 **En pratique : `int`.** Passez à `long` au-delà de deux milliards.
 
 ## Les huit types primitifs - le reste
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Les huit types primitifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#les-huit-types-primitifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 | Type      | Pour quoi                         |
 | :-------- | :-------------------------------- |
@@ -374,6 +440,8 @@ plus tard, ailleurs, sans indiquer d'où ça vient.
 primitif.
 
 ## Premier piège - la division entière
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La division entière, premier piège](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#la-division-entiere-premier-piege) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 System.out.println(7 / 2);
@@ -390,6 +458,8 @@ System.out.println(7.0 / 2);
 Deux entiers, division entière. L'opérateur `%` donne le reste.
 
 ## Le piège appliqué à nos moyennes
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La division entière, premier piège](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#la-division-entiere-premier-piege) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 int somme = 5 + 4 + 5;
@@ -408,6 +478,8 @@ s'exécute, affiche un résultat plausible.
 
 ## Le vrai piège
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La virgule flottante, le vrai piège](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#la-virgule-flottante-le-vrai-piege) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 ```java
@@ -419,6 +491,8 @@ System.out.println(0.1 + 0.2);
 ```
 
 ## Ce n'est pas un bogue de Java
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La virgule flottante, le vrai piège](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#la-virgule-flottante-le-vrai-piege) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Vous obtiendrez la même chose en Python, en JavaScript, en C et dans votre
 tableur.
@@ -433,6 +507,8 @@ Même phénomène qu'un tiers en décimal : `0,3333...` ne se termine jamais.
 
 ## L'erreur s'accumule
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La virgule flottante, le vrai piège](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#la-virgule-flottante-le-vrai-piege) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ```java
 double somme = 0.1 + 0.1 + 0.1 + 0.1 + 0.1
              + 0.1 + 0.1 + 0.1 + 0.1 + 0.1;
@@ -446,6 +522,8 @@ System.out.println(somme);
 Dix fois un dixième ne font pas un.
 
 ## Le cas le plus traître
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La virgule flottante, le vrai piège](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#la-virgule-flottante-le-vrai-piege) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 double total = 1.1 + 1.1 + 1.1;
@@ -463,6 +541,8 @@ Le résultat a l'air juste au premier coup d'oeil. La comparaison répond pourta
 
 ## `float` ment encore mieux
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : float ment encore mieux](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#float-ment-encore-mieux) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ```java
 System.out.println(0.1f + 0.2f);
 System.out.println(0.1 + 0.2);
@@ -479,6 +559,8 @@ Le `float` est si imprécis que l'affichage arrondit l'erreur.
 
 ## La règle
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La règle à retenir](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#la-regle-a-retenir) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 ```java
@@ -492,6 +574,8 @@ false
 **Ne comparez jamais deux nombres à virgule avec `==`.**
 
 ## Trois solutions
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La règle à retenir](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#la-regle-a-retenir) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 **Comparer à une tolérance près**
 
@@ -509,6 +593,8 @@ System.out.printf("%.2f%n", 0.1 + 0.2);   // 0.30
 
 ## Bonne nouvelle pour nos moyennes
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La règle à retenir](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#la-regle-a-retenir) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 Comparer une moyenne à un seuil avec `>=` fonctionne presque toujours : l'erreur
 ne fait pas basculer un résultat de part et d'autre de 4.0.
 
@@ -518,6 +604,8 @@ Règle simple : `>=` et `<=` sur des `double`, oui. `==`, jamais.
 
 ## Conversion automatique
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La règle à retenir](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#la-regle-a-retenir) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 Quand rien ne se perd, Java la fait tout seul :
 
 ```java
@@ -526,6 +614,8 @@ double decimal = entier;   // 5.0
 ```
 
 ## Conversion explicite
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Les conversions](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#les-conversions) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Quand quelque chose se perd, il faut la demander :
 
@@ -538,6 +628,8 @@ Java exige le `(int)` : il refuse de jeter de l'information dans votre dos. Et
 cela **tronque**, cela n'arrondit pas.
 
 ## Le dépassement de capacité
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le dépassement de capacité](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#le-depassement-de-capacite) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 System.out.println(Integer.MAX_VALUE);
@@ -554,6 +646,8 @@ continue avec une valeur absurde.
 
 ## La concaténation, qui surprend tout le monde
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La concaténation, qui surprend tout le m…](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#la-concatenation-qui-surprend-tout-le-monde) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ```java
 System.out.println("1" + 2 + 3);
 System.out.println(1 + 2 + "3");
@@ -567,6 +661,8 @@ System.out.println(1 + 2 + "3");
 Java lit de gauche à droite.
 
 ## Nommer ses variables
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Nommer ses variables](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#nommer-ses-variables) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 // Correct
@@ -582,6 +678,8 @@ double x2 = 4.7;
 En anglais, en camelCase, un nom qui dit **ce que la variable contient**.
 
 ## `final`, la réponse à votre bogue de la séance précédente
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Nommer ses variables](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/03-types-et-variables/#nommer-ses-variables) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 En séance 02, une même valeur était écrite à deux endroits et vous n'en avez
 changé qu'un.
@@ -599,12 +697,16 @@ Une constante n'existe qu'à un seul endroit, et le compilateur monte la garde.
 
 ## À vous de jouer !
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : À faire pour la séance suivante](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/#a-faire-pour-la-seance-suivante) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - Finir l'installation, et me le signaler **avant** la séance 04.
 - Faire la première section de _"Learn IDE features"_.
 - Afficher prénom, âge et taille avec trois types différents.
 - Refaire l'exercice de la moyenne.
 
 ## Questions
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 03](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/03-premiers-pas-en-java/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 

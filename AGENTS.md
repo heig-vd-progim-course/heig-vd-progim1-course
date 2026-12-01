@@ -352,6 +352,17 @@ math: mathjax
   par `generate-diagrams.sh`, et la diapositive l'insère avec
   `![h:420](./images/nom.svg)`. Le même diagramme peut figurer dans le
   support en Mermaid.
+- **Chaque diapositive renvoie à son chapitre du support.** Juste sous son
+  titre, une directive locale remplace le pied de page : le pied habituel,
+  avec en plus un lien `[Support : Titre du chapitre](URL#ancre)` entre
+  _"ProgIM1 2026-2027"_ et la licence. Les diapositives `(1/n)` d'un même
+  chapitre portent le même lien. Les ancres sont celles du site construit.
+
+  ```markdown
+  ## Étape 4 : parcourir une ligne
+
+  <!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](...) - [Support : Étape 4 : parcourir une ligne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-4-parcourir-une-ligne) - [CC BY-SA 4.0](...)" -->
+  ```
 
 ### Densité
 

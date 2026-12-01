@@ -18,6 +18,8 @@ math: mathjax
 
 # Tableaux à deux dimensions
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 09](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!--
 _class: lead
 _paginate: false
@@ -34,12 +36,16 @@ _paginate: false
 
 ## _Retrouvez plus de détails dans le support de cours_
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 09](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 _Cette présentation est un résumé du support de cours. Pour plus de détails,
 consultez le [support de cours][cours]._
 
 ## La séance précédente : les tableaux
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 08](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/08-tableaux-et-lancement-du-mini-projet/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 - Un tableau garde **plusieurs valeurs** du même type, dans des cases
   numérotées à partir de **0**.
@@ -49,6 +55,8 @@ consultez le [support de cours][cours]._
 - Le code secret compare deux tableaux et compte les bien placés.
 
 ## Les notes de tout un groupe
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le problème : les notes de tout un groupe](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#le-probleme-les-notes-de-tout-un-groupe) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 | Personne   | Examen 1 | Examen 2 | Examen 3 | Examen 4 |
 | :--------- | -------: | -------: | -------: | -------: |
@@ -60,6 +68,8 @@ Nous aimerions la moyenne de chaque personne, puis de chaque examen.
 
 ## Objectifs de cette séance (1/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 À la fin de cette séance, vous devriez être capable de :
 
 - déclarer une grille, avec ses valeurs ou avec sa seule taille ;
@@ -69,12 +79,16 @@ Nous aimerions la moyenne de chaque personne, puis de chaque examen.
 
 ## Objectifs de cette séance (2/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - afficher une grille avec `System.out.print` ;
 - écrire une fonction qui reçoit un tableau ou une grille, ou qui rend un
   tableau ;
 - expliquer pourquoi une fonction peut modifier le tableau qu'on lui passe.
 
 ## Étape 1 : un tableau par personne (1/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 1 : un tableau par personne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-1-un-tableau-par-personne) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <small>
 
@@ -95,6 +109,8 @@ public class Main {
 </small>
 
 ## Étape 1 : un tableau par personne (2/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 1 : un tableau par personne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-1-un-tableau-par-personne) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <small>
 
@@ -120,6 +136,8 @@ public class Main {
 
 ## Trois fois le même calcul
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 1 : un tableau par personne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-1-un-tableau-par-personne) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 Le programme fonctionne, mais il est **redondant** :
 
 - **Une personne de plus** : un tableau, et cinq lignes copiées où changer trois
@@ -131,6 +149,8 @@ Le programme fonctionne, mais il est **redondant** :
 Les notes tenaient dans un tableau. Et les tableaux ?
 
 ## Étape 2 : les tableaux dans un tableau
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 2 : un tableau de tableaux](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-2-un-tableau-de-tableaux) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <small>
 
@@ -156,6 +176,8 @@ public class Main {
 
 ## Des lignes et des colonnes
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 2 : un tableau de tableaux](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-2-un-tableau-de-tableaux) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 | `grades` | Colonne 0 | Colonne 1 | Colonne 2 | Colonne 3 |
 | :------- | --------: | --------: | --------: | --------: |
 | Ligne 0  |       5.0 |       6.0 |       4.0 |       5.0 |
@@ -167,6 +189,8 @@ public class Main {
 - `grades[0].length` : le nombre de colonnes, 4.
 
 ## Étape 3 : corriger une note (lignes 9 à 11)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 3 : lire, écrire, une ligne entière](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-3-lire-ecrire-une-ligne-entiere) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <small>
 
@@ -191,6 +215,8 @@ public class Main {
 `Case [2][3] : 3.0`, puis `Case [2][3] : 4.0`
 
 ## Étape 3 : une ligne entière (lignes 11 et 12)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 3 : lire, écrire, une ligne entière](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-3-lire-ecrire-une-ligne-entiere) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <small>
 
@@ -220,6 +246,8 @@ public class Main {
 `[6.0, 5.5, 3.5, 3.0]`, puis trois adresses `[D@...`
 
 ## Étape 4 : parcourir une ligne (lignes 9 à 13)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 4 : parcourir une ligne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-4-parcourir-une-ligne) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <small>
 
@@ -251,6 +279,8 @@ public class Main {
 
 ## Et pour les trois personnes ?
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 4 : parcourir une ligne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-4-parcourir-une-ligne) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Copier trois fois les lignes 9 à 13, en changeant le `1` ?
@@ -260,6 +290,8 @@ Retour à la redondance de l'étape 1.
 Un nombre qui prend les valeurs 0, 1 et 2 : c'est une **boucle**.
 
 ## Étape 5 : deux boucles (lignes 9 à 15)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 5 : deux boucles imbriquées](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-5-deux-boucles-imbriquees) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <small>
 
@@ -291,6 +323,8 @@ public class Main {
 
 ## La boucle dans la boucle
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 5 : deux boucles imbriquées](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-5-deux-boucles-imbriquees) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 | `i` | `j` | `grades[i][j]` | `sum` en fin de tour |
 | --: | --: | -------------: | -------------------: |
 |   0 |   0 |            5.0 |                  5.0 |
@@ -303,6 +337,8 @@ public class Main {
 Les trois copies de l'étape 1 sont devenues **une seule** boucle.
 
 ## Étape 6 : lignes ou colonnes ? (ligne 11)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 6 : lignes ou colonnes ?](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-6-lignes-ou-colonnes) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <small>
 
@@ -334,6 +370,8 @@ public class Main {
 
 ## Aucune erreur, des moyennes fausses
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 6 : lignes ou colonnes ?](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-6-lignes-ou-colonnes) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 `Personne 1 : 3.75`, `Personne 2 : 3.0`, `Personne 3 : 3.75`
@@ -345,6 +383,8 @@ Boucle `i`, les lignes : `grades.length`. Boucle `j`, les colonnes :
 `grades[i].length`.
 
 ## Étape 7 : la moyenne d'un examen (lignes 9 et 11)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 7 : parcourir par colonne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-7-parcourir-par-colonne) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <small>
 
@@ -376,6 +416,8 @@ public class Main {
 
 ## Par colonne : on échange les boucles
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 7 : parcourir par colonne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-7-parcourir-par-colonne) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 `Examen 1 : 5.0`, `Examen 2 : 5.0`, `Examen 3 : 4.0`, `Examen 4 : 4.0`
@@ -384,6 +426,8 @@ La case reste `grades[i][j]` : la ligne d'abord, quel que soit l'ordre des
 boucles.
 
 ## Étape 8 : voir la grille entière
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 8 : créer une grille vide, et l'af…](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-8-creer-une-grille-vide-et-lafficher) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <small>
 
@@ -416,6 +460,8 @@ public class Main {
 
 ## `print` et `println`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 8 : créer une grille vide, et l'af…](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-8-creer-une-grille-vide-et-lafficher) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ```text
 1 2 3 4
 2 4 6 8
@@ -428,11 +474,15 @@ public class Main {
 
 ## Activité - Des grilles en quatuor
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Activité - Des grilles en quatuor](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/02-activite-des-grilles-en-quatuor/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 **Un quatuor, ce sont quatre cartes qui décrivent le même programme.**
 
 ## La moyenne, écrite encore et encore
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Un tableau en paramètre](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/03-passer-un-tableau-a-une-fonction/#un-tableau-en-parametre) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 
@@ -443,6 +493,8 @@ Chaque fois, les mêmes lignes recopiées.
 Nous aimerions l'écrire **une fois**, et la réutiliser.
 
 ## Un tableau en paramètre (1/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Un tableau en paramètre](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/03-passer-un-tableau-a-une-fonction/#un-tableau-en-parametre) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -458,6 +510,8 @@ public class Main {
 `double[] values` : un tableau de n'importe quelle taille.
 
 ## Un tableau en paramètre (2/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Un tableau en paramètre](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/03-passer-un-tableau-a-une-fonction/#un-tableau-en-parametre) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <small>
 
@@ -482,6 +536,8 @@ public class Main {
 
 ## Garder les moyennes
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Rendre un tableau](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/03-passer-un-tableau-a-une-fonction/#rendre-un-tableau) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Le programme affiche les moyennes, puis les oublie.
@@ -489,6 +545,8 @@ Le programme affiche les moyennes, puis les oublie.
 Une fonction ne rend qu'une seule valeur... et un tableau **est** une valeur.
 
 ## Rendre un tableau (1/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Rendre un tableau](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/03-passer-un-tableau-a-une-fonction/#rendre-un-tableau) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <small>
 
@@ -521,6 +579,8 @@ public class Main {
 
 ## Rendre un tableau (2/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Rendre un tableau](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/03-passer-un-tableau-a-une-fonction/#rendre-un-tableau) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <small>
 
 ```java
@@ -542,6 +602,8 @@ public class Main {
 `[5.0, 4.0, 4.5]` : une moyenne par personne.
 
 ## Un bonus pour toutes les notes (avant)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une fonction qui modifie le tableau reçu](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/03-passer-un-tableau-a-une-fonction/#une-fonction-qui-modifie-le-tableau-recu) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <small>
 
@@ -572,6 +634,8 @@ public class Main {
 
 ## Un bonus pour toutes les notes (après)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une fonction qui modifie le tableau reçu](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/03-passer-un-tableau-a-une-fonction/#une-fonction-qui-modifie-le-tableau-recu) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <small>
 
 <small>
@@ -601,6 +665,8 @@ public class Main {
 
 ## Pourquoi les notes ont-elles changé ?
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une fonction qui modifie le tableau reçu](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/03-passer-un-tableau-a-une-fonction/#une-fonction-qui-modifie-le-tableau-recu) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 `[4.5, 4.0, 5.0, 4.5]` : la boucle a quitté `main`, et `addBonus` ne rend
@@ -611,6 +677,8 @@ En séance 05, modifier un paramètre ne modifiait jamais l'argument : la valeur
 
 ## Le tableau n'est pas copié
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une fonction qui modifie le tableau reçu](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/03-passer-un-tableau-a-une-fonction/#une-fonction-qui-modifie-le-tableau-recu) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 | Ce qu'on passe           | À l'appel, Java copie... | Une modification dans la fonction... |
 | :----------------------- | :----------------------- | :----------------------------------- |
 | Un `int`, un `double`... | la valeur                | ne change rien dans `main`           |
@@ -620,12 +688,16 @@ En séance 05, modifier un paramètre ne modifiait jamais l'argument : la valeur
 
 ## Atelier - Grilles et fonctions
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Atelier - Grilles et fonctions](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/04-atelier-grilles-et-fonctions/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 **Avant d'exécuter un programme, écrivez sur papier la valeur de `i` et de `j`
 à chaque tour.**
 
 ## Code secret - Étape 2
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Mini-projet - Code secret, étape 2](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/05-code-secret-etape-2/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 
@@ -634,6 +706,8 @@ En séance 05, modifier un paramètre ne modifiait jamais l'argument : la valeur
 Découper en fonctions, compter les mal placés, garder l'historique.
 
 ## Compter par chiffre
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : 2. Compter les mal placés](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/05-code-secret-etape-2/#2-compter-les-mal-places) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Code `1 2 3 4`, proposition `1 3 5 6` :
 
@@ -647,6 +721,8 @@ Deux communs, moins un bien placé : **un mal placé**.
 
 ## L'essai compté trop tôt
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le piège de l'essai compté trop tôt](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/05-code-secret-etape-2/#le-piege-de-lessai-compte-trop-tot) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 `attempts++` **avant** `storeGuess` : le premier essai va dans la ligne 1.
@@ -657,12 +733,16 @@ Au dixième essai : `Index 10 out of bounds for length 10`.
 
 ## À vous de jouer !
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : À faire pour la séance suivante](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/#a-faire-pour-la-seance-suivante) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - Terminer les parties 1 à 3 de l'étape 2 du code secret.
 - Remplir le questionnaire 09 **à la main**, et l'apporter en séance 10.
 - Terminer la partie _Écrire une fonction_ de l'atelier.
 - Avant la séance suivante, réécrire de mémoire le programme de l'étape 5.
 
 ## Questions
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 09](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 

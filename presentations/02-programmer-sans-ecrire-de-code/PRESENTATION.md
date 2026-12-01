@@ -18,6 +18,8 @@ math: mathjax
 
 # Programmer sans écrire de code
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 02](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!--
 _class: lead
 _paginate: false
@@ -33,12 +35,16 @@ _paginate: false
 
 ## _Retrouvez plus de détails dans le support de cours_
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 02](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 _Cette présentation est un résumé du support de cours. Pour plus de détails,
 consultez le [support de cours][cours]._
 
 ## La séance précédente
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 01](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/01-donner-des-instructions/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Vous avez constaté trois choses :
 
@@ -51,6 +57,8 @@ ce que vous aviez prévu.
 
 ## Objectifs de cette séance (1/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 À la fin de cette séance, vous devriez être capable de :
 
 - lire un programme et prédire son comportement ;
@@ -58,11 +66,15 @@ ce que vous aviez prévu.
 
 ## Objectifs de cette séance (2/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - expliquer ce qu'est un événement ;
 - modifier un programme sans le casser ;
 - transformer votre diagramme en programme.
 
 ## L'outil du jour
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 
@@ -72,6 +84,8 @@ On programme en assemblant des blocs. Pas de syntaxe, pas de point-virgule
 oublié, pas d'installation.
 
 ## Pourquoi des blocs
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Pourquoi des blocs, et pourquoi seulemen…](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/#pourquoi-des-blocs-et-pourquoi-seulement-une-seance) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Écrire du code demande deux choses en même temps :
 
@@ -85,6 +99,8 @@ Les blocs suppriment temporairement la seconde difficulté.
 
 ## Pourquoi une seule séance
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Pourquoi des blocs, et pourquoi seulemen…](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/#pourquoi-des-blocs-et-pourquoi-seulement-une-seance) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 Parce que les blocs atteignent vite leur limite.
 
 Vous allez la sentir vous-même cet après-midi, en phase 3. Le débriefing
@@ -95,9 +111,13 @@ de tout le semestre, en accéléré.
 
 ## Phase 1 - Observer
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Phase 1 - Observer](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/01-observer/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 ## La règle de la phase 1
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectif de la phase](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/01-observer/#objectif-de-la-phase) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 **Vous ne lancez pas le jeu avant d'avoir écrit ce qu'il va faire.**
 
@@ -107,6 +127,8 @@ coup et vous aurez l'impression d'avoir compris.
 Prédire d'abord vous dit exactement où votre modèle mental est faux.
 
 ## Ce que vous cherchez
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectif de la phase](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/01-observer/#objectif-de-la-phase) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Dans le programme qu'on vous donne, retrouvez :
 
@@ -119,6 +141,8 @@ remontait est devenue un bloc `pour toujours`.
 
 ## Une quatrième forme
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une quatrième forme : l'événement](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/01-observer/#une-quatrieme-forme-levenement) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 Certains blocs commencent par `quand`. Par exemple
 `quand le bouton A est pressé`.
 
@@ -128,6 +152,8 @@ C'est un **événement** : une instruction laissée à la machine, du type _"si 
 jour ceci arrive, alors fais cela"_.
 
 ## Pourquoi l'événement compte
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une quatrième forme : l'événement](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/01-observer/#une-quatrieme-forme-levenement) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Un diagramme d'activité se lit du début à la fin.
 
@@ -139,9 +165,13 @@ Notez simplement aujourd'hui que cela existe et que **cela se dessine mal**.
 
 ## Phase 2 - Modifier
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Phase 2 - Modifier](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/02-modifier/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 ## La règle de la phase 2
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Phase 2 - Modifier](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/02-modifier/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 **Un changement à la fois. On teste après chaque changement.**
 
@@ -150,12 +180,16 @@ Notez simplement aujourd'hui que cela existe et que **cela se dessine mal**.
 
 ## Pourquoi cette règle
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Phase 2 - Modifier](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/02-modifier/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Le réflexe de tout changer d'un coup est celui qui vous coûtera le plus cher
 cette année.
 
 ## Quatre niveaux de modification
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Phase 2 - Modifier](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/02-modifier/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 1. **Changer une valeur** : vitesse, nombre de vies, points par ramassage.
 2. **Changer une apparence** : personnage, fond, son.
@@ -165,6 +199,8 @@ cette année.
 Dans l'ordre. Personne ne finira les douze modifications, et c'est prévu.
 
 ## L'exercice le plus utile de la journée
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : L'exercice le plus utile de la séance](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/02-modifier/#lexercice-le-plus-utile-de-la-seance) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 1. **Cassez volontairement** votre jeu.
 2. **Échangez de poste** avec la personne à côté de vous.
@@ -177,9 +213,13 @@ n'avez pas introduit, sans message d'erreur.
 
 ## Phase 3 - Créer
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Phase 3 - Créer](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/03-creer/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 ## La règle de la phase 3
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Phase 3 - Créer](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/03-creer/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 **Le diagramme d'abord. L'éditeur ensuite.**
 
@@ -190,6 +230,8 @@ sache pourquoi.
 
 ## Cinq sujets
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Choisir un sujet](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/03-creer/#choisir-un-sujet) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 1. **Le ramasseur** : toucher un objet donne un point.
 2. **L'esquive** : toucher un objet fait perdre une vie.
 3. **Le tri** : deux zones, deux couleurs, pousser dans la bonne.
@@ -199,6 +241,8 @@ sache pourquoi.
 Ou le vôtre, du même calibre.
 
 ## Le piège
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Choisir un sujet](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/03-creer/#choisir-un-sujet) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Votre sujet vous paraîtra trop simple. Vous aurez envie d'ajouter des niveaux,
 des ennemis, une histoire.
@@ -211,6 +255,8 @@ cher.
 
 ## Construire dans l'ordre
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Construire](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/03-creer/#construire) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 1. Le personnage apparaît et se déplace. **Testez.**
 2. Les objets apparaissent. **Testez.**
 3. La collision donne un point. **Testez.**
@@ -221,6 +267,8 @@ Si l'étape 3 ne marche pas, ne construisez pas l'étape 4 en espérant que
 l'ensemble tombe juste. Vous aurez deux problèmes au lieu d'un.
 
 ## Quand vous êtes bloqué
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Quand vous êtes bloqué](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/03-creer/#quand-vous-etes-bloque) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Dans cet ordre, et pas dans un autre :
 
@@ -234,6 +282,8 @@ La quatrième est la plus rapide, et la moins utile.
 
 ## Restitution croisée
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La restitution croisée](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/#la-restitution-croisee) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 Vous laissez votre jeu ouvert et vous allez jouer à celui de quelqu'un
 d'autre, sans explication.
 
@@ -244,6 +294,8 @@ Aujourd'hui, quelqu'un lit votre programme en y jouant.
 
 ## Si l'écart est grand
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : La restitution croisée](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/#la-restitution-croisee) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 La question n'est pas _"elle n'a pas compris"_.
@@ -252,6 +304,8 @@ La question est _"qu'est-ce que mon programme ne dit pas clairement ?"_
 
 ## À vous de jouer !
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : À faire pour la séance suivante](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/#a-faire-pour-la-seance-suivante) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - Terminer le jeu s'il n'est pas fini, et garder son lien de partage.
 - Corriger votre diagramme pour qu'il corresponde à ce que le programme **fait**,
   et non à ce que vous aviez prévu.
@@ -259,6 +313,8 @@ La question est _"qu'est-ce que mon programme ne dit pas clairement ?"_
   vous ont gêné.
 
 ## Une note sur l'outil
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : À faire pour la séance suivante](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/#a-faire-pour-la-seance-suivante) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 MakeCode est publié sous licence MIT et son code source est public.
 
@@ -269,6 +325,8 @@ On n'y met donc rien de personnel. C'est un réflexe à prendre pour tous les
 outils en ligne que vous utiliserez.
 
 ## Questions
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 02](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/02-programmer-sans-ecrire-de-code/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 
