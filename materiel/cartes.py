@@ -84,9 +84,14 @@ def highlight(code):
     return "".join(out)
 
 
-def card(kind, card_id, body, show_footer=True):
+def card(kind, card_id, body, show_footer=True, footer_text=None):
     label, color = KINDS[kind]
-    footer = f"<footer>{card_id}</footer>" if show_footer else ""
+    if footer_text is not None:
+        footer = f"<footer>{html.escape(str(footer_text))}</footer>"
+    elif show_footer:
+        footer = f"<footer>{card_id}</footer>"
+    else:
+        footer = ""
     return f"""
 <section class="card card-{kind}">
   <header style="background:{color}">{label}</header>
@@ -131,6 +136,54 @@ def array_body(name, before, after, before_label="Au début", after_label="À la
   <tr class="indices"><th></th>{indices}</tr>
   {row(after_label, after)}
 </table>"""
+
+
+def array_steps_body(name, steps, note=None, marks=None, icons=None):
+    """Toutes les étapes par lesquelles un tableau passe, une rangée par étape.
+
+    `steps` est une liste de couples (étiquette, valeurs), la première étant
+    en général l'état de départ. La taille de police s'adapte au nombre de
+    rangées pour que tout tienne sur la carte.
+
+    `marks` est une liste parallèle à `steps`, un dict {indice: 'read' |
+    'write' | 'both'} par rangée, pour colorer une case et y poser une icône
+    (`icons`, un dict {'read': svg, 'write': svg}). Une case 'both' empile les
+    deux icônes plutôt que de les poser côte à côte : la lecture de la
+    rangée en cours ne doit pas se disputer l'attention avec le chiffre.
+    """
+    row_count = len(steps)
+    size_class = f"array-steps-{min(row_count, 6)}"
+    indices = "".join(f"<th>{i}</th>" for i in range(len(steps[0][1])))
+    marks = marks if marks is not None else [{}] * len(steps)
+
+    def cell(index, value, row_marks):
+        mark = row_marks.get(index)
+        if mark is None:
+            return f"<td>{html.escape(str(value))}</td>"
+        icon_parts = []
+        if mark in ("read", "both"):
+            icon_parts.append(f'<span class="cell-icon icon-read">{icons["read"]}</span>')
+        if mark in ("write", "both"):
+            icon_parts.append(f'<span class="cell-icon icon-write">{icons["write"]}</span>')
+        stacked = " cell-icons-stacked" if mark == "both" else ""
+        icon_html = f'<span class="cell-icons{stacked}">{"".join(icon_parts)}</span>'
+        return f'<td class="cell-{mark}">{icon_html}{html.escape(str(value))}</td>'
+
+    rows = "".join(
+        f'<tr><th class="row-label">{html.escape(label)}</th>'
+        + "".join(cell(index, v, row_marks) for index, v in enumerate(values))
+        + "</tr>"
+        for (label, values), row_marks in zip(steps, marks)
+    )
+    note_html = f'<p class="array-note">{html.escape(note)}</p>' if note else ""
+    return f"""<div class="array-wrap">
+<table class="array {size_class}">
+  <caption><code>{html.escape(name)}</code></caption>
+  <tr class="indices"><th></th>{indices}</tr>
+  {rows}
+</table>
+{note_html}
+</div>"""
 
 
 def one_per_page(cards):
