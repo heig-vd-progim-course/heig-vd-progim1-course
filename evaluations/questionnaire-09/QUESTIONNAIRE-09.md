@@ -1,6 +1,7 @@
 ---
 title: "[ProgIM1 2026-2027]"
-subtitle: "Questionnaire de la séance 09 - Grilles, fonctions et code secret, étape 2"
+subtitle:
+  "Questionnaire de la séance 09 - Grilles, fonctions et code secret, étape 2"
 lang: "fr"
 geometry: "top=2cm, bottom=2cm, left=2cm, right=2cm"
 fontsize: "11pt"
@@ -54,13 +55,13 @@ Générer le PDF depuis la racine du dépôt :
 
 ## Consignes
 
-- Remplissez ce questionnaire **à la main**, chez vous, et rendez-le **au
-  début de la séance 10**.
+- Remplissez ce questionnaire **à la main**, chez vous, et rendez-le **au début
+  de la séance 10**.
 - Il ne s'agit pas de réciter le cours. Répondez avec vos mots, à partir de ce
-  que vous avez programmé. Une réponse incomplète mais sincère vaut mieux
-  qu'une réponse parfaite recopiée.
-- Le questionnaire est **validé** s'il est rendu à temps et si chaque question
-  a une réponse réfléchie. _"Je ne sais pas, voici ce que j'ai essayé"_ est une
+  que vous avez programmé. Une réponse incomplète mais sincère vaut mieux qu'une
+  réponse parfaite recopiée.
+- Le questionnaire est **validé** s'il est rendu à temps et si chaque question a
+  une réponse réfléchie. _"Je ne sais pas, voici ce que j'ai essayé"_ est une
   réponse valable. Il compte pour 2,5% de la note.
 - Vous pouvez relire le support et votre code. Les questions de l'oral
   ressembleront à celles-ci, sans support : c'est aussi un entraînement.
@@ -69,9 +70,9 @@ Générer le PDF depuis la racine du dépôt :
 
 ### Question 1
 
-Le code secret est `1 1 2 2`. La personne propose `2 1 1 3`. Combien de
-chiffres bien placés et mal placés votre jeu annonce-t-il ? Vérifiez en
-refaisant le comptage par chiffre, chiffre par chiffre, comme votre fonction
+Le code secret est `1 1 2 2`. La personne propose `2 1 1 3`. Combien de chiffres
+bien placés et mal placés votre jeu annonce-t-il ? Vérifiez en refaisant le
+comptage par chiffre, chiffre par chiffre, comme votre fonction
 `countMisplaced`.
 
 ```{=latex}
@@ -92,20 +93,7 @@ rate ses dix essais ? Expliquez, ligne de la grille par ligne de la grille.
 ### Question 3
 
 Votre fonction `storeGuess` ne rend rien, et pourtant `main` voit la nouvelle
-ligne de la grille. En séance 05, la fonction `addBonus` modifiait une note, et
-la note de `main` n'avait pas changé. Expliquez la différence à quelqu'un qui
-n'a pas suivi le cours.
-
-```{=latex}
-\answerbox{9cm}
-```
-
-### Question 4
-
-Avec la grille des notes de la séance (trois personnes, quatre examens),
-quelqu'un écrit `j < grades.length` dans la boucle intérieure, au lieu de
-`j < grades[i].length`. Le programme ne s'arrête pas. Que calcule-t-il
-vraiment ? Avec quelle forme de grille l'erreur passerait-elle inaperçue ?
+ligne de la grille. Expliquez pourquoi à quelqu'un qui n'a pas suivi le cours.
 
 ```{=latex}
 \answerbox{9cm}
@@ -113,18 +101,17 @@ vraiment ? Avec quelle forme de grille l'erreur passerait-elle inaperçue ?
 
 ## Partie 2 - Revenir sur votre manière de travailler
 
-### Question 5
+### Question 4
 
-Vous avez découpé votre `main` en fonctions. Laquelle a été la plus difficile
-à écrire ? Comment avez-vous vérifié qu'elle marchait **avant** de l'utiliser
-dans le jeu ? Si vous ne l'avez pas vérifiée seule, que feriez-vous
-autrement ?
+Vous avez découpé votre `main` en fonctions. Laquelle a été la plus difficile à
+écrire ? Comment avez-vous vérifié qu'elle marchait **avant** de l'utiliser dans
+le jeu ? Si vous ne l'avez pas vérifiée seule, que feriez-vous autrement ?
 
 ```{=latex}
 \answerbox{12cm}
 ```
 
-### Question 6
+### Question 5
 
 Où en est votre code secret ?
 
@@ -139,7 +126,7 @@ l'exécutez.
 \answerbox{6cm}
 ```
 
-### Question 7
+### Question 6
 
 Écrivez une question précise que vous vous posez encore sur les grilles ou sur
 les fonctions qui reçoivent un tableau. _"Je n'ai rien compris"_ n'est pas une
@@ -150,7 +137,7 @@ est une.
 \answerbox{5cm}
 ```
 
-### Question 8
+### Question 7
 
 Avez-vous utilisé une aide extérieure (une personne, un site, un outil
 d'intelligence artificielle) pour l'étape 2 ou pour ce questionnaire ? Si oui :

@@ -201,6 +201,88 @@ Personne 3 : 13.5
     }
     ```
 
+### Programme F
+
+C'est le programme de l'étape 6 de la
+[théorie](01-des-lignes-et-des-colonnes.md#etape-6-lignes-ou-colonnes) :
+`j < grades.length` dans la boucle intérieure, au lieu de
+`j < grades[i].length`. Il ne s'arrête pas, et il affiche `3.75`, `3.0` et
+`3.75`.
+
+```java title="Main.java" linenums="1" hl_lines="11"
+public class Main {
+    public static void main(String[] args) {
+        double[][] grades = {
+            {5, 6, 4, 5},
+            {4, 3.5, 4.5, 4},
+            {6, 5.5, 3.5, 3}
+        };
+
+        for (int i = 0; i < grades.length; i++) {
+            double sum = 0;
+            for (int j = 0; j < grades.length; j++) {
+                sum = sum + grades[i][j];
+            }
+            System.out.println("Personne " + (i + 1) + " : " + (sum / grades[i].length));
+        }
+    }
+}
+```
+
+1. Pour la personne 1, écrivez sur papier les notes additionnées, puis le nombre
+   par lequel la somme est divisée. Que calcule le programme, vraiment ?
+2. **Sans toucher aux boucles**, modifiez la grille pour que le bug ne se voie
+   plus : chaque moyenne affichée doit être juste. Exécutez pour vérifier.
+3. Quelle forme ont les grilles qui cachent ce bug ?
+4. Corrigez le bug, et vérifiez que votre grille donne toujours les mêmes
+   moyennes.
+
+??? note "Une solution possible"
+
+    1. La boucle `j` s'arrête avant `grades.length`, qui vaut 3, le nombre de
+       lignes. Elle additionne `5`, `6` et `4`, soit 15, et oublie la quatrième
+       note. La division, elle, se fait par `grades[i].length`, qui vaut 4 :
+       15 / 4 donne `3.75`. Le programme calcule la somme des trois premières
+       notes, divisée par quatre.
+    2. Il suffit que le nombre de lignes soit égal au nombre de colonnes. En
+       retirant le quatrième examen :
+
+        ```java title="Main.java" linenums="1" hl_lines="4-6"
+        public class Main {
+            public static void main(String[] args) {
+                double[][] grades = {
+                    {5, 6, 4},
+                    {4, 3.5, 4.5},
+                    {6, 5.5, 3.5}
+                };
+
+                for (int i = 0; i < grades.length; i++) {
+                    double sum = 0;
+                    for (int j = 0; j < grades.length; j++) {
+                        sum = sum + grades[i][j];
+                    }
+                    System.out.println("Personne " + (i + 1) + " : " + (sum / grades[i].length));
+                }
+            }
+        }
+        ```
+
+        ```text
+        Personne 1 : 5.0
+        Personne 2 : 4.0
+        Personne 3 : 5.0
+        ```
+
+        Ajouter une quatrième personne, avec quatre notes, marche aussi : la
+        grille a alors quatre lignes et quatre colonnes.
+
+    3. Les grilles **carrées**, autant de lignes que de colonnes. Le bug est
+       toujours là : il se montrera dès que la grille ne sera plus carrée.
+       C'est pour cela que les notes de la théorie comptent quatre examens
+       pour trois personnes.
+    4. À la ligne 11, `j < grades[i].length`. Les moyennes ne changent pas :
+       sur une grille carrée, les deux `length` valent la même chose.
+
 ## 3. Écrire une fonction
 
 Partez de la grille `grades`. Écrivez une fonction `countPassed` qui reçoit les

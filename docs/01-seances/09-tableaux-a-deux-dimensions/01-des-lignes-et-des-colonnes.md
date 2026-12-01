@@ -379,8 +379,9 @@ chaque personne n'est jamais additionnée. La division, elle, compte quatre
 notes.
 
 C'est plus sournois que l'indice de trop de la séance 08 : rien ne s'arrête,
-rien ne prévient. Avec une grille carrée, de trois lignes et trois colonnes,
-l'erreur serait même invisible.
+rien ne prévient. Et avec certaines grilles, l'erreur ne se voit même pas : le
+[programme F de l'atelier](04-atelier-grilles-et-fonctions.md#programme-f) vous
+les fait chercher.
 
 !!! tip "Quelle `length` pour quelle boucle"
 
