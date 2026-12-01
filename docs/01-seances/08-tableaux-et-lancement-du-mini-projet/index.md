@@ -16,7 +16,9 @@ Ce travail est sous licence [CC BY-SA 4.0][licence].
 - Atelier : [Tableaux](04-atelier-tableaux.md)
 - Mini-projet : [Code secret - Étape 1](05-code-secret-etape-1.md)
 - Questionnaire à rendre en séance 09 :
-  [Questionnaire 08 (PDF)](../../00-organisation/questionnaire-08.pdf)
+  [Questionnaire 08 (PDF)](../../00-organisation/questionnaire-08.pdf),
+  aussi disponible en
+  [version grand format (Verdana 16, pour qui en a besoin)](../../00-organisation/questionnaire-08-verdana-16.pdf)
 - Notes pour l'équipe enseignante :
   [Lien vers les notes](../../98-equipe-enseignante/08-tableaux-et-lancement-du-mini-projet.md)
 
@@ -88,7 +90,9 @@ Les tableaux sont évalués à l'oral de la session d'examens.
 Le [questionnaire 08](../../00-organisation/questionnaire-08.pdf), distribué en
 fin de séance, est à rendre rempli à la main au début de la séance 09. Il compte
 pour 2,5% de la note : voir la page
-[Évaluation](../../00-organisation/01-evaluation.md#les-questionnaires-10).
+[Évaluation](../../00-organisation/01-evaluation.md#les-questionnaires-10). Une
+[version grand format](../../00-organisation/questionnaire-08-verdana-16.pdf)
+(Verdana, taille 16, interligne 1.5) existe aussi, pour qui en a besoin.
 
 ## À faire pour la semaine suivante
 

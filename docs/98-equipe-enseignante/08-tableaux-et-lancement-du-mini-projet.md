@@ -66,7 +66,7 @@ même si une partie des réponses vient d'une aide extérieure.
 | Quoi                              | Détail                                                                                                         |
 | :-------------------------------- | :------------------------------------------------------------------------------------------------------------- |
 | Imprimer les cartes               | [Le PDF des cartes](materiel/08-tableaux-cartes.pdf), 49 pages, **en couleur**, recto seul                     |
-| Imprimer les questionnaires       | [Le questionnaire 08](../00-organisation/questionnaire-08.pdf), 5 pages, un par personne, recto verso          |
+| Imprimer les questionnaires       | [Le questionnaire 08](../00-organisation/questionnaire-08.pdf), 5 pages, un par personne, recto verso. Aussi disponible en [grand format](../00-organisation/questionnaire-08-verdana-16.pdf) (Verdana 16, 8 pages), pour qui en a besoin |
 | Tester les quiz                   | Sur le site publié, depuis le réseau de l'école : les confettis viennent d'un CDN                              |
 | Exécuter l'étape 1 du code secret | Les trois solutions de la page, avec le JDK du cours, pour avoir le jeu prêt à montrer                         |
 | Préparer Classroom50              | Pas pour cette séance, mais le rendu de la séance 12 en dépend : créer la classe et le dépôt modèle à l'avance |
@@ -128,7 +128,11 @@ connue, les notes ont disparu.
 1. Distribuer une carte par personne, face cachée, mélangées.
 2. Lancer la recherche des quatuors : 12 minutes. Pas de consigne sur la manière
    de s'y prendre : les personnes s'organisent.
-3. Vérification par quatuor, avec la page de solutions : 3 minutes.
+3. Vérification par quatuor, avec la page de solutions : 3 minutes. Chaque
+   carte porte en bas à droite un code à trois chiffres sans signification
+   propre ; la colonne **Codes** de la page de solutions réunit les quatre
+   codes d'un même quatuor. Comparer ces codes va plus vite que relire le
+   contenu de chaque carte.
 4. Débriefing : 5 minutes.
 
 ### Débriefing
