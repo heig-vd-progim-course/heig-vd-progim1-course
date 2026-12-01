@@ -32,7 +32,7 @@ chaque séance, vous fait revenir sur ce que vous avez programmé.
 |      — | **Évaluation écrite** (50 %)                                               | Papier et crayon, sans ressources |
 |     07 | [Boucles](07-boucles/index.md)                                             | `while`, `for`, `do-while`, trois ingrédients d'une boucle |
 |     08 | [Tableaux et lancement du mini-projet](08-tableaux-et-lancement-du-mini-projet/index.md) | Ranger plusieurs valeurs, les parcourir. Code secret, étape 1 |
-|     09 | [Tableaux à deux dimensions](09-tableaux-a-deux-dimensions.md)             | Grilles, tableau en paramètre. Code secret, étape 2 |
+|     09 | [Tableaux à deux dimensions](09-tableaux-a-deux-dimensions/index.md)       | Grilles, tableau en paramètre. Code secret, étape 2 |
 |     10 | [Exceptions](10-exceptions.md)                                             | Lire une exception, la rattraper. Code secret, étape 3 |
 |     11 | [Hasard et tri](11-hasard-et-tri.md)                                       | Tirer au hasard, trier. Code secret, étape 4 |
 |     12 | [Git et bilan](12-git-et-bilan.md)                                         | Rendre son jeu, rappels, évaluation du cours |
