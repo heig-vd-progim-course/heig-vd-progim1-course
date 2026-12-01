@@ -33,14 +33,14 @@ quatre examens :
 | Personne 2 |      4.0 |      3.5 |      4.5 |      4.0 |
 | Personne 3 |      6.0 |      5.5 |      3.5 |      3.0 |
 
-On veut la moyenne de chaque personne, puis la moyenne de chaque examen.
+Nous aimerions la moyenne de chaque personne, puis la moyenne de chaque examen.
 
 ## Étape 1 : un tableau par personne
 
-Avec ce que vous connaissez, la solution la plus directe est un tableau par
-personne :
+Avec ce que nous savons, la solution la plus directe est un tableau par
+personne, et le calcul de la séance 08 pour chacun :
 
-```java title="Main.java" linenums="1" hl_lines="3-5 7-17"
+```java title="Main.java" linenums="1" hl_lines="3-5 7-11 13-17 19-23"
 public class Main {
     public static void main(String[] args) {
         double[] grades1 = {5, 6, 4, 5};
@@ -58,6 +58,12 @@ public class Main {
             sum2 = sum2 + grades2[i];
         }
         System.out.println("Personne 2 : " + (sum2 / grades2.length));
+
+        double sum3 = 0;
+        for (int i = 0; i < grades3.length; i++) {
+            sum3 = sum3 + grades3[i];
+        }
+        System.out.println("Personne 3 : " + (sum3 / grades3.length));
     }
 }
 ```
@@ -65,19 +71,32 @@ public class Main {
 ```text
 Personne 1 : 5.0
 Personne 2 : 4.0
+Personne 3 : 4.5
 ```
 
-Le programme n'est pas fini : il manque la personne 3. Il faudrait une troisième
-copie des lignes 7 à 11, où seul le numéro change. Avec trente personnes, trente
-tableaux et trente copies.
+Le programme fonctionne. Mais regardez les lignes 7 à 11, 13 à 17 et 19 à 23 :
+c'est trois fois le même calcul, où seul le numéro change. Le code est
+**redondant**, et cette redondance coûte cher :
 
-C'est la gêne de l'étape 1 de la séance 08, un étage plus haut : là, cinq
-variables pour cinq notes ; ici, trois tableaux pour trois personnes. La réponse
-est la même : ranger les tableaux eux-mêmes dans un tableau.
+- **Une personne de plus**, c'est un tableau de plus, et cinq lignes copiées où
+  il faut changer trois numéros sans en oublier un. Avec trente personnes,
+  trente tableaux et trente copies.
+- **Un calcul qui change**, par exemple arrondir la moyenne au dixième, se
+  corrige à trois endroits. Oubliez-en un, et une seule personne a une moyenne
+  fausse.
+- **La moyenne d'un examen** demanderait d'aller chercher une note dans chacun
+  des trois tableaux, par son nom : `grades1[0]`, `grades2[0]`, `grades3[0]`.
+  Aucune boucle ne sait passer d'un nom de variable à un autre.
+
+Beaucoup de code à écrire, et surtout à entretenir. C'est la gêne de l'étape 1
+de la séance 08, un étage plus haut : là, cinq variables pour cinq notes ; ici,
+trois tableaux pour trois personnes. La réponse est la même : si les notes
+tenaient dans un tableau, les tableaux peuvent tenir dans un tableau.
 
 ## Étape 2 : un tableau de tableaux
 
-Un **tableau à deux dimensions** est un tableau dont chaque case contient un
+Voici la solution : les trois tableaux de notes, rangés dans un seul. Un
+**tableau à deux dimensions** est un tableau dont chaque case contient un
 tableau. On l'appelle aussi une **grille** : des lignes et des colonnes.
 
 ```java title="Main.java" linenums="1" hl_lines="3-7 9-11"
@@ -145,8 +164,9 @@ La ligne d'abord, la colonne ensuite : ligne 2 (la troisième personne), colonne
 
 ## Étape 3 : lire, écrire, une ligne entière
 
-Une case s'utilise comme une variable : on la lit, et on peut lui affecter une
-nouvelle valeur.
+Nous aimerions corriger une note : la dernière note de la troisième personne
+était fausse, c'est 4 et non 3. Une case s'utilise comme une variable : on la
+lit, et on peut lui affecter une nouvelle valeur.
 
 ```java title="Main.java" linenums="1" hl_lines="9-11"
 public class Main {
@@ -206,8 +226,9 @@ public class Main {
 
 ## Étape 4 : parcourir une ligne
 
-Une ligne est un tableau : la boucle de parcours de la séance 08 s'y applique.
-Moyenne de la personne 2, la ligne 1 :
+Revenons à notre but : la moyenne de chaque personne. Commençons par une seule,
+la personne 2. Ses notes sont la ligne 1, et une ligne est un tableau : la
+boucle de parcours de la séance 08 s'y applique telle quelle.
 
 ```java title="Main.java" linenums="1" hl_lines="9-13"
 public class Main {
@@ -234,13 +255,15 @@ Personne 2 : 4.0
 La boucle s'appelle `j`, et non `i` : elle parcourt les **colonnes**. L'usage,
 que nous suivrons, réserve `i` aux lignes et `j` aux colonnes.
 
-Ce programme ne calcule que la personne 2. Pour les trois personnes, le `1` doit
-prendre les valeurs 0, 1 et 2 : c'est le travail d'une deuxième boucle.
+Ce programme ne calcule que la personne 2. Pour les trois personnes, nous
+pourrions copier les lignes 9 à 13 trois fois, en changeant le `1` en `0`, `1`
+et `2`... et nous serions revenus à la redondance de l'étape 1. Or un nombre qui
+prend les valeurs 0, 1 et 2, c'est exactement ce que fait une boucle.
 
 ## Étape 5 : deux boucles imbriquées
 
-Remplaçons le `1` par `i`, et faisons varier `i` avec une boucle **autour** de
-la première :
+Remplaçons le `1` par `i`, et faisons varier `i` avec une deuxième boucle,
+**autour** de la première :
 
 === "Avant"
 
@@ -291,8 +314,10 @@ Personne 3 : 4.5
 ```
 
 Le programme de l'étape 4 est devenu le **corps** d'une boucle sur les lignes,
-lignes 9 à 15. Chaque `1` est devenu `i`. Et `sum` est déclaré **dans** la
-boucle extérieure, ligne 10 : il repart de 0 pour chaque personne.
+lignes 9 à 15. Chaque `1` est devenu `i`. Les trois copies de l'étape 1 sont
+devenues **une seule** boucle : avec trente personnes, il suffit d'ajouter des
+lignes à la grille, et le programme ne change pas. Et `sum` est déclaré **dans**
+la boucle extérieure, ligne 10 : il repart de 0 pour chaque personne.
 
 Les deux boucles ne tournent pas côte à côte : l'une est **dans** l'autre. Pour
 chaque tour de la boucle `i`, la boucle `j` fait tous ses tours :
@@ -387,9 +412,10 @@ taille.
 
 ## Étape 7 : parcourir par colonne
 
-La moyenne de chaque **examen** se calcule sur une colonne. Il suffit d'échanger
-les deux boucles : la boucle extérieure parcourt les colonnes, la boucle
-intérieure les lignes.
+Nous aimerions maintenant la moyenne de chaque **examen**. À l'étape 1, c'était
+impossible sans aller chercher une note dans chaque tableau, par son nom. Avec
+la grille, un examen est une colonne. Il suffit d'échanger les deux boucles : la
+boucle extérieure parcourt les colonnes, la boucle intérieure les lignes.
 
 ```java title="Main.java" linenums="1" hl_lines="9 11-12 14"
 public class Main {
@@ -425,8 +451,12 @@ pour les quatre colonnes ; `grades.length`, ligne 11, pour les trois lignes.
 
 ## Étape 8 : créer une grille vide, et l'afficher
 
-Comme en séance 08, une grille peut être créée avec sa seule taille, puis
-remplie. Le nombre de lignes vient d'abord, celui des colonnes ensuite :
+Nous aimerions voir une grille entière, ligne par ligne. L'étape 3 l'a montré :
+`Arrays.toString` n'affiche que des adresses. Il faut parcourir la grille, et
+afficher les valeurs d'une ligne **sans** passer à la ligne entre elles.
+
+L'exemple crée aussi une grille avec sa seule taille, comme en séance 08, puis
+la remplit. Le nombre de lignes vient d'abord, celui des colonnes ensuite :
 
 ```java title="Main.java" linenums="1" hl_lines="3 5-9 11-16"
 public class Main {
