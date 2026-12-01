@@ -334,7 +334,7 @@ méthode de `String`**. Aucun exemple ne doit en contenir, y compris au tableau.
 
 Les pièges propres à cette séance :
 
-- montrer une fonction `max(a, b)` ou `isPassing(grade)` : elles demandent un
+- montrer une fonction `findMax(a, b)` ou `isPassing(grade)` : elles demandent un
   `if` ou une comparaison, réservés à la séance 06 ;
 - montrer la récursivité, comme le fait OpenClassrooms : elle demande une
   condition d'arrêt ;

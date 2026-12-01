@@ -423,12 +423,12 @@ Pour laquelle de ces fonctions un `switch` est-il le bon choix ?
 
 - [ ] `describe(double average)`, qui rend l'appréciation d'une moyenne
 - [ ] `computeTicketPrice(int age)`, gratuit avant 6 ans, 10 francs avant 16 ans
-- [x] `monthName(int month)`, qui rend _"janvier"_ pour 1, _"février"_ pour 2...
+- [x] `getMonthName(int month)`, qui rend _"janvier"_ pour 1, _"février"_ pour 2...
 - [ ] `isValidGrade(double grade)`, entre 1 et 6
 
 <div class="quiz-explanation" markdown>
 
-Seul `monthName` associe une valeur exacte à chaque résultat. Les trois autres
+Seul `getMonthName` associe une valeur exacte à chaque résultat. Les trois autres
 testent des **intervalles** : _"avant 6 ans"_, _"entre 1 et 6"_. C'est le
 travail de `<`, `>=` et `else if`. Et deux d'entre elles portent sur un
 `double`.

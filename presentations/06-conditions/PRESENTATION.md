@@ -715,17 +715,17 @@ A. `describe(double average)`, l'appréciation d'une moyenne
 
 B. `computeTicketPrice(int age)`, gratuit avant 6 ans, 10 francs avant 16
 
-C. `monthName(int month)`, _"janvier"_ pour 1, _"février"_ pour 2...
+C. `getMonthName(int month)`, _"janvier"_ pour 1, _"février"_ pour 2...
 
 D. `isValidGrade(double grade)`, entre 1 et 6
 
-## C. `monthName`
+## C. `getMonthName`
 
 <!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Ce que switch ne sait pas faire](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#ce-que-switch-ne-sait-pas-faire) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 
-Seul `monthName` associe une **valeur exacte** à chaque résultat.
+Seul `getMonthName` associe une **valeur exacte** à chaque résultat.
 
 Les trois autres testent des **intervalles**.
 
