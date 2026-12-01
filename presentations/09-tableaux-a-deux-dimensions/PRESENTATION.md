@@ -56,7 +56,7 @@ consultez le [support de cours][cours]._
 | Personne 2 |      4.0 |      3.5 |      4.5 |      4.0 |
 | Personne 3 |      6.0 |      5.5 |      3.5 |      3.0 |
 
-La moyenne de chaque personne, puis de chaque examen.
+Nous aimerions la moyenne de chaque personne, puis de chaque examen.
 
 ## Objectifs de cette séance (1/2)
 
@@ -74,9 +74,7 @@ La moyenne de chaque personne, puis de chaque examen.
   tableau ;
 - expliquer pourquoi une fonction peut modifier le tableau qu'on lui passe.
 
-## Étape 1 : un tableau par personne
-
-<small>
+## Étape 1 : un tableau par personne (1/2)
 
 <small>
 
@@ -92,29 +90,47 @@ public class Main {
             sum1 = sum1 + grades1[i];
         }
         System.out.println("Personne 1 : " + (sum1 / grades1.length));
+```
 
+</small>
+
+## Étape 1 : un tableau par personne (2/2)
+
+<small>
+
+```java
         double sum2 = 0;
         for (int i = 0; i < grades2.length; i++) {
             sum2 = sum2 + grades2[i];
         }
         System.out.println("Personne 2 : " + (sum2 / grades2.length));
+
+        double sum3 = 0;
+        for (int i = 0; i < grades3.length; i++) {
+            sum3 = sum3 + grades3[i];
+        }
+        System.out.println("Personne 3 : " + (sum3 / grades3.length));
     }
 }
 ```
 
 </small>
 
-</small>
+`Personne 1 : 5.0`, `Personne 2 : 4.0`, `Personne 3 : 4.5`
 
-## Et avec trente personnes ?
+## Trois fois le même calcul
 
-<!-- _class: lead -->
+Le programme fonctionne, mais il est **redondant** :
 
-`Personne 1 : 5.0`, `Personne 2 : 4.0`... et la personne 3 ?
+- **Une personne de plus** : un tableau, et cinq lignes copiées où changer trois
+  numéros.
+- **Un calcul qui change** : à corriger trois fois, sans en oublier.
+- **La moyenne d'un examen** : `grades1[0]`, `grades2[0]`, `grades3[0]`...
+  aucune boucle ne passe d'un nom à l'autre.
 
-Une copie de plus par personne. Seul le numéro change.
+Les notes tenaient dans un tableau. Et les tableaux ?
 
-## Étape 2 : un tableau de tableaux
+## Étape 2 : les tableaux dans un tableau
 
 <small>
 
@@ -150,7 +166,7 @@ public class Main {
 - `grades.length` : le nombre de lignes, 3.
 - `grades[0].length` : le nombre de colonnes, 4.
 
-## Étape 3 : lire et écrire (lignes 9 à 11)
+## Étape 3 : corriger une note (lignes 9 à 11)
 
 <small>
 
@@ -231,7 +247,17 @@ public class Main {
 
 </small>
 
-`Personne 2 : 4.0` : et pour les trois personnes ?
+`Personne 2 : 4.0`
+
+## Et pour les trois personnes ?
+
+<!-- _class: lead -->
+
+Copier trois fois les lignes 9 à 13, en changeant le `1` ?
+
+Retour à la redondance de l'étape 1.
+
+Un nombre qui prend les valeurs 0, 1 et 2 : c'est une **boucle**.
 
 ## Étape 5 : deux boucles (lignes 9 à 15)
 
@@ -271,9 +297,10 @@ public class Main {
 |   0 |   1 |            6.0 |                 11.0 |
 |   0 |   2 |            4.0 |                 15.0 |
 |   0 |   3 |            5.0 |                 20.0 |
-|   1 |   0 |            4.0 |                  4.0 |
 
 `Personne 1 : 5.0`, `Personne 2 : 4.0`, `Personne 3 : 4.5`
+
+Les trois copies de l'étape 1 sont devenues **une seule** boucle.
 
 ## Étape 6 : lignes ou colonnes ? (ligne 11)
 
@@ -317,7 +344,7 @@ jamais additionnée.
 Boucle `i`, les lignes : `grades.length`. Boucle `j`, les colonnes :
 `grades[i].length`.
 
-## Étape 7 : par colonne (lignes 9 et 11)
+## Étape 7 : la moyenne d'un examen (lignes 9 et 11)
 
 <small>
 
@@ -356,7 +383,7 @@ public class Main {
 La case reste `grades[i][j]` : la ligne d'abord, quel que soit l'ordre des
 boucles.
 
-## Étape 8 : créer une grille vide, et l'afficher
+## Étape 8 : voir la grille entière
 
 <small>
 
@@ -405,6 +432,16 @@ public class Main {
 
 **Un quatuor, ce sont quatre cartes qui décrivent le même programme.**
 
+## La moyenne, écrite encore et encore
+
+<!-- _class: lead -->
+
+En séance 08, puis aux étapes 4 et 5 : une somme, une boucle, une division.
+
+Chaque fois, les mêmes lignes recopiées.
+
+Nous aimerions l'écrire **une fois**, et la réutiliser.
+
 ## Un tableau en paramètre (1/2)
 
 ```java
@@ -442,6 +479,14 @@ public class Main {
 </small>
 
 `computeAverage(grades[i])` : une ligne de la grille est un `double[]`.
+
+## Garder les moyennes
+
+<!-- _class: lead -->
+
+Le programme affiche les moyennes, puis les oublie.
+
+Une fonction ne rend qu'une seule valeur... et un tableau **est** une valeur.
 
 ## Rendre un tableau (1/2)
 
@@ -496,17 +541,36 @@ public class Main {
 
 `[5.0, 4.0, 4.5]` : une moyenne par personne.
 
-## En séance 05 : `addBonus(double grade)`
+## Un bonus pour toutes les notes (avant)
 
-<!-- _class: lead -->
+<small>
 
-La fonction ajoute 0.5 à son paramètre.
+<small>
 
-`Dans main, grade vaut 4.0` : la note de `main` n'a pas bougé.
+```java
+import java.util.Arrays;
 
-La valeur est **copiée** à l'appel.
+public class Main {
+    public static double addBonus(double grade, double bonus) {
+        return grade + bonus;
+    }
 
-## Modifier le tableau reçu (lignes 6 et 13)
+    public static void main(String[] args) {
+        double[] grades = {4, 3.5, 4.5, 4};
+
+        for (int i = 0; i < grades.length; i++) {
+            grades[i] = addBonus(grades[i], 0.5);
+        }
+        System.out.println(Arrays.toString(grades));
+    }
+}
+```
+
+</small>
+
+</small>
+
+## Un bonus pour toutes les notes (après)
 
 <small>
 
@@ -535,9 +599,17 @@ public class Main {
 
 </small>
 
-## Le tableau n'est pas copié
+## Pourquoi les notes ont-elles changé ?
 
-`[4.5, 4.0, 5.0, 4.5]` : les notes de `main` **ont changé**.
+<!-- _class: lead -->
+
+`[4.5, 4.0, 5.0, 4.5]` : la boucle a quitté `main`, et `addBonus` ne rend
+**rien**.
+
+En séance 05, modifier un paramètre ne modifiait jamais l'argument : la valeur
+était **copiée**.
+
+## Le tableau n'est pas copié
 
 | Ce qu'on passe           | À l'appel, Java copie... | Une modification dans la fonction... |
 | :----------------------- | :----------------------- | :----------------------------------- |
