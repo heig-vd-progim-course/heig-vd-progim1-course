@@ -18,6 +18,8 @@ math: mathjax
 
 # Conditions
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 06](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!--
 _class: lead
 _paginate: false
@@ -34,6 +36,8 @@ _paginate: false
 
 ## _Retrouvez plus de détails dans le support de cours_
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 06](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 _Cette présentation est un résumé du support de cours. Pour plus de détails,
@@ -41,13 +45,17 @@ consultez le [support de cours][cours]._
 
 ## Pas à l'évaluation écrite
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Méthodes d'évaluation](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/#methodes-devaluation) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 L'évaluation écrite du **lundi 9 novembre** porte sur les séances **01 à 05**.
 
 Les conditions **n'y sont pas**. Elles seront à l'évaluation finale.
 
-## La semaine dernière : prédisez (1/3)
+## La séance précédente : prédisez (1/3)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 05](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/05-fonctions-et-portee/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -67,6 +75,8 @@ public class Main {
 
 ## `1 2 3 4 5`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 05](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/05-fonctions-et-portee/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Un programme commence **toujours** par `main`.
@@ -76,7 +86,9 @@ Les lignes 3 à 5 sont écrites **avant** la ligne 9, mais s'exécutent
 
 L'ordre d'exécution n'est pas l'ordre du fichier.
 
-## La semaine dernière : prédisez (2/3)
+## La séance précédente : prédisez (2/3)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 05](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/05-fonctions-et-portee/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Trois fonctions. Cette fois, les nombres sont dans l'ordre du fichier.
 
@@ -93,7 +105,9 @@ public class Main {
     }
 ```
 
-## La semaine dernière : prédisez (3/3)
+## La séance précédente : prédisez (3/3)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 05](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/05-fonctions-et-portee/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
     public static void main(String[] args) {
@@ -108,6 +122,8 @@ Qu'affiche ce programme, ligne après ligne ?
 
 ## `4 2 1 3 5`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 05](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/05-fonctions-et-portee/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 1. `main` affiche `4`, puis appelle `printOuter` et attend.
 2. `printOuter` affiche `2`, puis appelle `printInner` et attend.
 3. `printInner` affiche `1`, et rend la main.
@@ -116,6 +132,8 @@ Qu'affiche ce programme, ligne après ligne ?
 
 ## Aujourd'hui
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 05](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/05-fonctions-et-portee/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Jusqu'ici, **toutes** les lignes s'exécutent.
@@ -123,6 +141,8 @@ Jusqu'ici, **toutes** les lignes s'exécutent.
 Aujourd'hui, certaines vont être **sautées**.
 
 ## Objectifs de cette séance (1/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 À la fin de cette séance, vous devriez être capable de :
 
@@ -133,6 +153,8 @@ Aujourd'hui, certaines vont être **sautées**.
 
 ## Objectifs de cette séance (2/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - combiner des conditions avec `&&`, `||` et `!` ;
 - tester une condition à chaque limite ;
 - expliquer pourquoi on ne compare pas deux `double` avec `==` ;
@@ -140,9 +162,13 @@ Aujourd'hui, certaines vont être **sautées**.
 
 ## Le losange de la séance 01
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ![h:420](./images/diagramme-parapluie.svg)
 
 ## Le même, en Java
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -162,6 +188,8 @@ Avec `false`, la ligne 7 est sautée.
 
 ## Une condition vaut `true` ou `false`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une condition vaut true ou false](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/01-decider-avec-if/#une-condition-vaut-true-ou-false) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 | Opérateur | Se lit                   | Exemple      | Vaut    |
 | :-------: | :----------------------- | :----------- | :------ |
 |   `==`    | est égal à               | `4.5 == 4.5` | `true`  |
@@ -173,6 +201,8 @@ Avec `false`, la ligne 7 est sautée.
 
 ## Quiz
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une condition vaut true ou false](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/01-decider-avec-if/#une-condition-vaut-true-ou-false) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 `average` vaut 4. Que vaut `average > 4` ?
@@ -180,6 +210,8 @@ Avec `false`, la ligne 7 est sautée.
 A. `true` - B. `false` - C. `4` - D. Une erreur de compilation
 
 ## B. `false`
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une condition vaut true ou false](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/01-decider-avec-if/#une-condition-vaut-true-ou-false) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 
@@ -190,6 +222,8 @@ limite**.
 
 ## `=` range, `==` compare
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : = range, == compare](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/01-decider-avec-if/#range-compare) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 `if (average = 4) {`
 
 `Main.java:5: error: incompatible types: double cannot be converted to boolean`
@@ -199,6 +233,8 @@ limite**.
 - Correction : `if (average == 4)`.
 
 ## `if` et `else` : un seul des deux blocs
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : = range, == compare](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/01-decider-avec-if/#range-compare) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -217,6 +253,8 @@ public class Main {
 
 ## Toujours des accolades, jamais de `;`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : = range, == compare](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/01-decider-avec-if/#range-compare) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - Un `if` sans accolades ne contrôle que la ligne suivante. Une deuxième ligne
   ajoutée plus tard s'exécute **toujours**.
 - `if (average >= 4);` compile. Le `;` termine le `if`, et le bloc qui suit
@@ -225,6 +263,8 @@ public class Main {
 Dans ce cours : toujours des accolades.
 
 ## Une fonction qui répond oui ou non (1/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une fonction qui répond par oui ou par non](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/01-decider-avec-if/#une-fonction-qui-repond-par-oui-ou-par-non) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -244,6 +284,8 @@ public class Main {
 
 ## Une fonction qui répond oui ou non (2/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une fonction qui répond par oui ou par non](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/01-decider-avec-if/#une-fonction-qui-repond-par-oui-ou-par-non) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ```java
 public class Main {
     public static boolean hasPassed(double average) {
@@ -261,6 +303,8 @@ Même sortie. On rend **directement** la comparaison.
 
 ## Quiz
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une fonction qui répond par oui ou par non](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/01-decider-avec-if/#une-fonction-qui-repond-par-oui-ou-par-non) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 Laquelle est la plus simple **et** correcte ?
 
 A. `return average > 4;`
@@ -273,6 +317,8 @@ D. `if (average >= 4 == true) { return true; } else { return false; }`
 
 ## C. `return average >= 4;`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une fonction qui répond par oui ou par non](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/01-decider-avec-if/#une-fonction-qui-repond-par-oui-ou-par-non) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - A refuse la note 4.
 - B ne compile pas : `missing return statement`. Si la condition est fausse,
   rien n'est rendu.
@@ -281,6 +327,8 @@ D. `if (average >= 4 == true) { return true; } else { return false; }`
 Un nom qui pose une question : `hasPassed`, `isValid`, `canVote`.
 
 ## Une variable déclarée dans un bloc
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Une variable déclarée dans un bloc](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/01-decider-avec-if/#une-variable-declaree-dans-un-bloc) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 if (average >= 4) {
@@ -296,6 +344,8 @@ Déclarez-la **avant** le `if`.
 
 ## Atelier - Décider
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Atelier - Décider](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/02-atelier-decider/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 **Toute condition se teste avec trois valeurs : une qui la rend vraie, une qui
@@ -303,9 +353,13 @@ la rend fausse, et la valeur limite.**
 
 ## Plus de deux chemins
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Plus de deux chemins : else if](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/03-plusieurs-cas-et-operateurs-logiques/#plus-de-deux-chemins-else-if) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ![h:420](./images/diagramme-appreciation.svg)
 
 ## `else if` (1/2)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Plus de deux chemins : else if](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/03-plusieurs-cas-et-operateurs-logiques/#plus-de-deux-chemins-else-if) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -324,6 +378,8 @@ public class Main {
 
 ## `else if` (2/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Plus de deux chemins : else if](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/03-plusieurs-cas-et-operateurs-logiques/#plus-de-deux-chemins-else-if) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ```java
     public static void main(String[] args) {
         System.out.println(describe(6));
@@ -339,6 +395,8 @@ public class Main {
 De haut en bas, et **seule la première condition vraie** compte.
 
 ## Quiz : on inverse l'ordre
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Plus de deux chemins : else if](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/03-plusieurs-cas-et-operateurs-logiques/#plus-de-deux-chemins-else-if) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 if (average >= 4) {
@@ -356,6 +414,8 @@ if (average >= 4) {
 
 ## C. `"Suffisant"`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Plus de deux chemins : else if](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/03-plusieurs-cas-et-operateurs-logiques/#plus-de-deux-chemins-else-if) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 `6 >= 4` est vrai dès la première ligne. `Bien` et `Excellent` ne sont
@@ -364,6 +424,8 @@ if (average >= 4) {
 Aucune erreur de compilation. Avec `>=`, du plus grand au plus petit.
 
 ## Deux `if` ou `else if` ?
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : else if ou deux if ?](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/03-plusieurs-cas-et-operateurs-logiques/#else-if-ou-deux-if) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Avec `average` à 5.5 :
 
@@ -376,6 +438,8 @@ Deux `if` sont **indépendants**. Si les cas s'excluent : `else if`.
 
 ## Combiner des conditions
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Combiner des conditions](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/03-plusieurs-cas-et-operateurs-logiques/#combiner-des-conditions) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 | `a`     | `b`     | `a && b` | `a \|\| b` | `!a`    |
 | :------ | :------ | :------- | :--------- | :------ |
 | `true`  | `true`  | `true`   | `true`     | `false` |
@@ -386,6 +450,8 @@ Deux `if` sont **indépendants**. Si les cas s'excluent : `else if`.
 `&&` : les deux. `||` : au moins une. `!` : l'inverse.
 
 ## Entre 1 et 6
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Combiner des conditions](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/03-plusieurs-cas-et-operateurs-logiques/#combiner-des-conditions) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -405,6 +471,8 @@ public class Main {
 
 ## Pas de `1 <= grade <= 6`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Pas de 1 <= grade <= 6](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/03-plusieurs-cas-et-operateurs-logiques/#pas-de-1-grade-6) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 `return 1 <= grade <= 6;`
 
 `Main.java:3: error: bad operand types for binary operator '<='`
@@ -414,6 +482,8 @@ public class Main {
 - Une comparaison par condition, des parenthèses autour de chacune.
 
 ## Quiz
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Pas de 1 <= grade <= 6](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/03-plusieurs-cas-et-operateurs-logiques/#pas-de-1-grade-6) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Quelle condition est vraie quand `grade` est entre 1 et 6, limites comprises ?
 
@@ -427,11 +497,15 @@ D. `(grade > 1) && (grade < 6)`
 
 ## C. `(grade >= 1) && (grade <= 6)`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Pas de 1 <= grade <= 6](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/03-plusieurs-cas-et-operateurs-logiques/#pas-de-1-grade-6) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - A ne compile pas.
 - B est **toujours** vraie, même pour 7.
 - D refuse les limites, 1 et 6.
 
 ## Ne comparez pas deux `double` avec `==`
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Ne comparez pas deux double avec ==](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/03-plusieurs-cas-et-operateurs-logiques/#ne-comparez-pas-deux-double-avec) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 `computeAverage(3.3, 4.6)` vaut `3.9499999999999997`.
 
@@ -446,6 +520,8 @@ Décidez sur la valeur **arrondie**, celle qu'on affiche.
 
 ## Couvrir tous les cas : chaque limite
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Couvrir tous les cas](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/03-plusieurs-cas-et-operateurs-logiques/#couvrir-tous-les-cas) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 | Valeur     | Attendu                 |
 | :--------- | :---------------------- |
 | 6, 5.5     | Excellent               |
@@ -457,6 +533,8 @@ Chaque frontière est un endroit où un `>` à la place d'un `>=` passe inaperç
 
 ## Activité - Des conditions en quatuor
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Activité - Des conditions en quatuor](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/activite-des-conditions-en-quatuor/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 **Avant de rejoindre qui que ce soit, suivez le chemin de votre carte dans
@@ -466,12 +544,16 @@ Un énoncé, un diagramme, un code, une sortie.
 
 ## Atelier - Couvrir tous les cas
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Atelier - Couvrir tous les cas](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/04-atelier-couvrir-tous-les-cas/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 **Avant d'écrire une suite de conditions, écrivez le tableau des cas qu'elle
 doit couvrir, avec une valeur de chaque côté de chaque limite.**
 
 ## L'opérateur ternaire
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : L'opérateur ternaire](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#loperateur-ternaire) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 Choisir entre **deux valeurs** :
 
@@ -484,6 +566,8 @@ ligne :
 
 ## Pour des valeurs, pas pour des actions
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Pour des valeurs, pas pour des actions](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#pour-des-valeurs-pas-pour-des-actions) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 `(average >= 4) ? System.out.println("Réussi") : ...`
 
 `Main.java:4: error: not a statement`
@@ -493,6 +577,8 @@ ligne :
   `return average >= 4;`.
 
 ## Quiz
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Pour des valeurs, pas pour des actions](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#pour-des-valeurs-pas-pour-des-actions) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 
@@ -504,6 +590,8 @@ A. `10` - B. `20` - C. `true` - D. Rien, la ligne ne compile pas
 
 ## B. `20`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Pour des valeurs, pas pour des actions](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#pour-des-valeurs-pas-pour-des-actions) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 `16 < 16` est faux : on prend la valeur après les deux-points.
@@ -512,9 +600,11 @@ Le résultat est un `int`, pas le `boolean` de la condition.
 
 ## `switch` : des valeurs exactes (1/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : switch : choisir parmi des valeurs exactes](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#switch-choisir-parmi-des-valeurs-exactes) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ```java
 public class Main {
-    public static String dayName(int day) {
+    public static String getDayName(int day) {
         return switch (day) {
             case 1 -> "lundi";
             case 2 -> "mardi";
@@ -530,11 +620,13 @@ public class Main {
 
 ## `switch` : des valeurs exactes (2/2)
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : switch : choisir parmi des valeurs exactes](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#switch-choisir-parmi-des-valeurs-exactes) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 ```java
     public static void main(String[] args) {
-        System.out.println(dayName(1));
-        System.out.println(dayName(5));
-        System.out.println(dayName(9));
+        System.out.println(getDayName(1));
+        System.out.println(getDayName(5));
+        System.out.println(getDayName(9));
     }
 }
 ```
@@ -544,6 +636,8 @@ public class Main {
 Avec `else if`, `day ==` aurait été écrit sept fois.
 
 ## Plusieurs valeurs, et un `default` obligatoire
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Un default obligatoire](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#un-default-obligatoire) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 `case 1, 3, 5, 7, 8, 10, 12 -> 31;`
 
@@ -556,6 +650,8 @@ Sans `default` :
 Un `int` peut valoir 8, 0 ou -12. Que rendre ?
 
 ## Un `switch` sur du texte
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Un switch qui agit](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#un-switch-qui-agit) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -573,6 +669,8 @@ public class Main {
 ```
 
 ## Et avec `==` ? Prédisez
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Un switch qui agit](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#un-switch-qui-agit) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 ```java
 public class Main {
@@ -592,6 +690,8 @@ On tape `a`.
 
 ## `Choix inconnu : a`
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Un switch qui agit](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#un-switch-qui-agit) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Pour du texte, `==` **ne compare pas** le texte. Ça compile, et c'est faux.
@@ -600,30 +700,38 @@ Pourquoi, et comment faire : séance 09. D'ici là, un `switch`.
 
 ## Ce que `switch` ne sait pas faire
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Ce que switch ne sait pas faire](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#ce-que-switch-ne-sait-pas-faire) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - Des **intervalles** : _"5.5 ou plus"_. C'est le travail de `else if`.
 - Des `double` : `switch selector type double` ne compile pas.
 
 ## Quiz
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Ce que switch ne sait pas faire](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#ce-que-switch-ne-sait-pas-faire) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 Pour laquelle un `switch` est-il le bon choix ?
 
 A. `describe(double average)`, l'appréciation d'une moyenne
 
-B. `ticketPrice(int age)`, gratuit avant 6 ans, 10 francs avant 16
+B. `computeTicketPrice(int age)`, gratuit avant 6 ans, 10 francs avant 16
 
-C. `monthName(int month)`, _"janvier"_ pour 1, _"février"_ pour 2...
+C. `getMonthName(int month)`, _"janvier"_ pour 1, _"février"_ pour 2...
 
 D. `isValidGrade(double grade)`, entre 1 et 6
 
-## C. `monthName`
+## C. `getMonthName`
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Ce que switch ne sait pas faire](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#ce-que-switch-ne-sait-pas-faire) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 
-Seul `monthName` associe une **valeur exacte** à chaque résultat.
+Seul `getMonthName` associe une **valeur exacte** à chaque résultat.
 
 Les trois autres testent des **intervalles**.
 
 ## Quelle forme choisir ?
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Quelle forme choisir ?](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#quelle-forme-choisir) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 | Situation                                | Forme                |
 | :--------------------------------------- | :------------------- |
@@ -637,22 +745,28 @@ Dans le doute, `if` et `else` marchent toujours.
 
 ## Atelier - partie 6
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Quelle forme choisir ?](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/05-switch-et-ternaire/#quelle-forme-choisir) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 <!-- _class: lead -->
 
 Le verdict du fil rouge avec le ternaire.
 
-`isWeekend` et `daysInMonth` avec `switch`.
+`isWeekend` et `getDaysInMonth` avec `switch`.
 
 Le jour oublié.
 
 ## À vous de jouer !
 
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : À faire pour la séance suivante](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/#a-faire-pour-la-seance-suivante) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
 - Terminer le fil rouge jusqu'à la partie 6.
 - La partie _Écrire_ des deux ateliers, avec ses tableaux de tests.
-- Refaire les quiz du support dans une semaine, sans relire avant.
+- Avant la séance suivante, refaire les quiz du support, sans relire avant.
 - Si votre évaluation écrite n'a pas eu lieu : l'examen blanc d'abord.
 
 ## Questions
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 06](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 

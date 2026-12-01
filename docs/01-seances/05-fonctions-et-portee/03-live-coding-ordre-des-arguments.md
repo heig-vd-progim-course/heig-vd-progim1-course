@@ -7,7 +7,7 @@ Ce travail est sous licence [CC BY-SA 4.0][licence].
 ## Objectif
 
 Revoir, étape par étape, la démonstration faite en classe sur la fonction
-`walkingMinutes`. Chaque étape réécrit le programme précédent sans changer ce
+`computeWalkingMinutes`. Chaque étape réécrit le programme précédent sans changer ce
 qu'il affiche, jusqu'à montrer que les noms des variables ne jouent aucun rôle
 dans un appel.
 
@@ -40,7 +40,7 @@ exécutez-le. Les quatre affichent exactement la même chose.
 Dans la vidéo, les appels ressemblent à ceci :
 
 ```text
-walkingMinutes( distanceKm: 10,  speedKmh: 5)
+computeWalkingMinutes( distanceKm: 10,  speedKmh: 5)
 ```
 
 Les mentions `distanceKm:` et `speedKmh:`, sur fond gris, **ne sont pas
@@ -53,25 +53,25 @@ programme ne compile pas :
 
 ```java title="Main.java" linenums="1" hl_lines="7"
 public class Main {
-    public static double walkingMinutes(double distanceKm, double speedKmh) {
+    public static double computeWalkingMinutes(double distanceKm, double speedKmh) {
         return (distanceKm / speedKmh) * 60;
     }
 
     public static void main(String[] args) {
-        System.out.println(walkingMinutes(distanceKm: 10, speedKmh: 5));
+        System.out.println(computeWalkingMinutes(distanceKm: 10, speedKmh: 5));
     }
 }
 ```
 
 ```text
 Main.java:7: error: ')' or ',' expected
-        System.out.println(walkingMinutes(distanceKm: 10, speedKmh: 5));
+        System.out.println(computeWalkingMinutes(distanceKm: 10, speedKmh: 5));
                                                     ^
 Main.java:7: error: not a statement
-        System.out.println(walkingMinutes(distanceKm: 10, speedKmh: 5));
+        System.out.println(computeWalkingMinutes(distanceKm: 10, speedKmh: 5));
                                                                     ^
 Main.java:7: error: ';' expected
-        System.out.println(walkingMinutes(distanceKm: 10, speedKmh: 5));
+        System.out.println(computeWalkingMinutes(distanceKm: 10, speedKmh: 5));
                                                                      ^
 3 errors
 ```
@@ -88,13 +88,13 @@ Le point de départ est le programme de la page
 
 ```java title="Main.java" linenums="1" hl_lines="7 8"
 public class Main {
-    public static double walkingMinutes(double distanceKm, double speedKmh) {
+    public static double computeWalkingMinutes(double distanceKm, double speedKmh) {
         return (distanceKm / speedKmh) * 60;
     }
 
     public static void main(String[] args) {
-        System.out.println(walkingMinutes(10, 5));
-        System.out.println(walkingMinutes(5, 10));
+        System.out.println(computeWalkingMinutes(10, 5));
+        System.out.println(computeWalkingMinutes(5, 10));
     }
 }
 ```
@@ -119,13 +119,13 @@ L'appel est sorti du `println` et son résultat est rangé dans une variable.
 
     ```java title="Main.java" linenums="1" hl_lines="7 8"
     public class Main {
-        public static double walkingMinutes(double distanceKm, double speedKmh) {
+        public static double computeWalkingMinutes(double distanceKm, double speedKmh) {
             return (distanceKm / speedKmh) * 60;
         }
 
         public static void main(String[] args) {
-            System.out.println(walkingMinutes(10, 5));
-            System.out.println(walkingMinutes(5, 10));
+            System.out.println(computeWalkingMinutes(10, 5));
+            System.out.println(computeWalkingMinutes(5, 10));
         }
     }
     ```
@@ -134,13 +134,13 @@ L'appel est sorti du `println` et son résultat est rangé dans une variable.
 
     ```java title="Main.java" linenums="1" hl_lines="7 8 10 11"
     public class Main {
-        public static double walkingMinutes(double distanceKm, double speedKmh) {
+        public static double computeWalkingMinutes(double distanceKm, double speedKmh) {
             return (distanceKm / speedKmh) * 60;
         }
 
         public static void main(String[] args) {
-            double result1 = walkingMinutes(10, 5);
-            double result2 = walkingMinutes(5, 10);
+            double result1 = computeWalkingMinutes(10, 5);
+            double result2 = computeWalkingMinutes(5, 10);
 
             System.out.println(result1);
             System.out.println(result2);
@@ -154,7 +154,7 @@ L'appel est sorti du `println` et son résultat est rangé dans une variable.
 ```
 
 Les lignes 7 et 8 font l'appel, les lignes 10 et 11 affichent. Rien n'a changé
-dans le calcul : Java remplace `walkingMinutes(10, 5)` par sa valeur, `120.0`,
+dans le calcul : Java remplace `computeWalkingMinutes(10, 5)` par sa valeur, `120.0`,
 qu'il range dans `result1`, puis `println(result1)` affiche cette valeur.
 C'est la règle _"Un appel aussi est remplacé par sa valeur"_ du
 [support](01-fonctions-et-portee.md#un-appel-aussi-est-remplace-par-sa-valeur).
@@ -168,13 +168,13 @@ choisis exprès pour ne rien vouloir dire.
 
     ```java title="Main.java" linenums="1" hl_lines="7 8"
     public class Main {
-        public static double walkingMinutes(double distanceKm, double speedKmh) {
+        public static double computeWalkingMinutes(double distanceKm, double speedKmh) {
             return (distanceKm / speedKmh) * 60;
         }
 
         public static void main(String[] args) {
-            double result1 = walkingMinutes(10, 5);
-            double result2 = walkingMinutes(5, 10);
+            double result1 = computeWalkingMinutes(10, 5);
+            double result2 = computeWalkingMinutes(5, 10);
 
             System.out.println(result1);
             System.out.println(result2);
@@ -186,7 +186,7 @@ choisis exprès pour ne rien vouloir dire.
 
     ```java title="Main.java" linenums="1" hl_lines="7 8 10 11"
     public class Main {
-        public static double walkingMinutes(double distanceKm, double speedKmh) {
+        public static double computeWalkingMinutes(double distanceKm, double speedKmh) {
             return (distanceKm / speedKmh) * 60;
         }
 
@@ -194,8 +194,8 @@ choisis exprès pour ne rien vouloir dire.
             double coucou = 10;
             double velo = 5;
 
-            double result1 = walkingMinutes(coucou, velo);
-            double result2 = walkingMinutes(velo, coucou);
+            double result1 = computeWalkingMinutes(coucou, velo);
+            double result2 = computeWalkingMinutes(velo, coucou);
 
             System.out.println(result1);
             System.out.println(result2);
@@ -215,8 +215,8 @@ Java remplace chaque variable par sa valeur avant l'appel :
 
 | Ce qui est écrit               | Ce que Java calcule     | `distanceKm` | `speedKmh` | Résultat |
 | :----------------------------- | :---------------------- | -----------: | ---------: | -------: |
-| `walkingMinutes(coucou, velo)` | `walkingMinutes(10, 5)` |           10 |          5 |    120.0 |
-| `walkingMinutes(velo, coucou)` | `walkingMinutes(5, 10)` |            5 |         10 |     30.0 |
+| `computeWalkingMinutes(coucou, velo)` | `computeWalkingMinutes(10, 5)` |           10 |          5 |    120.0 |
+| `computeWalkingMinutes(velo, coucou)` | `computeWalkingMinutes(5, 10)` |            5 |         10 |     30.0 |
 
 La fonction ne sait pas que ses valeurs s'appelaient `coucou` et `velo` dans
 `main`. Elle ne reçoit que `10` et `5`, dans cet ordre.
@@ -230,7 +230,7 @@ Dernière étape : les variables de `main` sont renommées `distanceKm` et
 
     ```java title="Main.java" linenums="1" hl_lines="7 8 10 11"
     public class Main {
-        public static double walkingMinutes(double distanceKm, double speedKmh) {
+        public static double computeWalkingMinutes(double distanceKm, double speedKmh) {
             return (distanceKm / speedKmh) * 60;
         }
 
@@ -238,8 +238,8 @@ Dernière étape : les variables de `main` sont renommées `distanceKm` et
             double coucou = 10;
             double velo = 5;
 
-            double result1 = walkingMinutes(coucou, velo);
-            double result2 = walkingMinutes(velo, coucou);
+            double result1 = computeWalkingMinutes(coucou, velo);
+            double result2 = computeWalkingMinutes(velo, coucou);
 
             System.out.println(result1);
             System.out.println(result2);
@@ -251,7 +251,7 @@ Dernière étape : les variables de `main` sont renommées `distanceKm` et
 
     ```java title="Main.java" linenums="1" hl_lines="7 8 10 11"
     public class Main {
-        public static double walkingMinutes(double distanceKm, double speedKmh) {
+        public static double computeWalkingMinutes(double distanceKm, double speedKmh) {
             return (distanceKm / speedKmh) * 60;
         }
 
@@ -259,8 +259,8 @@ Dernière étape : les variables de `main` sont renommées `distanceKm` et
             double distanceKm = 10;
             double speedKmh = 5;
 
-            double result1 = walkingMinutes(distanceKm, speedKmh);
-            double result2 = walkingMinutes(speedKmh, distanceKm);
+            double result1 = computeWalkingMinutes(distanceKm, speedKmh);
+            double result2 = computeWalkingMinutes(speedKmh, distanceKm);
 
             System.out.println(result1);
             System.out.println(result2);
@@ -276,13 +276,13 @@ Dernière étape : les variables de `main` sont renommées `distanceKm` et
 `coucou` devient `distanceKm` et `velo` devient `speedKmh`, partout dans
 `main`. Rien d'autre ne change, et l'affichage non plus.
 
-Regardez la ligne 11 : `walkingMinutes(speedKmh, distanceKm)`. La variable
+Regardez la ligne 11 : `computeWalkingMinutes(speedKmh, distanceKm)`. La variable
 nommée `speedKmh` est passée en premier, donc sa valeur, `5`, arrive dans le
 paramètre `distanceKm`. **Le nom identique ne la fait pas aller dans le
 paramètre `speedKmh`.** Le résultat est `30.0`, comme à l'étape 3.
 
 Il y a donc deux variables `distanceKm` dans ce programme : celle de `main`
-(ligne 7) et le paramètre de `walkingMinutes` (ligne 2). Elles portent le même
+(ligne 7) et le paramètre de `computeWalkingMinutes` (ligne 2). Elles portent le même
 nom mais ne sont pas la même variable, comme le montre la section
 [Le même nom, deux variables](01-fonctions-et-portee.md#le-meme-nom-deux-variables).
 
@@ -292,10 +292,10 @@ Les quatre programmes font exactement les mêmes appels :
 
 | Étape | Premier appel                          | Deuxième appel                         |
 | ----: | :------------------------------------- | :------------------------------------- |
-|     1 | `walkingMinutes(10, 5)`                | `walkingMinutes(5, 10)`                |
-|     2 | `walkingMinutes(10, 5)`                | `walkingMinutes(5, 10)`                |
-|     3 | `walkingMinutes(coucou, velo)`         | `walkingMinutes(velo, coucou)`         |
-|     4 | `walkingMinutes(distanceKm, speedKmh)` | `walkingMinutes(speedKmh, distanceKm)` |
+|     1 | `computeWalkingMinutes(10, 5)`                | `computeWalkingMinutes(5, 10)`                |
+|     2 | `computeWalkingMinutes(10, 5)`                | `computeWalkingMinutes(5, 10)`                |
+|     3 | `computeWalkingMinutes(coucou, velo)`         | `computeWalkingMinutes(velo, coucou)`         |
+|     4 | `computeWalkingMinutes(distanceKm, speedKmh)` | `computeWalkingMinutes(speedKmh, distanceKm)` |
 |       | **120.0**                              | **30.0**                               |
 
 - Un argument peut être une valeur écrite directement, une variable, ou un

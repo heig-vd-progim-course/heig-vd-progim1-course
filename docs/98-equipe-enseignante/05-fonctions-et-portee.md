@@ -152,7 +152,7 @@ fonction"_.
 ### Ce qu'il faut faire
 
 - **Faire prédire.** Avant chaque sortie, demander à la salle ce qui va
-  s'afficher. Surtout pour `walkingMinutes(5, 3)` et pour la valeur rendue
+  s'afficher. Surtout pour `computeWalkingMinutes(5, 3)` et pour la valeur rendue
   ignorée (`Moyenne : 3.9499999999999997`).
 - **Dérouler l'exécution à voix haute, avec les numéros de ligne.** _"Ligne 12,
   `main` se met en pause. Ligne 3, `value` vaut 3.95. Ligne 4, on rend 4.0.
@@ -182,7 +182,7 @@ fonction"_.
 Une démonstration en quatre étapes, enregistrée le 2 novembre 2026 et publiée
 sans son dans
 [Live coding - L'ordre des arguments](../01-seances/05-fonctions-et-portee/03-live-coding-ordre-des-arguments.md).
-Elle part de `walkingMinutes(10, 5)` et `walkingMinutes(5, 10)`, et réécrit le
+Elle part de `computeWalkingMinutes(10, 5)` et `computeWalkingMinutes(5, 10)`, et réécrit le
 programme sans jamais changer l'affichage (`120.0` puis `30.0`) :
 
 1. les valeurs écrites dans l'appel ;
@@ -190,7 +190,7 @@ programme sans jamais changer l'affichage (`120.0` puis `30.0`) :
 3. les arguments rangés dans `coucou` et `velo`, des noms qui ne veulent rien
    dire ;
 4. ces variables renommées `distanceKm` et `speedKmh`, comme les paramètres,
-   avec `walkingMinutes(speedKmh, distanceKm)` qui donne toujours `30.0`.
+   avec `computeWalkingMinutes(speedKmh, distanceKm)` qui donne toujours `30.0`.
 
 Ce qu'il faut faire émerger : chaque étape est équivalente à la précédente, et
 seule la position de l'argument décide du paramètre qui le reçoit. L'étape 4
@@ -257,7 +257,7 @@ Suivre l'ordre du support : l'erreur d'abord, la règle ensuite.
 ### Ce qu'il ne faut pas faire
 
 Ne pas parler de pile d'appels, de mémoire, de passage par référence. Les types
-primitifs suffisent cette semaine : tout est copie. La question des tableaux
+primitifs suffisent dans cette séance : tout est copie. La question des tableaux
 passés en paramètre viendra en séance 08.
 
 ## Pendant l'atelier
@@ -312,7 +312,7 @@ Projeter deux fils rouges. Ne montrer que `main` et demander : _"que fait ce
 programme ?"_. Si la classe répond sans lire les fonctions, les noms sont bons.
 
 Clore sur la séance 06 : _"votre `computeAverage` accepte encore 7 comme note.
-La semaine prochaine, une fonction `isValidGrade` vous dira si une note est
+À la séance suivante, une fonction `isValidGrade` vous dira si une note est
 valable, et une fonction `hasPassed` si la moyenne suffit."_ Ce sont deux
 fonctions qui rendent un `boolean` : la séance 06 en dépend.
 
@@ -334,7 +334,7 @@ méthode de `String`**. Aucun exemple ne doit en contenir, y compris au tableau.
 
 Les pièges propres à cette séance :
 
-- montrer une fonction `max(a, b)` ou `isPassing(grade)` : elles demandent un
+- montrer une fonction `findMax(a, b)` ou `isPassing(grade)` : elles demandent un
   `if` ou une comparaison, réservés à la séance 06 ;
 - montrer la récursivité, comme le fait OpenClassrooms : elle demande une
   condition d'arrêt ;

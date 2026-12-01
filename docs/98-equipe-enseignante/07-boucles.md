@@ -63,7 +63,7 @@ au moins solide.
 
 - **L'effet de test** et le **feedback immédiat** : voir la séance 06. Ils
   justifient les quiz, et la consigne de refaire quiz et problèmes de Parsons
-  une semaine plus tard.
+  juste avant la séance suivante.
 - **Les problèmes de Parsons** (Parsons et Haden, 2006). Ericson, Margulieux et
   Rick (2017) trouvent que les résoudre fait autant progresser qu'écrire ou
   corriger le même code, en nettement moins de temps. Un résultat sur un seul

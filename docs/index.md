@@ -52,7 +52,7 @@ Le programme complet, séance par séance, est disponible sur la page
 |      — | **Évaluation écrite**                          | À faire     |
 |     07 | Boucles                                        | En cours    |
 |     08 | Tableaux et lancement du mini-projet           | En cours    |
-|     09 | Tableaux à deux dimensions                     | À faire     |
+|     09 | Tableaux à deux dimensions                     | En cours    |
 |     10 | Exceptions                                     | À faire     |
 |     11 | Hasard et tri                                  | À faire     |
 |     12 | Git et bilan                                   | À faire     |

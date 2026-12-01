@@ -56,6 +56,9 @@ Deux conséquences concrètes sur la rédaction :
 6. **Vouvoiement** des personnes qui étudient. Ton direct, phrases courtes, pas
    de remplissage. On peut être sec, jamais méprisant.
 7. **Pas de promesse creuse** : si une difficulté existe, on la nomme.
+8. **Des séances, pas des semaines** : les horaires ne sont pas toujours
+   hebdomadaires. On écrit _"la séance précédente"_, _"avant la séance
+   suivante"_, jamais _"la semaine dernière"_ ni _"dans une semaine"_.
 
 ### Ce qu'on évite
 
@@ -136,7 +139,7 @@ Dans cet ordre :
    si la séance déborde, et ce qu'on ne coupe jamais.
 5. `## Méthodes d'enseignement et d'apprentissage`.
 6. `## Méthodes d'évaluation`.
-7. `## À faire pour la semaine suivante`.
+7. `## À faire pour la séance suivante`.
 
 ### Les sous-pages
 
@@ -349,6 +352,17 @@ math: mathjax
   par `generate-diagrams.sh`, et la diapositive l'insère avec
   `![h:420](./images/nom.svg)`. Le même diagramme peut figurer dans le
   support en Mermaid.
+- **Chaque diapositive renvoie à son chapitre du support.** Juste sous son
+  titre, une directive locale remplace le pied de page : le pied habituel,
+  avec en plus un lien `[Support : Titre du chapitre](URL#ancre)` entre
+  _"ProgIM1 2026-2027"_ et la licence. Les diapositives `(1/n)` d'un même
+  chapitre portent le même lien. Les ancres sont celles du site construit.
+
+  ```markdown
+  ## Étape 4 : parcourir une ligne
+
+  <!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](...) - [Support : Étape 4 : parcourir une ligne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-4-parcourir-une-ligne) - [CC BY-SA 4.0](...)" -->
+  ```
 
 ### Densité
 
@@ -416,9 +430,14 @@ PDF sont **versionnés**, et se régénèrent à chaque modification d'une sourc
   l'exemple. La concaténation de texte (`"a" + b + "c"`) n'est pas concernée.
   Règle en vigueur à partir de la séance 05.
 - **Des valeurs calculables de tête.** Choisir des arguments qui donnent des
-  résultats ronds, vérifiables sans calculatrice (`walkingMinutes(10, 5)`
+  résultats ronds, vérifiables sans calculatrice (`computeWalkingMinutes(10, 5)`
   donne 120), sauf quand l'exemple porte précisément sur un résultat
   surprenant (virgule flottante, division entière).
+- **Une fonction commence par un verbe anglais.** Une fonction fait une
+  action : son nom le dit. `computeAverage`, `readGuess`, `printHistory`,
+  `getDayName`, `convertToFahrenheit`, et non `average` ou `dayName`. Les
+  prédicats qui rendent un `boolean` commencent par `is`, `has` ou `can` :
+  `isValidGrade`, `hasPassed`, `canVote`. Une variable, elle, porte un nom.
 
 ### Toujours le fichier entier (à partir de la séance 05)
 
@@ -470,7 +489,7 @@ qui précède.
 |      — | Évaluation écrite (50 %), entre les séances 06 et 07       |
 |     07 | Boucles                                                    |
 |     08 | Tableaux à une dimension, `Arrays.toString`, `String[] args`. Lancement du mini-projet |
-|     09 | Tableaux à deux dimensions, tableau en paramètre de fonction |
+|     09 | Tableaux à deux dimensions, tableau en paramètre de fonction, `System.out.print` |
 |     10 | Exceptions                                                 |
 |     11 | Hasard et tri                                              |
 |     12 | Git, rendu du mini-projet, bilan du cours                  |

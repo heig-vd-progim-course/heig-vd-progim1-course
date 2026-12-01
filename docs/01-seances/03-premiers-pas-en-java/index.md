@@ -51,7 +51,7 @@ de pause.
 | 01:45-02:15 | 30 min | [Théorie - La machine virtuelle et la compilation](02-machine-virtuelle-et-compilation.md) |
 | 02:15-02:30 | 15 min | Pause                                                     |
 | 02:30-03:25 | 55 min | [Théorie et atelier - Les types et les variables](03-types-et-variables.md) |
-| 03:25-03:30 |  5 min | Clôture et travail pour la semaine suivante               |
+| 03:25-03:30 |  5 min | Clôture et travail pour la séance suivante                |
 
 ### Note sur la gestion du temps
 
@@ -73,7 +73,7 @@ tard.
 Il a une qualité qui compte pour apprendre : il est **explicite et sévère**. Il
 vous oblige à dire le type de chaque variable, et il refuse de compiler quand
 quelque chose ne colle pas. Un langage plus permissif vous laisserait écrire la
-même erreur et la découvrir six semaines plus tard. Ce que vous apprendrez ici
+même erreur et la découvrir six séances plus tard. Ce que vous apprendrez ici
 se transpose à presque tous les langages que vous rencontrerez.
 
 ## Ce que nous n'installons pas
@@ -98,7 +98,7 @@ Cette séance ne donne pas lieu à une note.
 La vérification est binaire et immédiate : votre programme compile et affiche
 ce qui est attendu, ou non.
 
-## À faire pour la semaine suivante
+## À faire pour la séance suivante
 
 - Si votre installation n'est pas terminée, la finir et me le signaler avant la
   séance 04. Ne venez pas en séance 04 sans environnement fonctionnel.
