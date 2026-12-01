@@ -53,7 +53,7 @@ de pause.
 | 02:40-02:55 | 15 min | Pause                                                     |
 | 02:55-03:10 | 15 min | [Théorie - Apprendre à apprendre](04-apprendre-a-apprendre.md) |
 | 03:10-03:25 | 15 min | Atelier d'installation des outils de limitation           |
-| 03:25-03:30 |  5 min | Clôture et travail pour la semaine suivante               |
+| 03:25-03:30 |  5 min | Clôture et travail pour la séance suivante                |
 
 ### Note sur la gestion du temps
 
@@ -79,7 +79,7 @@ Les productions des deux activités, à savoir la reproduction obtenue et le
 diagramme d'activité du jeu, sont discutées collectivement. Le retour est
 immédiat et oral.
 
-## À faire pour la semaine suivante
+## À faire pour la séance suivante
 
 - Relire cette page et les pages de théorie de la séance.
 - Terminer l'installation des outils de limitation si l'atelier n'a pas suffi,

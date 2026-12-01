@@ -39,7 +39,7 @@ _paginate: false
 _Cette présentation est un résumé du support de cours. Pour plus de détails,
 consultez le [support de cours][cours]._
 
-## La semaine dernière : les tableaux
+## La séance précédente : les tableaux
 
 - Un tableau garde **plusieurs valeurs** du même type, dans des cases
   numérotées à partir de **0**.
@@ -660,7 +660,7 @@ Au dixième essai : `Index 10 out of bounds for length 10`.
 - Terminer les parties 1 à 3 de l'étape 2 du code secret.
 - Remplir le questionnaire 09 **à la main**, et l'apporter en séance 10.
 - Terminer la partie _Écrire une fonction_ de l'atelier.
-- Dans une semaine, réécrire de mémoire le programme de l'étape 5.
+- Avant la séance suivante, réécrire de mémoire le programme de l'étape 5.
 
 ## Questions
 

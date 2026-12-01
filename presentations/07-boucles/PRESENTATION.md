@@ -48,7 +48,7 @@ L'évaluation écrite portait sur les séances **01 à 05**.
 Les boucles seront à l'**évaluation finale**, et dans le mini-projet dès la
 séance 08.
 
-## La semaine dernière : les conditions
+## La séance précédente : les conditions
 
 - Le **losange** devient `if` et `else` : exactement un des deux blocs
   s'exécute.
@@ -477,7 +477,7 @@ Ce bug ne se voit qu'au **15e tour**.
 - Terminer le fil rouge jusqu'à l'étape 2 de l'atelier _`for` et FizzBuzz_.
 - La partie _Écrire_ du premier atelier, puis la même chose avec `for`.
 - Le tableau de trace de FizzBuzz quand `i` vaut 14, 15, puis 16.
-- Refaire les quiz et les remises en ordre dans une semaine.
+- Avant la séance suivante, refaire les quiz et les remises en ordre.
 
 ## Questions
 

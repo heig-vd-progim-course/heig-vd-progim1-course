@@ -24,7 +24,7 @@ anticipez pas seul si vous n'êtes pas à l'aise : nous le ferons ensemble.
 
 Vous allez devoir lancer des commandes dans un terminal. Ce n'est pas une
 formalité : savoir où vous êtes dans l'arborescence des fichiers et comment y
-naviguer évite la moitié des blocages des premières semaines.
+naviguer évite la moitié des blocages des premières séances.
 
 Les commandes utiles sont peu nombreuses :
 
@@ -58,7 +58,7 @@ pouvez pas déboguer, dans un langage que vous ne connaissez pas encore, pour un
 problème que vous n'avez pas analysé.
 
 Le résultat observable, chaque année : les personnes qui s'appuient sur ces
-outils dès le début avancent plus vite les quatre premières semaines et se
+outils dès le début avancent plus vite les quatre premières séances et se
 bloquent complètement à la sixième.
 
 ### Un usage qui fonctionne

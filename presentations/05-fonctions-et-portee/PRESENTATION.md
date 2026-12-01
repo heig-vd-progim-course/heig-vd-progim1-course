@@ -39,7 +39,7 @@ _paginate: false
 _Cette présentation est un résumé du support de cours. Pour plus de détails,
 consultez le [support de cours][cours]._
 
-## La semaine dernière
+## La séance précédente
 
 Tout problème se pose en trois colonnes.
 

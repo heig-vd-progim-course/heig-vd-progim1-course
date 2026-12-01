@@ -56,6 +56,9 @@ Deux conséquences concrètes sur la rédaction :
 6. **Vouvoiement** des personnes qui étudient. Ton direct, phrases courtes, pas
    de remplissage. On peut être sec, jamais méprisant.
 7. **Pas de promesse creuse** : si une difficulté existe, on la nomme.
+8. **Des séances, pas des semaines** : les horaires ne sont pas toujours
+   hebdomadaires. On écrit _"la séance précédente"_, _"avant la séance
+   suivante"_, jamais _"la semaine dernière"_ ni _"dans une semaine"_.
 
 ### Ce qu'on évite
 
@@ -136,7 +139,7 @@ Dans cet ordre :
    si la séance déborde, et ce qu'on ne coupe jamais.
 5. `## Méthodes d'enseignement et d'apprentissage`.
 6. `## Méthodes d'évaluation`.
-7. `## À faire pour la semaine suivante`.
+7. `## À faire pour la séance suivante`.
 
 ### Les sous-pages
 

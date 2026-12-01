@@ -38,7 +38,7 @@ _paginate: false
 _Cette présentation est un résumé du support de cours. Pour plus de détails,
 consultez le [support de cours][cours]._
 
-## La semaine dernière
+## La séance précédente
 
 Vous avez constaté trois choses :
 
@@ -114,7 +114,7 @@ Dans le programme qu'on vous donne, retrouvez :
 - la **sélection** : un bloc `si ... alors` ;
 - l'**itération** : un bloc `pour toujours` ou `répéter`.
 
-Votre losange de la semaine dernière est devenu un bloc `si`. Votre flèche qui
+Votre losange de la séance précédente est devenu un bloc `si`. Votre flèche qui
 remontait est devenue un bloc `pour toujours`.
 
 ## Une quatrième forme
@@ -239,7 +239,7 @@ d'autre, sans explication.
 
 Une seule question : **quelles sont les règles de ce jeu ?**
 
-La semaine dernière, vous lisiez des règles pour en déduire un diagramme.
+À la séance précédente, vous lisiez des règles pour en déduire un diagramme.
 Aujourd'hui, quelqu'un lit votre programme en y jouant.
 
 ## Si l'écart est grand

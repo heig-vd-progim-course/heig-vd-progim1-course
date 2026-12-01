@@ -39,7 +39,7 @@ _paginate: false
 _Cette présentation est un résumé du support de cours. Pour plus de détails,
 consultez le [support de cours][cours]._
 
-## La semaine dernière : les boucles
+## La séance précédente : les boucles
 
 - La **flèche qui remonte** devient `while` : tant que la condition est vraie,
   on répète.
@@ -541,7 +541,7 @@ La personne trouve le code... et le jeu lui dit qu'elle a perdu.
 - Terminer les parties 1 à 3 de l'étape 1 du code secret.
 - Remplir le questionnaire 08 **à la main**, et l'apporter en séance 09.
 - Terminer le fil rouge jusqu'à l'étape 2 de l'atelier.
-- Dans une semaine, réécrire de mémoire le programme de l'étape 8.
+- Avant la séance suivante, réécrire de mémoire le programme de l'étape 8.
 
 ## Questions
 

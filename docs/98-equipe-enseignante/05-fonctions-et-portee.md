@@ -257,7 +257,7 @@ Suivre l'ordre du support : l'erreur d'abord, la règle ensuite.
 ### Ce qu'il ne faut pas faire
 
 Ne pas parler de pile d'appels, de mémoire, de passage par référence. Les types
-primitifs suffisent cette semaine : tout est copie. La question des tableaux
+primitifs suffisent dans cette séance : tout est copie. La question des tableaux
 passés en paramètre viendra en séance 08.
 
 ## Pendant l'atelier
@@ -312,7 +312,7 @@ Projeter deux fils rouges. Ne montrer que `main` et demander : _"que fait ce
 programme ?"_. Si la classe répond sans lire les fonctions, les noms sont bons.
 
 Clore sur la séance 06 : _"votre `computeAverage` accepte encore 7 comme note.
-La semaine prochaine, une fonction `isValidGrade` vous dira si une note est
+À la séance suivante, une fonction `isValidGrade` vous dira si une note est
 valable, et une fonction `hasPassed` si la moyenne suffit."_ Ce sont deux
 fonctions qui rendent un `boolean` : la séance 06 en dépend.
 

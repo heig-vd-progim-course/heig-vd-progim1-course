@@ -94,14 +94,14 @@ pour 2,5% de la note : voir la page
 [version grand format](../../00-organisation/questionnaire-08-verdana-16.pdf)
 (Verdana, taille 16, interligne 1.5) existe aussi, pour qui en a besoin.
 
-## À faire pour la semaine suivante
+## À faire pour la séance suivante
 
 - Terminer les parties 1 à 3 de l'étape 1 du code secret. L'étape 2 part de là :
   ne venez pas sans elle.
 - Remplir le questionnaire 08, à la main, et l'apporter en séance 09.
 - Terminer le fil rouge jusqu'à l'étape 2 de l'atelier.
-- Une semaine plus tard, réécrire de mémoire le programme de l'étape 8 de la
-  théorie, puis le comparer à la page.
+- Juste avant la séance suivante, réécrire de mémoire le programme de l'étape
+  8 de la théorie, puis le comparer à la page.
 
 <!-- URLs -->
 

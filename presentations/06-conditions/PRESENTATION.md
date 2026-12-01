@@ -47,7 +47,7 @@ L'évaluation écrite du **lundi 9 novembre** porte sur les séances **01 à 05*
 
 Les conditions **n'y sont pas**. Elles seront à l'évaluation finale.
 
-## La semaine dernière : prédisez (1/3)
+## La séance précédente : prédisez (1/3)
 
 ```java
 public class Main {
@@ -76,7 +76,7 @@ Les lignes 3 à 5 sont écrites **avant** la ligne 9, mais s'exécutent
 
 L'ordre d'exécution n'est pas l'ordre du fichier.
 
-## La semaine dernière : prédisez (2/3)
+## La séance précédente : prédisez (2/3)
 
 Trois fonctions. Cette fois, les nombres sont dans l'ordre du fichier.
 
@@ -93,7 +93,7 @@ public class Main {
     }
 ```
 
-## La semaine dernière : prédisez (3/3)
+## La séance précédente : prédisez (3/3)
 
 ```java
     public static void main(String[] args) {
@@ -649,7 +649,7 @@ Le jour oublié.
 
 - Terminer le fil rouge jusqu'à la partie 6.
 - La partie _Écrire_ des deux ateliers, avec ses tableaux de tests.
-- Refaire les quiz du support dans une semaine, sans relire avant.
+- Avant la séance suivante, refaire les quiz du support, sans relire avant.
 - Si votre évaluation écrite n'a pas eu lieu : l'examen blanc d'abord.
 
 ## Questions

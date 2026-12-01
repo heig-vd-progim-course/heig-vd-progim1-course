@@ -39,7 +39,7 @@ _paginate: false
 _Cette présentation est un résumé du support de cours. Pour plus de détails,
 consultez le [support de cours][cours]._
 
-## La semaine dernière
+## La séance précédente
 
 Programmer sans texte, et buter sur cinq limites :
 
@@ -73,7 +73,7 @@ Il a une qualité pour apprendre : il est **explicite et sévère**. Il vous obl
 ne colle pas.
 
 Un langage plus permissif vous laisserait écrire la même erreur et la découvrir
-six semaines plus tard.
+six séances plus tard.
 
 ## Ce qu'on n'installe pas
 
@@ -270,7 +270,7 @@ Un langage strict **déplace des erreurs de la droite vers la gauche**.
 
 C'est une information, souvent précise et souvent exacte.
 
-La semaine dernière, vous cherchiez un bogue **sans aucun message**. Aujourd'hui
+À la séance précédente, vous cherchiez un bogue **sans aucun message**. Aujourd'hui
 vous avez le fichier, la ligne et la nature du problème.
 
 C'est un luxe. Lisez-le.
@@ -581,7 +581,7 @@ double x2 = 4.7;
 
 En anglais, en camelCase, un nom qui dit **ce que la variable contient**.
 
-## `final`, la réponse à votre bogue de la semaine dernière
+## `final`, la réponse à votre bogue de la séance précédente
 
 En séance 02, une même valeur était écrite à deux endroits et vous n'en avez
 changé qu'un.

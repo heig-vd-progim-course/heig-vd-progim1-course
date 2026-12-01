@@ -96,14 +96,15 @@ La vérification est immédiate : les quiz et les exercices de remise en ordre d
 support vous disent tout de suite si vous avez juste, et la console confirme ou
 contredit vos tableaux de trace.
 
-## À faire pour la semaine suivante
+## À faire pour la séance suivante
 
 - Terminer le fil rouge jusqu'à l'étape 2 de l'atelier _`for` et FizzBuzz_. Il
   sera repris en séance 08, avec les tableaux : ne venez pas sans lui.
 - Faire la partie _Écrire_ du premier atelier, puis réécrire chaque programme
   avec `for`.
 - Faire le tableau de trace de votre FizzBuzz quand `i` vaut 14, 15, puis 16.
-- Refaire les quiz et les exercices de remise en ordre une semaine plus tard,
+- Refaire les quiz et les exercices de remise en ordre juste avant la séance
+  suivante,
   sans relire la page avant.
 
 <!-- URLs -->

@@ -70,7 +70,7 @@ solide au moins solide.
 - **L'effet de test** (_retrieval practice_). Se tester fait mieux retenir que
   relire, à temps d'étude égal. C'est l'un des résultats les plus reproduits de
   la psychologie de l'apprentissage. Il justifie les quiz du support, et la
-  consigne de les refaire une semaine plus tard. La rétroaction après un choix
+  consigne de les refaire juste avant la séance suivante. La rétroaction après un choix
   multiple supprime l'effet négatif des leurres (Butler et Roediger, 2008).
 - **Les idées fausses répertoriées.** Le catalogue
   [progmiscon.org](https://progmiscon.org/) recense, sources à l'appui, les

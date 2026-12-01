@@ -64,7 +64,7 @@ capacité à poser un problème clairement, elle, vous servira toute votre vie
 professionnelle, y compris ailleurs qu'en informatique.
 
 Si quelque chose ne va pas dans ce cours, dites-le moi. Je préfère une critique
-en semaine 3 qu'un formulaire d'évaluation en semaine 14.
+à la séance 3 qu'un formulaire d'évaluation en fin de semestre.
 
 ## Comment me contacter
 
@@ -225,10 +225,10 @@ qu'inventer.
 Il n'y a pas de secret et il n'y a pas de raccourci :
 
 - refaire les exercices sans regarder la solution ;
-- travailler vingt minutes, trois fois par semaine ;
+- travailler vingt minutes, trois fois entre deux séances ;
 - écrire du code soi-même, même mauvais.
 
-**Soixante minutes par semaine en dehors du cours suffisent à réussir. Sans
+**Soixante minutes entre deux séances, en dehors du cours, suffisent à réussir. Sans
 elles, les quatre périodes ne suffisent pas.**
 
 ## Le code s'écrit en anglais
@@ -263,7 +263,7 @@ correct d'un code qui en a l'air.
 Vous rendez alors du code que vous ne pouvez pas déboguer, dans un langage que
 vous ne connaissez pas, pour un problème que vous n'avez pas analysé.
 
-Observable chaque année : on avance plus vite quatre semaines, puis on se bloque
+Observable chaque année : on avance plus vite quatre séances, puis on se bloque
 complètement.
 
 ## _"Et ChatGPT dans tout ça ?"_ (3/3)
@@ -449,7 +449,7 @@ Objectif de sortie : un outil actif sur le téléphone, un sur l'ordinateur.
 - Terminer l'installation des outils et les utiliser une fois.
 - Corriger le diagramme de votre jeu à tête reposée.
 - Relire le support de cours.
-- Bloquer trois créneaux de vingt minutes par semaine.
+- Bloquer trois créneaux de vingt minutes entre deux séances.
 
 ## Questions
 
