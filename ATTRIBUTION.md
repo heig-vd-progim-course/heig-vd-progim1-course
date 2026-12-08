@@ -73,6 +73,17 @@
 - [PlantUML](https://plantuml.com/) by
   [Arnaud Roques](https://github.com/arnaudroques) et ses contributrices et
   contributeurs, pour les diagrammes des présentations et des évaluations.
+- [Manim Community](https://www.manim.community/) by
+  [the Manim Community developers](https://github.com/ManimCommunity/manim),
+  sous licence MIT, pour les vidéos de la séance 10.
+- [Piper](https://github.com/OHF-Voice/piper1-gpl) by the Open Home Foundation
+  et ses contributrices et contributeurs, sous licence GPL, pour la narration
+  des vidéos, avec la voix `fr_FR-siwis-medium`, entraînée sur la
+  [SIWIS French Speech Synthesis Database](https://datashare.is.ed.ac.uk/handle/10283/2353)
+  (Université d'Édimbourg), sous licence
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [faster-whisper](https://github.com/SYSTRAN/faster-whisper) by SYSTRAN, sous
+  licence MIT, pour vérifier que la narration synthétique est intelligible.
 - [tsParticles confetti](https://github.com/tsparticles/tsparticles) by
   [Matteo Bruni](https://github.com/matteobruni) et ses contributrices et
   contributeurs, sous licence MIT, pour les confettis des quiz du site, comme

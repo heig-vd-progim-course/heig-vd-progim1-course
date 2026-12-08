@@ -176,6 +176,19 @@ async def measure(html: str, png_dir: pathlib.Path | None, label: str) -> list[d
 			viewport={"width": SLIDE_WIDTH, "height": SLIDE_HEIGHT}
 		)
 		await page.set_content(html, wait_until="load")
+		# Marp reduit un bloc de code trop large pour qu'il tienne en largeur
+		# (`pre::part(auto-scaling)` dans le theme), sans retour a la ligne.
+		# On fait de meme en reduisant sa police, ce qui reduit aussi sa
+		# hauteur, avant de mesurer.
+		await page.evaluate(
+			"""() => document.querySelectorAll('section pre').forEach((pre) => {
+				const ratio = pre.clientWidth / pre.scrollWidth;
+				if (ratio < 1) {
+					const size = parseFloat(getComputedStyle(pre).fontSize);
+					pre.style.fontSize = (size * ratio * 0.98) + 'px';
+				}
+			})"""
+		)
 		results = await page.evaluate(
 			"""() => Array.from(document.querySelectorAll('section')).map((s, i) => {
 				const c = s.querySelector('.content');

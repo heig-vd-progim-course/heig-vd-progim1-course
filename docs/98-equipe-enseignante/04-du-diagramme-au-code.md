@@ -116,7 +116,8 @@ Ne pas montrer de vérification de la saisie. La tentation est forte (_"il
 suffit d'un `if`"_), mais les conditions arrivent en séance 06. On écrit
 l'hypothèse, on ne la vérifie pas.
 
-Ne pas introduire `try` / `catch`. Hors programme pour ProgIM1.
+Ne pas introduire `try` / `catch` : ils arrivent en séance 10, avec la
+vérification de la saisie, une fois les conditions et les boucles connues.
 
 ## Pendant la théorie - Afficher un résultat lisible
 
@@ -203,7 +204,8 @@ en contenir, y compris au tableau.
 
 Les deux pièges propres à cette séance : vérifier une saisie avec un `if`, et
 rattraper une exception avec `try`. Les deux sont naturels à proposer, et les
-deux sont hors programme aujourd'hui.
+deux sont hors programme aujourd'hui : le `if` arrive en séance 06, le `try`
+en séance 10.
 
 <!-- URLs -->
 

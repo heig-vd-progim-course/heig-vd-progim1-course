@@ -33,7 +33,7 @@ chaque séance, vous fait revenir sur ce que vous avez programmé.
 |     07 | [Boucles](07-boucles/index.md)                                             | `while`, `for`, `do-while`, trois ingrédients d'une boucle |
 |     08 | [Tableaux et lancement du mini-projet](08-tableaux-et-lancement-du-mini-projet/index.md) | Ranger plusieurs valeurs, les parcourir. Code secret, étape 1 |
 |     09 | [Tableaux à deux dimensions](09-tableaux-a-deux-dimensions/index.md)       | Grilles, tableau en paramètre. Code secret, étape 2 |
-|     10 | [Exceptions](10-exceptions.md)                                             | Lire une exception, la rattraper. Code secret, étape 3 |
+|     10 | [Exceptions](10-exceptions/index.md)                                       | Lire une trace, rattraper, redemander, lancer. Code secret, étape 3 |
 |     11 | [Hasard et tri](11-hasard-et-tri.md)                                       | Tirer au hasard, trier. Code secret, étape 4 |
 |     12 | [Git et bilan](12-git-et-bilan.md)                                         | Rendre son jeu, rappels, évaluation du cours |
 |      — | **Oral**                                                                   | Pendant la session d'examens |
@@ -56,6 +56,9 @@ Sa forme évolue à chaque séance :
 |     06 | Le programme **décide** si la moyenne est suffisante              |
 |     07 | Il **redemande** une note invalide, et accepte un nombre quelconque de notes et de personnes |
 |     08 | Les notes sont rangées dans un **tableau**, et celles en dessous de la moyenne sont signalées |
+
+En séance 10, la fonction `readGrade` du fil rouge revient une dernière fois :
+elle apprend à redemander quand la personne tape autre chose qu'un nombre.
 
 À chaque fois, la version précédente est réécrite plutôt que rallongée. C'est
 la manière la plus directe de rendre visible qu'un programme n'est pas écrit

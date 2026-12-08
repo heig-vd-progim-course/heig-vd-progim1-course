@@ -27,15 +27,15 @@ fausse, trouvez la ligne où votre raisonnement s'est séparé de celui de Java.
 
 ```java title="Main.java" linenums="1"
 public class Main {
-    public static int triple(int number) {
+    public static int computeTriple(int number) {
         return number * 3;
     }
 
     public static void main(String[] args) {
         int a = 4;
-        int b = triple(a);
+        int b = computeTriple(a);
         System.out.println(a + " " + b);
-        System.out.println(triple(triple(2)));
+        System.out.println(computeTriple(computeTriple(2)));
     }
 }
 ```
@@ -57,8 +57,8 @@ public class Main {
 }
 ```
 
-Ce programme enfreint la règle de l'atelier : `computeHalf` affiche. C'est voulu, pour
-que vous voyiez **quand** elle est exécutée.
+Ce programme enfreint la règle de l'atelier : `computeHalf` affiche. C'est
+voulu, pour que vous voyiez **quand** elle est exécutée.
 
 ### Programme C
 
@@ -102,8 +102,9 @@ public class Main {
     18
     ```
 
-    `a` vaut toujours 4 : `triple` a reçu une copie. `triple(triple(2))` calcule
-    d'abord l'appel intérieur, 6, puis `triple(6)`.
+    `a` vaut toujours 4 : `computeTriple` a reçu une copie.
+    `computeTriple(computeTriple(2))` calcule d'abord l'appel intérieur, 6, puis
+    `computeTriple(6)`.
 
     Programme B :
 
@@ -215,8 +216,8 @@ public class Main {
     1 error
     ```
 
-    `fahrenheit` est déclarée dans `convertToFahrenheit`, ligne 3. Elle n'existe pas
-    dans `main`. Et la valeur rendue ligne 9 est perdue. Il faut la ranger :
+    `fahrenheit` est déclarée dans `convertToFahrenheit`, ligne 3. Elle n'existe
+    pas dans `main`. Et la valeur rendue ligne 9 est perdue. Il faut la ranger :
 
     ```java title="Main.java" linenums="1" hl_lines="9"
     public class Main {
@@ -274,10 +275,11 @@ public class Main {
     4.3
     ```
 
-    La bonne réponse est (2.5 × 0.6) + (5.5 × 0.4) = 1.5 + 2.2 = 3.7 : une note insuffisante.
-    Le programme en affiche une suffisante. Ligne 9, les arguments sont
-    inversés : `project` arrive dans le paramètre `exam`. Java ne regarde que
-    l'ordre, et les deux sont des `double` : le compilateur ne peut rien voir.
+    La bonne réponse est (2.5 × 0.6) + (5.5 × 0.4) = 1.5 + 2.2 = 3.7 : une note
+    insuffisante. Le programme en affiche une suffisante. Ligne 9, les arguments
+    sont inversés : `project` arrive dans le paramètre `exam`. Java ne regarde
+    que l'ordre, et les deux sont des `double` : le compilateur ne peut rien
+    voir.
 
     ```java title="Main.java" linenums="1" hl_lines="9"
     public class Main {
@@ -507,10 +509,10 @@ Pour celles et ceux qui ont terminé. Pour chaque fonction : écrivez sa
 signature, puis un tableau de tests calculé à la main, puis le code, puis les
 appels de test dans `main`.
 
-1. **La température.** `celsiusToFahrenheit`, qui reçoit des degrés Celsius et
+1. **La température.** `convertToFahrenheit`, qui reçoit des degrés Celsius et
    rend des degrés Fahrenheit.
-2. **Le trajet à pied.** `computeWalkingMinutes`, qui reçoit une distance en kilomètres
-   et une vitesse en km/h, et rend une durée en minutes.
+2. **Le trajet à pied.** `computeWalkingMinutes`, qui reçoit une distance en
+   kilomètres et une vitesse en km/h, et rend une durée en minutes.
 3. **Le partage de l'addition.** `splitBill`, qui reçoit un montant total et un
    nombre de personnes, et rend la part de chacune arrondie aux 5 centimes.
    Écrivez l'arrondi aux 5 centimes dans sa propre fonction, `roundTo5Cents`.
