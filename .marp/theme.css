@@ -321,6 +321,20 @@ blockquote > *:first-child {
 	gap: 1rem;
 }
 
+/* Code à gauche, sortie console à droite, dans la proportion d'or. Le
+   min-width: 0 laisse Marp réduire un bloc de code trop large au lieu de le
+   faire déborder : une ligne de code ne revient jamais à la ligne. */
+.golden-columns {
+	display: grid;
+	grid-template-columns: 1.618fr 1fr;
+	gap: 1rem;
+	align-items: start;
+}
+
+.golden-columns > * {
+	min-width: 0;
+}
+
 .three-columns {
 	display: grid;
 	grid-template-columns: 1fr 1fr 1fr;

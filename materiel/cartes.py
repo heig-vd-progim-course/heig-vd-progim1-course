@@ -30,18 +30,22 @@ BAND_STATEMENT = COLOR_STRING  # du texte en français, comme une chaîne
 BAND_CODE = COLOR_KEYWORD  # la couleur des mots-clés
 BAND_OUTPUT = "#3C3F41"  # la console
 BAND_DIAGRAM = COLOR_FIELD  # une quatrième couleur de l'éditeur
+BAND_ARRAY = "#B35900"  # une couleur que les trois autres bandeaux n'ont pas
 
 KINDS = {
     "statement": ("Énoncé", BAND_STATEMENT),
     "code": ("Code", BAND_CODE),
     "output": ("Sortie", BAND_OUTPUT),
     "diagram": ("Diagramme", BAND_DIAGRAM),
+    "sequence": ("Séquence", BAND_DIAGRAM),
+    "array": ("Tableau", BAND_ARRAY),
+    "grid": ("Grille", BAND_ARRAY),
 }
 
 KEYWORDS = {
     "int", "double", "boolean", "while", "for", "do", "if", "else", "return",
     "public", "static", "void", "class", "new", "true", "false", "switch",
-    "case", "default",
+    "case", "default", "try", "catch", "throw",
 }
 
 TOKEN = re.compile(
@@ -82,13 +86,19 @@ def highlight(code):
     return "".join(out)
 
 
-def card(kind, card_id, body):
+def card(kind, card_id, body, show_footer=True, footer_text=None):
     label, color = KINDS[kind]
+    if footer_text is not None:
+        footer = f"<footer>{html.escape(str(footer_text))}</footer>"
+    elif show_footer:
+        footer = f"<footer>{card_id}</footer>"
+    else:
+        footer = ""
     return f"""
 <section class="card card-{kind}">
   <header style="background:{color}">{label}</header>
   <div class="card-body">{body}</div>
-  <footer>{card_id}</footer>
+  {footer}
 </section>"""
 
 
@@ -98,6 +108,19 @@ def statement_body(text):
 
 def code_body(code):
     return f'<pre class="code">{highlight(code)}</pre>'
+
+
+def numbered_code_body(code, font_pt=None):
+    """Un fichier entier, numéroté comme dans IntelliJ : les numéros de ligne
+    d'une trace (`Main.java:7`) se retrouvent sur la carte."""
+    lines = code.rstrip("\n").split("\n")
+    width = len(str(len(lines)))
+    rows = "\n".join(
+        f'<span class="line-number">{str(number).rjust(width)}</span>  {highlight(line)}'
+        for number, line in enumerate(lines, start=1)
+    )
+    style = f' style="font-size:{font_pt:.1f}pt"' if font_pt else ""
+    return f'<pre class="code numbered"{style}>{rows}</pre>'
 
 
 def output_body(output):
@@ -110,6 +133,122 @@ def output_body(output):
 
 def diagram_body(svg):
     return f'<div class="diagram">{svg}</div>'
+
+
+def array_body(name, before, after, before_label="Au début", after_label="À la fin"):
+    """Deux rangées de cases indicées : l'état d'un tableau avant et après."""
+
+    def row(label, values):
+        cells = "".join(f"<td>{html.escape(str(v))}</td>" for v in values)
+        return f'<tr><th class="row-label">{html.escape(label)}</th>{cells}</tr>'
+
+    indices = "".join(f"<th>{i}</th>" for i in range(len(before)))
+    return f"""<table class="array">
+  <caption><code>{html.escape(name)}</code></caption>
+  <tr class="indices"><th></th>{indices}</tr>
+  {row(before_label, before)}
+  <tr class="gap"><td colspan="{len(before) + 1}"></td></tr>
+  <tr class="indices"><th></th>{indices}</tr>
+  {row(after_label, after)}
+</table>"""
+
+
+def array_steps_body(name, steps, note=None, marks=None, icons=None):
+    """Toutes les étapes par lesquelles un tableau passe, une rangée par étape.
+
+    `steps` est une liste de couples (étiquette, valeurs), la première étant
+    en général l'état de départ. La taille de police s'adapte au nombre de
+    rangées pour que tout tienne sur la carte.
+
+    `marks` est une liste parallèle à `steps`, un dict {indice: 'read' |
+    'write' | 'both'} par rangée, pour colorer une case et y poser une icône
+    (`icons`, un dict {'read': svg, 'write': svg}). Une case 'both' empile les
+    deux icônes plutôt que de les poser côte à côte : la lecture de la
+    rangée en cours ne doit pas se disputer l'attention avec le chiffre.
+    """
+    row_count = len(steps)
+    size_class = f"array-steps-{min(row_count, 6)}"
+    indices = "".join(f"<th>{i}</th>" for i in range(len(steps[0][1])))
+    marks = marks if marks is not None else [{}] * len(steps)
+
+    def cell(index, value, row_marks):
+        mark = row_marks.get(index)
+        if mark is None:
+            return f"<td>{html.escape(str(value))}</td>"
+        icon_parts = []
+        if mark in ("read", "both"):
+            icon_parts.append(f'<span class="cell-icon icon-read">{icons["read"]}</span>')
+        if mark in ("write", "both"):
+            icon_parts.append(f'<span class="cell-icon icon-write">{icons["write"]}</span>')
+        stacked = " cell-icons-stacked" if mark == "both" else ""
+        icon_html = f'<span class="cell-icons{stacked}">{"".join(icon_parts)}</span>'
+        return f'<td class="cell-{mark}">{icon_html}{html.escape(str(value))}</td>'
+
+    rows = "".join(
+        f'<tr><th class="row-label">{html.escape(label)}</th>'
+        + "".join(cell(index, v, row_marks) for index, v in enumerate(values))
+        + "</tr>"
+        for (label, values), row_marks in zip(steps, marks)
+    )
+    note_html = f'<p class="array-note">{html.escape(note)}</p>' if note else ""
+    return f"""<div class="array-wrap">
+<table class="array {size_class}">
+  <caption><code>{html.escape(name)}</code></caption>
+  <tr class="indices"><th></th>{indices}</tr>
+  {rows}
+</table>
+{note_html}
+</div>"""
+
+
+def grid_steps_body(name, steps, marks=None, icons=None):
+    """Toutes les étapes par lesquelles une grille passe, une petite grille par
+    étape, sur une page en portrait.
+
+    `steps` est une liste de couples (étiquette, lignes), `lignes` étant une
+    liste de listes. `marks` est une liste parallèle, un dict
+    {(ligne, colonne): 'read' | 'write' | 'both'} par étape, pour colorer une
+    case et y poser une icône, comme `array_steps_body`. Jusqu'à trois étapes,
+    les grilles sont grandes et en une colonne ; au-delà, plus petites et en
+    deux colonnes, lues de gauche à droite puis de haut en bas.
+    """
+    marks = marks if marks is not None else [{}] * len(steps)
+    count = len(steps)
+    layout = "grid-steps-big" if count <= 3 else ("grid-steps-medium" if count == 4 else "grid-steps-small")
+    column_count = len(steps[0][1][0])
+
+    def cell(value, mark):
+        if mark is None:
+            return f"<td>{html.escape(str(value))}</td>"
+        parts = []
+        if mark in ("read", "both"):
+            parts.append(f'<span class="cell-icon icon-read">{icons["read"]}</span>')
+        if mark in ("write", "both"):
+            parts.append(f'<span class="cell-icon icon-write">{icons["write"]}</span>')
+        stacked = " cell-icons-stacked" if mark == "both" else ""
+        return (f'<td class="cell-{mark}"><span class="cell-icons{stacked}">{"".join(parts)}</span>'
+                f"{html.escape(str(value))}</td>")
+
+    blocks = []
+    for (label, rows), step_marks in zip(steps, marks):
+        head = "<tr class=\"indices\"><th></th>" + "".join(f"<th>{j}</th>" for j in range(column_count)) + "</tr>"
+        body = "".join(
+            f'<tr><th class="row-index">{i}</th>'
+            + "".join(cell(v, step_marks.get((i, j))) for j, v in enumerate(row))
+            + "</tr>"
+            for i, row in enumerate(rows)
+        )
+        blocks.append(f'<figure class="grid-step"><figcaption>{html.escape(label)}</figcaption>'
+                      f'<table class="array grid">{head}{body}</table></figure>')
+    return f"""<div class="grid-steps {layout}">
+  <p class="grid-name"><code>{html.escape(name)}</code></p>
+  <div class="grid-step-list">{"".join(blocks)}</div>
+</div>"""
+
+
+def one_per_page_portrait(cards):
+    """Une carte par page, en A4 portrait : pour ce qui est plus haut que large."""
+    return [f'<div class="page portrait">{card_html}</div>' for card_html in cards]
 
 
 def one_per_page(cards):
@@ -213,7 +352,17 @@ pre {{ font-family: "DejaVu Sans Mono", "JetBrains Mono", monospace; margin: 0; 
   padding: 4mm 18mm; min-width: 70mm; min-height: 30mm; text-align: left;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }}
+.code .line-number {{ color: #AEB3C2; }}
 .diagram {{ display: flex; align-items: center; justify-content: center; }}
+.array {{ border-collapse: separate; border-spacing: 0; font-size: 30pt; }}
+.array caption {{ font-size: 24pt; margin-bottom: 4mm; text-align: left; }}
+.array td {{
+  border: 0.6mm solid {COLOR_TEXT}; width: 30mm; height: 24mm; text-align: center;
+  font-family: "DejaVu Sans Mono", "JetBrains Mono", monospace; color: {COLOR_NUMBER};
+}}
+.array tr.indices th {{ font-size: 16pt; color: #777; font-weight: normal; padding-bottom: 1mm; }}
+.array th.row-label {{ font-size: 20pt; text-align: right; padding-right: 6mm; white-space: nowrap; }}
+.array tr.gap td {{ border: none; height: 10mm; }}
 .landscape > .card {{ width: 297mm; height: 210mm; border-bottom: none; }}
 .landscape > .card header {{ font-size: 26pt; padding: 5mm 12mm; }}
 .landscape > .card footer {{ font-size: 10pt; right: 8mm; bottom: 6mm; }}
@@ -221,6 +370,10 @@ pre {{ font-family: "DejaVu Sans Mono", "JetBrains Mono", monospace; margin: 0; 
 .landscape > .card .statement {{ font-size: 46pt; }}
 .landscape > .card .code {{ font-size: 32pt; }}
 .landscape > .card .console {{ font-size: 40pt; padding: 6mm 24mm; min-width: 100mm; min-height: 40mm; }}
+.portrait > .card {{ width: 210mm; height: 297mm; border-bottom: none; }}
+.portrait > .card header {{ font-size: 26pt; padding: 5mm 12mm; }}
+.portrait > .card footer {{ font-size: 10pt; right: 8mm; bottom: 6mm; }}
+.portrait > .card .card-body {{ padding: 8mm 12mm; }}
 .solutions {{ padding: 14mm 14mm; font-size: 9.5pt; }}
 .solutions h1 {{ font-size: 15pt; margin: 0 0 3mm; }}
 .solutions p {{ margin: 0 0 3mm; }}

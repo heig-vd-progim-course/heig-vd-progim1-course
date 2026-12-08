@@ -1,0 +1,19 @@
+@startuml t07
+skinparam backgroundColor transparent
+skinparam defaultFontName sans-serif
+skinparam defaultFontSize 22
+skinparam sequenceArrowThickness 2
+skinparam sequenceMessageAlign center
+skinparam sequenceGroupBodyBackgroundColor transparent
+hide footbox
+participant "Java" as java
+participant "main" as main
+participant "Double.parseDouble" as pd
+participant "isValidGrade" as iv
+java -> main : main(args)
+main -> pd : parseDouble("7")
+pd --> main : 7.0
+main -> iv : isValidGrade(7.0)
+iv --> main : false
+main --> java : fin
+@enduml

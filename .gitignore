@@ -28,3 +28,14 @@ Thumbs.db
 
 # Folder config file
 [Dd]esktop.ini
+
+## Zensical
+# Site construit par `zensical build` et presentations generees par
+# `generate-presentations.sh` : jamais versionnes
+site/
+docs/presentations/
+
+## Node
+# Dependances et rapports des essais dans `outils/`
+node_modules/
+coverage/

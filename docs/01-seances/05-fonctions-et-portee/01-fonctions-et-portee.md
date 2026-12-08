@@ -598,13 +598,13 @@ problème du trajet à pied de la séance 04 :
 
 ```java title="Main.java" linenums="1" hl_lines="2 7 8"
 public class Main {
-    public static double walkingMinutes(double distanceKm, double speedKmh) {
+    public static double computeWalkingMinutes(double distanceKm, double speedKmh) {
         return (distanceKm / speedKmh) * 60;
     }
 
     public static void main(String[] args) {
-        System.out.println(walkingMinutes(10, 5));
-        System.out.println(walkingMinutes(5, 10));
+        System.out.println(computeWalkingMinutes(10, 5));
+        System.out.println(computeWalkingMinutes(5, 10));
     }
 }
 ```
@@ -671,19 +671,19 @@ Un argument en trop ou en moins :
 
 ```java title="Main.java" linenums="1" hl_lines="7"
 public class Main {
-    public static double walkingMinutes(double distanceKm, double speedKmh) {
+    public static double computeWalkingMinutes(double distanceKm, double speedKmh) {
         return (distanceKm / speedKmh) * 60;
     }
 
     public static void main(String[] args) {
-        System.out.println(walkingMinutes(10));
+        System.out.println(computeWalkingMinutes(10));
     }
 }
 ```
 
 ```text
-Main.java:7: error: method walkingMinutes in class Main cannot be applied to given types;
-        System.out.println(walkingMinutes(10));
+Main.java:7: error: method computeWalkingMinutes in class Main cannot be applied to given types;
+        System.out.println(computeWalkingMinutes(10));
                            ^
   required: double,double
   found:    int
