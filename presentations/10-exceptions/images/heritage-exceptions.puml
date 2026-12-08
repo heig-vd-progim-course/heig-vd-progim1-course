@@ -1,0 +1,20 @@
+@startuml heritage-exceptions
+skinparam backgroundColor transparent
+skinparam defaultFontName sans-serif
+skinparam defaultFontSize 18
+skinparam classBackgroundColor white
+skinparam classBorderColor #1F2328
+skinparam arrowColor #1F2328
+skinparam arrowThickness 2
+hide empty members
+hide circle
+class Exception
+class RuntimeException
+class ArithmeticException
+class IllegalArgumentException
+class NumberFormatException
+Exception <|-- RuntimeException
+RuntimeException <|-- ArithmeticException
+RuntimeException <|-- IllegalArgumentException
+IllegalArgumentException <|-- NumberFormatException
+@enduml

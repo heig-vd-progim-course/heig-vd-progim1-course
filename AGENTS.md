@@ -89,7 +89,7 @@ evaluations/
   nom-de-levaluation/
     NOM.md                   source Pandoc de l'énoncé
     images/                  diagrammes PlantUML (.puml) et PNG générés
-.marp/                       config.yaml et theme.css, ne pas modifier le thème
+.marp/                       config.yaml et theme.css, ne pas modifier le thème (sauf ses classes)
 zensical.toml                configuration du site, dont la navigation
 generate-presentations.sh    Marp vers docs/presentations/ (HTML et PDF)
 generate-diagrams.sh         PlantUML vers SVG, à côté des sources (docs/ et presentations/)
@@ -370,6 +370,40 @@ Les lignes de code et les traces d'erreur longues débordent en largeur. Sur une
 diapositive, citer la ligne utile en code en ligne et renvoyer au support pour
 le message complet. Une diapositive trop chargée se découpe en `(1/2)` et
 `(2/2)`.
+
+### La sortie console (à partir de la séance 10)
+
+Une sortie console se montre **exactement comme dans la console** : un bloc
+` ```text `, une ligne par ligne affichée, saisie comprise, sur une seule
+diapositive. Jamais résumée sur une ligne (`` `4.5`, `3`, `4` ``).
+
+- Quand le code et sa sortie tiennent ensemble, deux colonnes dans la
+  proportion d'or, le code à gauche, la sortie à droite :
+
+  ```markdown
+  <div class="golden-columns">
+  <div>
+
+  (bloc java)
+
+  </div>
+  <div>
+
+  (bloc text)
+
+  </div>
+  </div>
+  ```
+
+- Les deux colonnes ne servent que si les lignes de la sortie sont courtes. Une
+  sortie aux lignes longues (une trace, un message avec `getMessage()`) va sur
+  sa propre diapositive, en pleine largeur, juste après celle du code.
+- Une ligne de code ne revient jamais à la ligne. Marp réduit un bloc trop
+  large plutôt que de le couper ; si le texte devient trop petit pour être lu,
+  on découpe la diapositive, on ne coupe pas la ligne.
+- La classe `golden-columns` est la seule ajoutée au thème pour cette règle.
+
+Les séances 01 à 09 ne suivent pas encore cette règle.
 
 **Avant de livrer, lancer le contrôle :**
 

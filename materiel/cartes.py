@@ -37,6 +37,7 @@ KINDS = {
     "code": ("Code", BAND_CODE),
     "output": ("Sortie", BAND_OUTPUT),
     "diagram": ("Diagramme", BAND_DIAGRAM),
+    "sequence": ("Séquence", BAND_DIAGRAM),
     "array": ("Tableau", BAND_ARRAY),
     "grid": ("Grille", BAND_ARRAY),
 }
@@ -44,7 +45,7 @@ KINDS = {
 KEYWORDS = {
     "int", "double", "boolean", "while", "for", "do", "if", "else", "return",
     "public", "static", "void", "class", "new", "true", "false", "switch",
-    "case", "default",
+    "case", "default", "try", "catch", "throw",
 }
 
 TOKEN = re.compile(
@@ -107,6 +108,19 @@ def statement_body(text):
 
 def code_body(code):
     return f'<pre class="code">{highlight(code)}</pre>'
+
+
+def numbered_code_body(code, font_pt=None):
+    """Un fichier entier, numéroté comme dans IntelliJ : les numéros de ligne
+    d'une trace (`Main.java:7`) se retrouvent sur la carte."""
+    lines = code.rstrip("\n").split("\n")
+    width = len(str(len(lines)))
+    rows = "\n".join(
+        f'<span class="line-number">{str(number).rjust(width)}</span>  {highlight(line)}'
+        for number, line in enumerate(lines, start=1)
+    )
+    style = f' style="font-size:{font_pt:.1f}pt"' if font_pt else ""
+    return f'<pre class="code numbered"{style}>{rows}</pre>'
 
 
 def output_body(output):
@@ -338,6 +352,7 @@ pre {{ font-family: "DejaVu Sans Mono", "JetBrains Mono", monospace; margin: 0; 
   padding: 4mm 18mm; min-width: 70mm; min-height: 30mm; text-align: left;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }}
+.code .line-number {{ color: #AEB3C2; }}
 .diagram {{ display: flex; align-items: center; justify-content: center; }}
 .array {{ border-collapse: separate; border-spacing: 0; font-size: 30pt; }}
 .array caption {{ font-size: 24pt; margin-bottom: 4mm; text-align: left; }}
