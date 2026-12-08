@@ -12,12 +12,32 @@
 // - { type: "output", text } : un morceau de sortie, envoyé au fil de l'eau ;
 // - { type: "done" } : le programme s'est terminé normalement ;
 // - { type: "need-input" } : `IO.readln` n'a plus de ligne à lire ;
-// - { type: "error", message } : une exception a arrêté le programme.
+// - { type: "exception" } : une exception Java non rattrapée, déjà affichée
+//   par le lanceur ;
+// - { type: "trap" } : un arrêt de WebAssembly, affiché ici sous le nom de
+//   l'exception Java correspondante ;
+// - { type: "error", message } : tout autre arrêt.
 
 import { load } from "../vendor/teavm/compiler.wasm-runtime.js";
 
-// Doit correspondre au message lancé par la classe `IO` de `java-runner.js`
+// Messages lancés par `java-runner/IO.java` et
+// `java-runner/__ProgimLauncher.java`
 const NEED_INPUT = "__PROGIM_NEED_INPUT__";
+const UNCAUGHT = "__PROGIM_UNCAUGHT__";
+
+// Les arrêts de WebAssembly, dont le texte dépend du navigateur. Depuis la
+// version de TeaVM du 8 décembre 2026, seul le débordement de pile arrive
+// ici ; les autres lignes restent par prudence. Les messages sont ceux du JDK
+// quand ils ne dépendent pas des valeurs.
+const TRAPS = [
+	[
+		/(divide|division|remainder) by zero/i,
+		"java.lang.ArithmeticException: / by zero",
+	],
+	[/out of bounds/i, "java.lang.ArrayIndexOutOfBoundsException"],
+	[/null/i, "java.lang.NullPointerException"],
+	[/call stack|recursion|stack size/i, "java.lang.StackOverflowError"],
+];
 
 // La sortie est envoyée par paquets, pas caractère par caractère : un message
 // par caractère saturerait la page
@@ -61,8 +81,17 @@ self.onmessage = async (event) => {
 	} catch (error) {
 		flush();
 		const message = error && error.message ? error.message : String(error);
+		const trap = TRAPS.find(([pattern]) => pattern.test(message));
 		if (message.includes(NEED_INPUT)) {
 			self.postMessage({ type: "need-input" });
+		} else if (message.includes(UNCAUGHT)) {
+			self.postMessage({ type: "exception" });
+		} else if (trap) {
+			self.postMessage({
+				type: "output",
+				text: 'Exception in thread "main" ' + trap[1] + "\n",
+			});
+			self.postMessage({ type: "trap" });
 		} else {
 			self.postMessage({ type: "error", message: message });
 		}

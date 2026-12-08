@@ -23,15 +23,35 @@
 //    programme en un module WebAssembly. Les fichiers sont dans
 //    `docs/vendor/teavm/`, voir le README.txt de ce dossier.
 //
-// 2. Saisie : on compile, à côté de `Main.java`, une classe `IO` maison. Une
-//    classe du même paquet masque `java.lang.IO` : le code de la personne
-//    n'est pas modifié, les erreurs de compilation restent exactes. Cette
-//    classe lit les lignes de la zone _Entrée_ et les réaffiche après la
-//    question, comme un terminal : `Votre prénom : Camille`.
+// 2. Classes maison : on compile, à côté de `Main.java`, les classes du
+//    dossier `java-runner/`. Une classe du même paquet que `Main` masque
+//    celle de `java.lang` du même nom : le code de la personne n'est pas
+//    modifié, les erreurs de compilation restent exactes. Elles corrigent ce
+//    que TeaVM fait autrement que le JDK 25 :
 //
-//    Les lignes sont passées comme arguments à un petit lanceur, qui les
-//    donne à `IO` puis appelle `Main.main`. Changer les réponses ne demande
-//    donc pas de recompiler.
+//    - `IO` lit les lignes de la zone _Entrée_ et les réaffiche après la
+//      question, comme un terminal : `Votre prénom : Camille` ;
+//    - `System` et `PrintStream` donnent un `printf` qui connaît `%n` et
+//      `%.1f`, et arrondit comme le JDK ;
+//    - `Integer` et `Double` donnent à `parseInt` et `parseDouble` les
+//      messages du JDK : `For input string: "abc"`.
+//
+//    Ces classes ont été comparées aux vraies sur le JDK 25. Revers : on ne
+//    peut pas écrire `Integer` ou `Double` comme type, ce que le cours ne fait
+//    pas.
+//
+//    Un petit lanceur reçoit les lignes de la zone _Entrée_ en arguments, les
+//    donne à `IO`, puis appelle `Main.main`. Changer les réponses ne demande
+//    donc pas de recompiler. Il affiche aussi une exception non rattrapée
+//    comme la JVM, sans la pile d'appels, que TeaVM ne fournit pas.
+//
+//    Une limite reste : les exceptions que TeaVM lance lui-même (division
+//    entière par zéro, indice hors du tableau, accès à `null`) n'ont pas de
+//    message. Le lanceur ajoute `/ by zero` quand l'exception n'est pas
+//    rattrapée ; un `e.getMessage()` dans un `catch` rend `null`.
+//
+//    Un débordement de pile arrête WebAssembly sans exception Java. Le worker
+//    l'affiche sous le nom de l'erreur Java, et le statut le signale.
 //
 // 3. Exécution : dans un Web Worker (`java-runner-worker.js`), un fil séparé
 //    de la page. Une boucle infinie gèlerait sinon l'onglet entier. Le
@@ -67,66 +87,19 @@
 
 	// --- Sources Java ajoutées au programme ----------------------------------
 
-	// Message de fin d'entrée, reconnu par `java-runner-worker.js`
-	const NEED_INPUT = "__PROGIM_NEED_INPUT__";
+	// Le dossier des classes maison, voir l'en-tête
+	const shimBase = new URL("java-runner/", scriptUrl).href;
+	const SHIM_FILES = [
+		"IO.java",
+		"System.java",
+		"PrintStream.java",
+		"Integer.java",
+		"Double.java",
+		"__ProgimFormat.java",
+		"__ProgimFormatException.java",
+		"__ProgimLauncher.java",
+	];
 	const LAUNCHER = "__ProgimLauncher";
-
-	// Mêmes méthodes que `java.lang.IO` du JDK 25
-	const IO_SOURCE = `final class IO {
-    private static String[] input = new String[0];
-    private static int next = 0;
-
-    private IO() {
-    }
-
-    static void setInput(String[] lines) {
-        input = lines;
-        next = 0;
-    }
-
-    public static void print(Object obj) {
-        System.out.print(obj);
-    }
-
-    public static void println(Object obj) {
-        System.out.println(obj);
-    }
-
-    public static void println() {
-        System.out.println();
-    }
-
-    public static String readln(String prompt) {
-        System.out.print(prompt);
-        return readln();
-    }
-
-    public static String readln() {
-        if (next >= input.length) {
-            throw new IllegalStateException("${NEED_INPUT}");
-        }
-        String line = input[next];
-        next = next + 1;
-        System.out.println(line);
-        return line;
-    }
-}
-`;
-
-	// `catch (Exception e)` accepte aussi un `main` déclaré `throws Exception`
-	const LAUNCHER_SOURCE = `final class ${LAUNCHER} {
-    public static void main(String[] args) {
-        IO.setInput(args);
-        try {
-            Main.main(new String[0]);
-        } catch (RuntimeException e) {
-            throw e;
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-}
-`;
 
 	// --- Outils ----------------------------------------------------------------
 
@@ -164,6 +137,14 @@
 		return new Int8Array(await response.arrayBuffer());
 	}
 
+	async function fetchText(url) {
+		const response = await fetch(url);
+		if (!response.ok) {
+			throw new Error("Impossible de charger " + url);
+		}
+		return response.text();
+	}
+
 	function usesReadln(source) {
 		return /\bIO\s*\.\s*readln\b/.test(source);
 	}
@@ -193,9 +174,10 @@
 		);
 		const compiler = teavm.exports.createCompiler();
 
-		const [sdk, classlib] = await Promise.all([
+		const [sdk, classlib, shims] = await Promise.all([
 			fetchBytes(teavmBase + "compile-classlib-teavm.bin"),
 			fetchBytes(teavmBase + "runtime-classlib-teavm.bin"),
+			Promise.all(SHIM_FILES.map((name) => fetchText(shimBase + name))),
 		]);
 		compiler.setSdk(sdk);
 		compiler.setTeaVMClasslib(classlib);
@@ -211,7 +193,7 @@
 			});
 		});
 
-		return { compiler, diagnostics };
+		return { compiler, diagnostics, shims };
 	}
 
 	// Même présentation que `javac` : fichier, ligne, message, puis la ligne
@@ -237,7 +219,15 @@
 				if (d.lineNumber > 0) {
 					result += ":" + d.lineNumber;
 				}
-				result += ": error: " + d.message;
+				// javac écrit `String` et non `java.lang.String`, sauf ambiguïté
+				const message = String(d.message).replace(
+					/\b(?:[a-z_$][\w$]*\.)+([A-Z][\w$]*)/g,
+					"$1",
+				);
+				// javac met la ligne fautive juste après la première ligne du
+				// message, avant les détails `symbol:` et `location:`
+				const [first, ...details] = message.split("\n");
+				result += ": error: " + first;
 				const line = d.fileName === "Main.java" && lines[d.lineNumber - 1];
 				if (line !== undefined && line !== false) {
 					result += "\n" + line;
@@ -245,9 +235,14 @@
 						result += "\n" + " ".repeat(d.columnNumber - 1) + "^";
 					}
 				}
+				details.forEach((detail) => {
+					result += "\n" + detail;
+				});
 				return result;
 			})
 			.join("\n");
+		// TeaVM ne transmet pas les notes de javac : « Note: Some messages have
+		// been simplified » manque quand javac l'aurait écrite
 		return (
 			text +
 			"\n" +
@@ -266,14 +261,13 @@
 	}
 
 	async function compileNow(source) {
-		const { compiler, diagnostics } = await getCompiler();
+		const { compiler, diagnostics, shims } = await getCompiler();
 
 		diagnostics.length = 0;
 		compiler.clearSourceFiles();
 		compiler.clearOutputFiles();
 		compiler.addSourceFile("Main.java", source);
-		compiler.addSourceFile("IO.java", IO_SOURCE);
-		compiler.addSourceFile(LAUNCHER + ".java", LAUNCHER_SOURCE);
+		SHIM_FILES.forEach((name, i) => compiler.addSourceFile(name, shims[i]));
 
 		let compiled;
 		try {
@@ -558,6 +552,10 @@
 			"Arrêté : le programme a affiché trop de texte. Une boucle infinie ?",
 		stopped: "Arrêté.",
 		error: "Arrêté par une erreur à l'exécution.",
+		exception: "Arrêté par une exception que le programme n'a pas rattrapée.",
+		trap:
+			"Arrêté par une exception. Dans le navigateur, un catch ne peut pas " +
+			"rattraper celle-ci, ni sa ligne être connue : IntelliJ, si.",
 		"need-input":
 			"Le programme attend une réponse de plus : ajoutez une ligne dans la zone Entrée.",
 	};
@@ -782,7 +780,7 @@
 
 				if (
 					expected !== null &&
-					(result.status === "done" || result.status === "error")
+					["done", "error", "exception", "trap"].includes(result.status)
 				) {
 					const check = compare(expected, text);
 					renderCheck(checkBox, check);

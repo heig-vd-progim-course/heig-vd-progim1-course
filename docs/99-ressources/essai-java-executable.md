@@ -15,41 +15,48 @@ Ce travail est sous licence [CC BY-SA 4.0][licence].
 Modifiez le code, puis cliquez sur _Exécuter_. Le programme est compilé et
 exécuté dans votre navigateur, et sa sortie s'affiche sous le code.
 
-Le premier clic télécharge le compilateur, environ 7 Mo. Les suivants prennent
+Le premier clic télécharge le compilateur, environ 7,5 Mo. Les suivants prennent
 moins d'une seconde. _Réinitialiser_ remet le code de départ.
 
 Le compilateur est `javac` 25, celui du cours, mais le programme ne tourne pas
-dans la machine virtuelle Java : il est traduit pour le navigateur. Quelques
-messages d'erreur à l'exécution diffèrent donc de ceux d'IntelliJ, et `Scanner`
-n'existe pas ici. En cas de doute, IntelliJ fait foi.
+dans la machine virtuelle Java : il est traduit pour le navigateur. Les sorties
+et les messages sont ceux d'IntelliJ, à quelques différences près :
+
+- une exception non rattrapée s'affiche sans les lignes `at ...` qui la suivent
+  dans IntelliJ ;
+- les exceptions d'un indice hors du tableau ou d'un accès à `null` n'ont pas de
+  message, et `e.getMessage()` rend `null` dans leur `catch` ;
+- `Scanner` n'existe pas ici : lisez au clavier avec `IO.readln`.
+
+En cas de doute, IntelliJ fait foi.
 
 Un programme qui ne s'arrête pas est arrêté au bout de 5 secondes, ou dès qu'il
 affiche trop de texte. Le bouton _Arrêter_ le fait tout de suite.
 
 ## Un exemple
 
-Les valeurs de l'atelier de la
+Le tableau de tests de l'atelier de la
 [séance 05](../01-seances/05-fonctions-et-portee/02-atelier-decouper-en-fonctions.md).
 
 <div class="java-run" markdown>
 
 ```java title="Main.java"
 public class Main {
-    public static double walkingMinutes(double distanceKm, double speedKmh) {
-        return (distanceKm / speedKmh) * 60;
+    public static double computeAverage(double grade1, double grade2) {
+        return (grade1 + grade2) / 2;
     }
 
-    public static double roundTo5Cents(double amount) {
-        return Math.round(amount * 20) / 20.0;
-    }
-
-    public static double splitBill(double total, int people) {
-        return roundTo5Cents(total / people);
+    public static double roundToTenth(double value) {
+        return Math.round(value * 10) / 10.0;
     }
 
     public static void main(String[] args) {
-        System.out.println(walkingMinutes(10, 5));
-        System.out.println(splitBill(100, 3));
+        // Tableau de tests de la séance 04
+        System.out.println(roundToTenth(computeAverage(4, 5)));
+        System.out.println(roundToTenth(computeAverage(4.5, 5)));
+        System.out.println(roundToTenth(computeAverage(6, 6)));
+        System.out.println(roundToTenth(computeAverage(1, 6)));
+        System.out.println(roundToTenth(computeAverage(3.3, 4.6)));
     }
 }
 ```
@@ -79,20 +86,20 @@ public class Main {
 
 <div class="java-run" markdown>
 
-Complétez `celsiusToFahrenheit` pour que le programme affiche la sortie
+Complétez `convertToFahrenheit` pour que le programme affiche la sortie
 attendue. La formule : multiplier par 9, diviser par 5, puis ajouter 32.
 
 ```java title="Main.java"
 public class Main {
-    public static double celsiusToFahrenheit(double celsius) {
+    public static double convertToFahrenheit(double celsius) {
         // À compléter
         return 0;
     }
 
     public static void main(String[] args) {
-        System.out.println(celsiusToFahrenheit(100));
-        System.out.println(celsiusToFahrenheit(0));
-        System.out.println(celsiusToFahrenheit(-40));
+        System.out.println(convertToFahrenheit(100));
+        System.out.println(convertToFahrenheit(0));
+        System.out.println(convertToFahrenheit(-40));
     }
 }
 ```
@@ -109,14 +116,14 @@ public class Main {
 
     ```java title="Main.java" linenums="1" hl_lines="3"
     public class Main {
-        public static double celsiusToFahrenheit(double celsius) {
+        public static double convertToFahrenheit(double celsius) {
             return ((celsius * 9) / 5) + 32;
         }
 
         public static void main(String[] args) {
-            System.out.println(celsiusToFahrenheit(100));
-            System.out.println(celsiusToFahrenheit(0));
-            System.out.println(celsiusToFahrenheit(-40));
+            System.out.println(convertToFahrenheit(100));
+            System.out.println(convertToFahrenheit(0));
+            System.out.println(convertToFahrenheit(-40));
         }
     }
     ```
@@ -182,6 +189,47 @@ L'année prochaine, vous aurez 21 ans.
         }
     }
     ```
+
+## Rattraper une exception
+
+L'exemple de la
+[séance 10](../01-seances/10-exceptions/02-redemander-valider-lancer.md) : la
+note est redemandée tant que la saisie n'est pas un nombre. Essayez d'autres
+réponses dans la zone _Entrée_, ou retirez le `try` pour voir l'exception
+arrêter le programme.
+
+<div class="java-run" markdown>
+
+```java title="Main.java"
+public class Main {
+    public static double readGrade(String question) {
+        double grade = 0;
+        boolean isValid = false;
+        while (!isValid) {
+            try {
+                grade = Double.parseDouble(IO.readln(question));
+                isValid = true;
+            } catch (NumberFormatException e) {
+                System.out.println("Ce n'est pas une note : " + e.getMessage());
+            }
+        }
+        return grade;
+    }
+
+    public static void main(String[] args) {
+        double grade = readGrade("Note : ");
+        System.out.println("Note acceptée : " + grade);
+    }
+}
+```
+
+```text title="Entrée"
+abc
+4,5
+4.5
+```
+
+</div>
 
 ## Une boucle qui ne s'arrête pas
 

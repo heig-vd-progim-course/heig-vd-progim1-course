@@ -334,10 +334,30 @@ explique les choix, et `docs/javascripts/java-runner-worker.js`, le style dans
 construit en un seul fichier dans `docs/vendor/codemirror/` par la recette de
 `outils/codemirror/` : ne jamais modifier ce fichier à la main.
 
+TeaVM ne se comporte pas toujours comme le JDK. Les classes de
+`docs/javascripts/java-runner/`, compilées à côté de `Main.java`, masquent
+celles de Java du même nom et corrigent les écarts qui touchent le cours :
+`IO.readln`, `System.out.printf` (`%n`, `%.1f`), les messages de
+`Integer.parseInt` et `Double.parseDouble`, et l'affichage d'une exception non
+rattrapée. Elles ont été comparées aux vraies classes sur le JDK 25. On ne peut
+donc pas écrire `Integer`, `Double`, `System`, `PrintStream` ni `IO` comme nom
+de classe ou de type dans un bloc `java-run`.
+
+Avant de changer de version de TeaVM ou de modifier ces classes, exécuter les
+programmes complets du support avec le JDK 25 et dans le navigateur, puis
+comparer les sorties. Le 8 décembre 2026, sur les 275 programmes des séances 03
+à 10, il restait les seuls écarts listés ci-dessous.
+
 Limites connues, à vérifier avant d'utiliser un exemple :
 
-- le programme est traduit pour le navigateur, pas exécuté par la JVM : quelques
-  messages d'erreur à l'exécution diffèrent d'IntelliJ ;
+- une exception non rattrapée s'affiche sans ses lignes `at ...` ;
+- les exceptions que TeaVM lance lui-même n'ont pas de message : un indice hors
+  du tableau donne `java.lang.ArrayIndexOutOfBoundsException` sans
+  `Index 3 out of bounds for length 3`, et `e.getMessage()` rend `null` dans un
+  `catch` (division par zéro comprise) ;
+- `String.format` reste celui de TeaVM, qui arrondit autrement : seul
+  `System.out.printf` est corrigé ;
+- la note `Note: Some messages have been simplified` de javac n'apparaît pas ;
 - `Scanner`, `System.in` et `BufferedReader` ne fonctionnent pas, seul
   `IO.readln` est pris en charge ;
 - `10 / 0` écrit en toutes lettres fait planter le compilateur ;
