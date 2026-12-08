@@ -91,6 +91,12 @@
 	outline: 0.1rem solid var(--md-accent-fg-color);
 }
 
+/* Curseur du navigateur, dans la zone Entrée et sans CodeMirror */
+.md-typeset .java-run-editor,
+.md-typeset .java-run-input {
+	caret-color: var(--md-accent-fg-color);
+}
+
 /*
  * Éditeur CodeMirror. Les sélecteurs à trois classes l'emportent sur le thème
  * de base de CodeMirror. Les couleurs reprennent les variables des blocs de
@@ -115,7 +121,17 @@
 
 .md-typeset .java-run .cm-content {
 	padding: 0.8em 0;
-	caret-color: var(--md-code-fg-color);
+}
+
+/*
+ * Le curseur. CodeMirror masque celui du navigateur et dessine le sien : un
+ * trait noir de 1,2 pixel, invisible en mode sombre. On l'épaissit et on lui
+ * donne la couleur d'accent du site, lisible dans les deux modes.
+ */
+.md-typeset .java-run .cm-cursor,
+.md-typeset .java-run .cm-dropCursor {
+	border-left: 0.125rem solid var(--md-accent-fg-color);
+	margin-left: -0.0625rem;
 }
 
 .md-typeset .java-run .cm-gutters {
