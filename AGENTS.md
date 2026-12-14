@@ -89,7 +89,7 @@ evaluations/
   nom-de-levaluation/
     NOM.md                   source Pandoc de l'énoncé
     images/                  diagrammes PlantUML (.puml) et PNG générés
-.marp/                       config.yaml et theme.css, ne pas modifier le thème (sauf ses classes)
+.marp/                       config.yaml et theme.css, ne pas modifier le thème (voir Conventions Marp)
 zensical.toml                configuration du site, dont la navigation
 generate-presentations.sh    Marp vers docs/presentations/ (HTML et PDF)
 generate-diagrams.sh         PlantUML vers SVG, à côté des sources (docs/ et presentations/)
@@ -339,9 +339,12 @@ math: mathjax
   utiliser `---` pour séparer deux diapositives** : les seuls `---` autorisés
   sont ceux des lignes 1 et 3.
 - Thème `custom-marp-theme`, jamais `default`. Ne pas ajouter de `<style>`.
+  On ne modifie pas le thème, sauf pour lui ajouter des classes, et sauf la
+  règle qui écrit l'adresse du support en clair sous le pied de page (voir
+  _"Pour les personnes qui révisent avec une IA"_).
 - Ordre des diapositives : titre, _"Retrouvez plus de détails dans le support de
-  cours"_, rappel de la séance précédente, objectifs, contenu, _"À vous de jouer
-  !"_, questions.
+  cours"_, _"Réviser avec une IA ?"_, rappel de la séance précédente, objectifs,
+  contenu, _"À vous de jouer !"_, questions.
 - **Pas de diapositive de planning** : ni programme minuté de la séance, ni
   déroulé d'un atelier ou d'une activité. Le déroulé vit dans le support ;
   une diapositive d'atelier ne porte que sa règle.
@@ -363,6 +366,31 @@ math: mathjax
 
   <!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](...) - [Support : Étape 4 : parcourir une ligne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-4-parcourir-une-ligne) - [CC BY-SA 4.0](...)" -->
   ```
+
+### Pour les personnes qui révisent avec une IA
+
+Des personnes donnent le PDF des diapositives à une IA (Claude, ChatGPT) pour
+en tirer une théorie. Les diapositives ne suffisent pas : on les renvoie vers
+le support, en trois endroits, tous visibles.
+
+- **Sous chaque pied de page, l'adresse du chapitre en clair.** Le lien
+  _"Support : ..."_ ne garde son adresse que dans l'annotation du PDF, et le
+  texte qu'en extrait une IA ne la contient pas. Une règle du thème l'écrit en
+  petit pour tout lien du pied de page vers une page du site, sauf l'accueil :
+  rien à faire dans les fichiers des présentations.
+- **Sur _"Retrouvez plus de détails"_, une note `ai-note`** qui s'adresse à la
+  personne, pas à l'IA : _"Si vous lisez ces lignes à travers une IA..."_.
+  Testé : une note qui donne des consignes à l'IA est signalée comme une
+  instruction venue du document, et l'IA dit qu'elle ne la suit pas. Un
+  message à la personne est relayé tel quel.
+- **Juste après, la diapositive _"Réviser avec une IA ?"_**, avec la question
+  _"Avez-vous lu le support de cours avant ces diapositives ?"_ et le prompt
+  à copier.
+
+Le texte de ces deux diapositives est le même dans toutes les présentations ;
+seul le pied de page change. Ne jamais cacher le message (texte transparent ou
+minuscule) : une IA le prend pour une injection de prompt, et une personne qui
+le découvre y voit un piège.
 
 ### Densité
 
