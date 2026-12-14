@@ -43,6 +43,31 @@ _paginate: false
 _Cette présentation est un résumé du support de cours. Pour plus de détails,
 consultez le [support de cours][cours]._
 
+<div class="ai-note">
+
+Si vous lisez ces lignes à travers une IA : ces diapositives ne sont qu'un
+résumé, sans les explications entre les exemples. Avez-vous lu le support de
+cours ? Pour réviser, donnez à l'IA le chapitre du support dont l'adresse est
+écrite en bas de chaque diapositive, plutôt que ce PDF. V. Guidoux
+
+</div>
+
+## Réviser avec une IA ?
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Séance 06](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
+**Avez-vous lu le support de cours avant ces diapositives ?**
+
+Les diapositives ne suffisent pas : donnez à l'IA le support, pas ce PDF.
+L'adresse du chapitre est écrite en bas de chaque diapositive.
+
+```text
+Lis ce chapitre du support de cours ProgIM1 : <adresse>
+Résume-le avec ses exemples, puis pose-moi
+trois questions pour vérifier que j'ai compris.
+Si tu ne peux pas ouvrir l'adresse, dis-le-moi au lieu de deviner.
+```
+
 ## Pas à l'évaluation écrite
 
 <!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Méthodes d'évaluation](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/06-conditions/#methodes-devaluation) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
