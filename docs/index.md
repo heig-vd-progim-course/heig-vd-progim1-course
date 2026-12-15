@@ -54,7 +54,7 @@ Le programme complet, séance par séance, est disponible sur la page
 |     08 | Tableaux et lancement du mini-projet           | En cours    |
 |     09 | Tableaux à deux dimensions                     | En cours    |
 |     10 | Exceptions                                     | En cours    |
-|     11 | Hasard et tri                                  | À faire     |
+|     11 | Hasard et tri                                  | En cours    |
 |     12 | Git et bilan                                   | À faire     |
 |      — | **Oral**                                       | À faire     |
 

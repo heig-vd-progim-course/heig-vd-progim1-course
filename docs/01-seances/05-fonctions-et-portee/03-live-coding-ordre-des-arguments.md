@@ -17,9 +17,9 @@ occupe la même position, jamais à celui qui porte le même nom.**
 ## La vidéo
 
 <video controls preload="metadata" width="100%">
-  <source src="../videos/live-coding-ordre-des-arguments.mp4" type="video/mp4">
+  <source src="videos/live-coding-ordre-des-arguments.mp4" type="video/mp4">
   Votre navigateur ne lit pas la vidéo.
-  <a href="../videos/live-coding-ordre-des-arguments.mp4">Téléchargez-la</a>.
+  <a href="videos/live-coding-ordre-des-arguments.mp4">Téléchargez-la</a>.
 </video>
 
 La vidéo dure six minutes et n'a **pas de son** : les explications sont sur

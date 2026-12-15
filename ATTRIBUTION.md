@@ -75,7 +75,15 @@
   contributeurs, pour les diagrammes des présentations et des évaluations.
 - [Manim Community](https://www.manim.community/) by
   [the Manim Community developers](https://github.com/ManimCommunity/manim),
-  sous licence MIT, pour les vidéos de la séance 10.
+  sous licence MIT, pour les vidéos des séances 10 et 11.
+- [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) by the
+  Braille Institute of America, sous licence SIL Open Font License 1.1, pour
+  le texte des vidéos de tri de la séance 11.
+- [vector-playing-cards](https://code.google.com/archive/p/vector-playing-cards/)
+  by Byron Knoll, dans le
+  [domaine public](https://code.google.com/archive/p/vector-playing-cards/wikis/License.wiki),
+  pour les cartes à jouer des cartes d'activité de la séance 11, comme dans le
+  cours ProgIM2.
 - [Piper](https://github.com/OHF-Voice/piper1-gpl) by the Open Home Foundation
   et ses contributrices et contributeurs, sous licence GPL, pour la narration
   des vidéos, avec la voix `fr_FR-siwis-medium`, entraînée sur la
@@ -136,6 +144,30 @@
   (définition, illustration, nom) qui a inspiré les trios de la séance 07.
 - [Java Visualizer](https://pythontutor.com/java.html) de Python Tutor, par
   Philip Guo, pour visualiser les appels de fonctions et la portée.
+- Hundhausen, C. D., Douglas, S. A. et Stasko, J. T., _A Meta-Study of
+  Algorithm Visualization Effectiveness_, Journal of Visual Languages and
+  Computing, 13(3), 2002, et Naps, T. L. et al., _Exploring the Role of
+  Visualization and Engagement in Computer Science Education_, ITiCSE Working
+  Group Reports, 2002, pour les vidéos de tri et le tri à la main (séance 11).
+- Fyfe, E. R., McNeil, N. M., Son, J. Y. et Goldstone, R. L., _Concreteness
+  Fading in Mathematics and Science Instruction: a Systematic Review_,
+  Educational Psychology Review, 26(1), 2014, pour le passage des cartes à
+  jouer au code (séance 11).
+- Morrison, B. B., Margulieux, L. E. et Guzdial, M., _Subgoals, Context, and
+  Worked Examples in Learning Computing Problem Solving_, ICER 2015, pour les
+  sous-buts du tri par sélection (séance 11).
+- Große, C. S. et Renkl, A., _Finding and Fixing Errors in Worked Examples:
+  Can This Foster Learning Outcomes?_, Learning and Instruction, 17(6), 2007,
+  pour les bugs placés exprès.
+- Lister, R. et al., _A Multi-National Study of Reading and Tracing Skills in
+  Novice Programmers_, ITiCSE Working Group Reports, 2004, et Danielsiek, H.,
+  Paul, W. et Vahrenhold, J., _Detecting and Understanding Students'
+  Misconceptions Related to Algorithms and Data Structures_, SIGCSE 2012, pour
+  les activités de lecture de code et les quiz sur les tris (séance 11).
+- Mayer, R. E., _Multimedia Learning_, 3e éd., Cambridge University Press,
+  2021, et Leahy, W. et Sweller, J., _Cognitive Load Theory, Modality of
+  Presentation and the Transient Information Effect_, Applied Cognitive
+  Psychology, 25(6), 2011, pour la conception des vidéos.
 - Piaget, J. et Illich, I., cités dans les
   [ressources pour l'équipe enseignante du cours DAI](https://github.com/heig-vd-dai-course/heig-vd-dai-course/tree/main/99.99-resources-for-the-teaching-staff).
 
