@@ -84,6 +84,7 @@ presentations/
     images/                  diagrammes PlantUML (.puml) et SVG générés
 materiel/
   NN-nom-de-la-seance/       sources du matériel à imprimer (script Python vers HTML)
+    videos/                  sources Manim des vidéos de la séance, s'il y en a
 evaluations/
   questions-insecables.lua   filtre Pandoc : une question ne se coupe pas
   nom-de-levaluation/
@@ -94,6 +95,7 @@ zensical.toml                configuration du site, dont la navigation
 generate-presentations.sh    Marp vers docs/presentations/ (HTML et PDF)
 generate-diagrams.sh         PlantUML vers SVG, à côté des sources (docs/ et presentations/)
 generate-evaluations.sh      Pandoc vers docs/00-organisation/ (PDF versionnés)
+generate-videos.sh           Manim vers docs/01-seances/NN-nom/videos/ (MP4 versionnés)
 check-presentations.py       contrôle de débordement des diapositives
 ```
 
@@ -350,11 +352,15 @@ math: mathjax
   une diapositive d'atelier ne porte que sa règle.
 - **Pas d'illustrations** dans les présentations : ni photo, ni fond
   (`![bg]`), ni diapositive de sources. Le texte et le code suffisent.
-- Seule exception : les **diagrammes**, écrits en PlantUML. La source
+- Première exception : les **diagrammes**, écrits en PlantUML. La source
   `.puml` vit dans `presentations/NN-nom/images/`, le SVG est généré à côté
   par `generate-diagrams.sh`, et la diapositive l'insère avec
   `![h:420](./images/nom.svg)`. Le même diagramme peut figurer dans le
   support en Mermaid.
+- Seconde exception : les **vidéos** d'algorithme (voir _Les vidéos_). La
+  diapositive montre la version **sans texte**, que l'on commente en classe,
+  avec sa phrase de légende sous la vidéo. L'affiche, dans `images/`, la
+  remplace dans le PDF.
 - **Chaque diapositive renvoie à son chapitre du support.** Juste sous son
   titre, une directive locale remplace le pied de page : le pied habituel,
   avec en plus un lien `[Support : Titre du chapitre](URL#ancre)` entre
@@ -472,6 +478,36 @@ présentations : jamais en HTML ou en image dessinée à la main.
 la page _Évaluation_ les publie. Le workflow GitHub n'a ni Pandoc ni LaTeX : les
 PDF sont **versionnés**, et se régénèrent à chaque modification d'une source.
 
+## Les vidéos
+
+Une vidéo montre ce qu'un texte montre mal : un algorithme qui déplace des
+valeurs (séance 11). Elle ne remplace jamais le support, et ne vient jamais
+avant que les personnes aient essayé à la main.
+
+- Sources Manim dans `materiel/NN-nom-de-la-seance/videos/`, avec un
+  `render.sh` et un `README.md`. Image Docker de Manim figée par son
+  empreinte, police versionnée dans `fonts/`, et le rendu échoue si la police
+  est remplacée. `./generate-videos.sh` refait les vidéos des dossiers qui ont
+  un `render.sh` ; les MP4 sont **versionnés** dans
+  `docs/01-seances/NN-nom-de-la-seance/videos/`, le workflow GitHub n'ayant pas
+  Manim. Les vidéos de la séance 10, antérieures, ont leur propre
+  `fabriquer-videos.sh`.
+- Dans le `<video>` du support, `src` et `href` s'écrivent **relativement au
+  fichier `.md`** (`videos/nom.mp4`), que Zensical réécrit ; `poster`,
+  qu'il ne réécrit pas, s'écrit relativement à la page publiée
+  (`../videos/nom.jpg`). Les deux sont justes : ne pas les harmoniser.
+- **Aucun son.** Deux versions de même durée : avec une phrase sous l'image
+  pour le support, sans phrase pour les diapositives.
+- Fond blanc, Atkinson Hyperlegible, contrastes WCAG AA, aucun clignotement.
+  Un état n'est jamais porté par la couleur seule : bord, motif, position ou
+  symbole le doublent.
+- Dans le support : `<video controls preload="metadata">`, jamais de lecture
+  automatique ni de boucle, une affiche, un `aria-label`, une légende des
+  états sous la vidéo, et une **description complète** dans un bloc repliable,
+  générée par le même code que l'animation (WCAG 1.2.1).
+- Les valeurs de la vidéo sont celles des exemples exécutés : même main, même
+  ordre, même sortie.
+
 ## Exemples de code
 
 - Java, identifiants en anglais, commentaires en français.
@@ -553,7 +589,7 @@ qui précède.
 |     08 | Tableaux à une dimension, `Arrays.toString`, `String[] args`. Lancement du mini-projet |
 |     09 | Tableaux à deux dimensions, tableau en paramètre de fonction, `System.out.print` |
 |     10 | Exceptions                                                 |
-|     11 | Hasard et tri                                              |
+|     11 | `Random`, `nextInt`, graine, tri par sélection. Tri à bulles et tri rapide montrés et lus, jamais écrits ; la récursion se lit seulement |
 |     12 | Git, rendu du mini-projet, bilan du cours                  |
 |      — | Oral (40 %), pendant la session d'examens                  |
 
