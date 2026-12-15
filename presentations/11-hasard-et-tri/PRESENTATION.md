@@ -8,7 +8,7 @@ size: 16:9
 paginate: true
 author: V. Guidoux, avec l'aide de Claude
 title: HEIG-VD ProgIM1 Course - Hasard et tri
-description: Séance "Hasard et tri" - tirer au hasard avec Random, fixer une graine, trier par sélection, voir le tri à bulles et le tri rapide, et étape 4 du code secret - pour l'unité d'enseignement ProgIM1 enseignée à la HEIG-VD, Suisse
+description: Séance "Hasard et tri" - tirer au hasard avec Random, fixer une graine, trier par sélection, voir le tri à bulles (le tri rapide en pour aller plus loin), et étape 4 du code secret - pour l'unité d'enseignement ProgIM1 enseignée à la HEIG-VD, Suisse
 url: https://heig-vd-progim-course.github.io/heig-vd-progim1-course/presentations/11-hasard-et-tri/
 header: "**Hasard et tri**"
 footer: '[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)'
@@ -93,8 +93,8 @@ Si tu ne peux pas ouvrir l'adresse, dis-le-moi au lieu de deviner.
 
 <!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Objectifs](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/#objectifs) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
-- dire ce qu'un passage garantit pour le tri par sélection et le tri à bulles,
-  et ce qu'un partage garantit pour le tri rapide ;
+- dire ce qu'un passage garantit, pour le tri par sélection et pour le tri à
+  bulles ;
 - trier seulement les cases remplies d'un tableau.
 
 ## Un code secret qui n'a rien de secret
@@ -759,144 +759,21 @@ Chaque passage pousse la plus grande carte restante jusqu'au bout :
 premier passage, le 7 traverse trois places. Les cartes de gauche ne sont pas
 triées : le 3 est avant le 2.
 
-## Étape 2 : le tri rapide
+## Étape 2 : deux tris, deux garanties
 
-<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 2 : le tri rapide](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#etape-2-le-tri-rapide) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 2 : deux tris, deux garanties](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#etape-2-deux-tris-deux-garanties) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
-**Choisir une carte, le pivot, et ranger les plus petites à sa gauche, les plus
-grandes à sa droite ; recommencer de chaque côté.**
+| Tri       | Ce qu'un passage garantit                                   |
+| :-------- | :---------------------------------------------------------- |
+| Sélection | la plus petite restante est à gauche, à sa place définitive |
+| Bulles    | la plus grande restante est à droite, à sa place définitive |
 
-Par deux : le pivot est le 7, la première carte. Faites deux tas. Où le 7
-va-t-il se placer ?
-
-Dans un tableau, une **frontière** marque la dernière carte plus petite que le
-pivot. À la fin, le pivot s'échange avec la carte de la frontière : la gauche
-du 7 devient `6 3 5 2 4`, pas l'ordre de vos tas.
-
-## Le tri rapide
-
-<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 2 : le tri rapide](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#etape-2-le-tri-rapide) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
-
-<video controls preload="none" width="760" poster="images/tri-rapide-sans-texte.jpg" src="../../01-seances/11-hasard-et-tri/videos/tri-rapide-sans-texte.mp4" aria-label="Tri rapide des huit cartes, sans son ni texte"></video>
-
-Double bord bleu : le pivot. Trait bleu : la partie à partager.
-
-## Le partage (1/3, lignes 10 à 21)
-
-<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
-
-```java
-    public static int splitAroundPivot(int[] values, int start, int end) {
-        int pivot = values[start];
-        int border = start;
-        for (int j = start + 1; j < end; j++) {
-            if (values[j] < pivot) {
-                border++;
-                swapValues(values, border, j);
-            }
-        }
-        swapValues(values, start, border);
-        return border;
-    }
-```
-
-
-## Une fonction qui s'appelle elle-même (2/3, lignes 23 à 32)
-
-<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
-
-```java
-    public static void sortByPivot(int[] values, int start, int end) {
-        if ((end - start) > 1) {
-            // partager autour du pivot, qui arrive à sa place définitive
-            int pivotIndex = splitAroundPivot(values, start, end);
-            System.out.println("Pivot " + values[pivotIndex] + " : " + Arrays.toString(values));
-            // trier chaque côté de la même façon
-            sortByPivot(values, start, pivotIndex);
-            sortByPivot(values, pivotIndex + 1, end);
-        }
-    }
-```
-
-Elle s'arrête quand il reste une carte ou aucune : `(end - start) > 1` est
-faux.
-
-## Le tri rapide en Java (3/3, ligne 37)
-
-<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
-
-```java
-    public static void main(String[] args) {
-        int[] cards = {7, 3, 5, 2, 8, 4, 6, 9};
-        System.out.println(Arrays.toString(cards));
-        sortByPivot(cards, 0, cards.length);
-    }
-}
-```
-
-## Le tri rapide : la sortie
-
-<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
-
-```text
-[7, 3, 5, 2, 8, 4, 6, 9]
-Pivot 7 : [6, 3, 5, 2, 4, 7, 8, 9]
-Pivot 6 : [4, 3, 5, 2, 6, 7, 8, 9]
-Pivot 4 : [2, 3, 4, 5, 6, 7, 8, 9]
-Pivot 2 : [2, 3, 4, 5, 6, 7, 8, 9]
-Pivot 8 : [2, 3, 4, 5, 6, 7, 8, 9]
-```
-
-## À lire, pas à écrire
-
-<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
-
-- `splitAroundPivot` partage de `start` à `end` **exclue**, et rend la place
-  finale du pivot.
-- `sortByPivot` s'appelle elle-même : elle est **récursive**. Chaque appel a
-  ses propres `start` et `end`.
-- Le côté gauche du 7 est trié entièrement (pivots 6, 4, 2) avant le côté
-  droit (pivot 8).
-- Le 3, le 5 et le 9, seuls de leur côté, n'ont pas de ligne.
-- Ce cours ne vous demande pas d'écrire une fonction récursive.
-
-## Quiz : après le premier partage
-
-<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
-
-Après le **premier** partage, `[6, 3, 5, 2, 4, 7, 8, 9]`, que peut-on dire ?
-
-- A. Les cartes de gauche, `6 3 5 2 4`, sont triées entre elles.
-- B. Le 6 est à sa place définitive : c'est le premier.
-- C. Le 7 est à sa place définitive, et aucune carte ne passera plus d'un côté
-  à l'autre.
-- D. Rien : le tri rapide ne garantit rien avant la fin.
-
-## Quiz : après le premier partage, la réponse
-
-<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
-
-**C. Le 7 est à sa place définitive, et aucune carte ne passera plus d'un côté
-à l'autre.**
-
-Les cartes de gauche sont seulement **plus petites que 7**, pas triées. Le 6
-n'est en tête que parce qu'il a été échangé avec le pivot.
-
-## Étape 3 : trois tris, trois garanties
-
-<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 3 : trois tris, trois garanties](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#etape-3-trois-tris-trois-garanties) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
-
-| Tri       | Ce qu'un passage garantit                                             |
-| :-------- | :-------------------------------------------------------------------- |
-| Sélection | la plus petite restante est à gauche, à sa place définitive           |
-| Bulles    | la plus grande restante est à droite, à sa place définitive           |
-| Rapide    | le pivot est à sa place définitive, plus petites à gauche, plus grandes à droite |
-
-Les trois arrivent au même résultat, sans faire le même travail.
+Mêmes 28 comparaisons, mais 4 échanges utiles pour la sélection (et 3 sans
+effet), 10 pour les bulles.
 
 ## Et Java, il trie comment ?
 
-<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 3 : trois tris, trois garanties](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#etape-3-trois-tris-trois-garanties) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Étape 2 : deux tris, deux garanties](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#etape-2-deux-tris-deux-garanties) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <div class="golden-columns">
 <div>
@@ -924,15 +801,15 @@ public class Main {
 </div>
 
 Un _Dual-Pivot Quicksort_, dit sa documentation : un tri rapide à **deux**
-pivots.
+pivots. Le tri rapide est en _Pour aller plus loin_, à la fin.
 
-## Activité - Des tris en trio
+## Activité - Des tris en duo
 
-<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Activité - Des tris en trio](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/04-activite-des-tris-en-trio/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Activité - Des tris en duo](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/04-activite-des-tris-en-duo/) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
 
 <!-- _class: lead -->
 
-**Un trio, ce sont trois cartes qui décrivent le même programme.**
+**Une paire, ce sont deux cartes qui décrivent le même programme.**
 
 ## Code secret - Étape 4
 
@@ -1009,3 +886,156 @@ Est-ce que vous avez des questions ?
 	https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/
 [license]:
 	https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md
+
+## Annexe - Pour aller plus loin : le tri rapide
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Pour aller plus loin](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#pour-aller-plus-loin) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
+<!-- _header: "**Hasard et tri - Pour aller plus loin (facultatif, non évalué)**" -->
+
+<!-- _class: lead -->
+
+**Facultatif, et non évalué : ni dans les questionnaires, ni à l'oral.**
+
+Le tri rapide ; `Arrays.sort` en utilise une version plus élaborée. Il demande
+une notion que le cours ne voit pas : une fonction qui s'appelle elle-même.
+
+## Le tri rapide en une phrase
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le tri rapide](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-tri-rapide) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
+<!-- _header: "**Hasard et tri - Pour aller plus loin (facultatif, non évalué)**" -->
+
+**Choisir une carte, le pivot, et ranger les plus petites à sa gauche, les plus
+grandes à sa droite ; recommencer de chaque côté.**
+
+Avec les cartes : le pivot est le 7, la première carte. Faites deux tas. Où le 7
+va-t-il se placer ?
+
+Dans un tableau, une **frontière** marque la dernière carte plus petite que le
+pivot. À la fin, le pivot s'échange avec la carte de la frontière : la gauche
+du 7 devient `6 3 5 2 4`, pas l'ordre de vos tas.
+
+## Le tri rapide
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le tri rapide](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-tri-rapide) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
+<!-- _header: "**Hasard et tri - Pour aller plus loin (facultatif, non évalué)**" -->
+
+<video controls preload="none" width="760" poster="images/tri-rapide-sans-texte.jpg" src="../../01-seances/11-hasard-et-tri/videos/tri-rapide-sans-texte.mp4" aria-label="Tri rapide des huit cartes, sans son ni texte"></video>
+
+Double bord bleu : le pivot. Trait bleu : la partie à partager.
+
+## Le partage (1/3, lignes 10 à 21)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
+<!-- _header: "**Hasard et tri - Pour aller plus loin (facultatif, non évalué)**" -->
+
+```java
+    public static int splitAroundPivot(int[] values, int start, int end) {
+        int pivot = values[start];
+        int border = start;
+        for (int j = start + 1; j < end; j++) {
+            if (values[j] < pivot) {
+                border++;
+                swapValues(values, border, j);
+            }
+        }
+        swapValues(values, start, border);
+        return border;
+    }
+```
+
+## Une fonction qui s'appelle elle-même (2/3, lignes 23 à 32)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
+<!-- _header: "**Hasard et tri - Pour aller plus loin (facultatif, non évalué)**" -->
+
+```java
+    public static void sortByPivot(int[] values, int start, int end) {
+        if ((end - start) > 1) {
+            // partager autour du pivot, qui arrive à sa place définitive
+            int pivotIndex = splitAroundPivot(values, start, end);
+            System.out.println("Pivot " + values[pivotIndex] + " : " + Arrays.toString(values));
+            // trier chaque côté de la même façon
+            sortByPivot(values, start, pivotIndex);
+            sortByPivot(values, pivotIndex + 1, end);
+        }
+    }
+```
+
+Elle s'arrête quand il reste une carte ou aucune : `(end - start) > 1` est
+faux.
+
+## Le tri rapide en Java (3/3, ligne 37)
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
+<!-- _header: "**Hasard et tri - Pour aller plus loin (facultatif, non évalué)**" -->
+
+```java
+    public static void main(String[] args) {
+        int[] cards = {7, 3, 5, 2, 8, 4, 6, 9};
+        System.out.println(Arrays.toString(cards));
+        sortByPivot(cards, 0, cards.length);
+    }
+}
+```
+
+## Le tri rapide : la sortie
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
+<!-- _header: "**Hasard et tri - Pour aller plus loin (facultatif, non évalué)**" -->
+
+```text
+[7, 3, 5, 2, 8, 4, 6, 9]
+Pivot 7 : [6, 3, 5, 2, 4, 7, 8, 9]
+Pivot 6 : [4, 3, 5, 2, 6, 7, 8, 9]
+Pivot 4 : [2, 3, 4, 5, 6, 7, 8, 9]
+Pivot 2 : [2, 3, 4, 5, 6, 7, 8, 9]
+Pivot 8 : [2, 3, 4, 5, 6, 7, 8, 9]
+```
+
+## À lire, pas à écrire
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
+<!-- _header: "**Hasard et tri - Pour aller plus loin (facultatif, non évalué)**" -->
+
+- `splitAroundPivot` partage de `start` à `end` **exclue**, et rend la place
+  finale du pivot.
+- `sortByPivot` s'appelle elle-même : elle est **récursive**. Chaque appel a
+  ses propres `start` et `end`.
+- Le côté gauche du 7 est trié entièrement (pivots 6, 4, 2) avant le côté
+  droit (pivot 8).
+- Le 3, le 5 et le 9, seuls de leur côté, n'ont pas de ligne.
+- Ce cours ne vous demande pas d'écrire une fonction récursive.
+
+## Quiz : après le premier partage
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
+<!-- _header: "**Hasard et tri - Pour aller plus loin (facultatif, non évalué)**" -->
+
+Après le **premier** partage, `[6, 3, 5, 2, 4, 7, 8, 9]`, que peut-on dire ?
+
+- A. Les cartes de gauche, `6 3 5 2 4`, sont triées entre elles.
+- B. Le 6 est à sa place définitive : c'est le premier.
+- C. Le 7 est à sa place définitive, et aucune carte ne passera plus d'un côté
+  à l'autre.
+- D. Rien : le tri rapide ne garantit rien avant la fin.
+
+## Quiz : après le premier partage, la réponse
+
+<!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/) - [Support : Le code : une fonction qui s'appelle elle-même](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/11-hasard-et-tri/03-dautres-facons-de-trier/#le-code-une-fonction-qui-sappelle-elle-meme) - [CC BY-SA 4.0](https://github.com/heig-vd-progim-course/heig-vd-progim1-course/blob/main/LICENSE.md)" -->
+
+<!-- _header: "**Hasard et tri - Pour aller plus loin (facultatif, non évalué)**" -->
+
+**C. Le 7 est à sa place définitive, et aucune carte ne passera plus d'un côté
+à l'autre.**
+
+Les cartes de gauche sont seulement **plus petites que 7**, pas triées. Le 6
+n'est en tête que parce qu'il a été échangé avec le pivot.

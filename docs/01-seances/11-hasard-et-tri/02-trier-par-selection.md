@@ -39,8 +39,8 @@ dans cet ordre (chez vous, huit bouts de papier numérotés font l'affaire) :
 
 Avec cette contrainte, une stratégie revient souvent : chercher la plus petite
 carte, et l'échanger avec la première. Puis recommencer avec le reste. C'est le
-**tri par sélection**. Il se résume en deux sous-buts, répétés à chaque passage
-:
+**tri par sélection**. Il se résume en deux sous-buts, répétés à chaque
+passage :
 
 1. **trouver la plus petite carte restante** ;
 2. **la mettre à la première place non triée**, en l'échangeant.

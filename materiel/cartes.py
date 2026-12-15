@@ -41,7 +41,6 @@ KINDS = {
     "array": ("Tableau", BAND_ARRAY),
     "grid": ("Grille", BAND_ARRAY),
     "hand": ("Cartes", BAND_ARRAY),
-    "end": ("Fin", BAND_OUTPUT),
 }
 
 KEYWORDS = {

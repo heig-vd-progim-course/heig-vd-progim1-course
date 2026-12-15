@@ -11,63 +11,69 @@ Notes pour l'équipe enseignante. Le support de cours de cette séance est
 
 **Chaque personne sait tirer un entier au hasard en sachant quelle borne est
 exclue, fixer une graine pour vérifier un programme, écrire le tri par
-sélection, et dire ce qu'un passage garantit pour la sélection, les bulles et
-le tri rapide. Elle repart avec l'étape 4 du code secret, le jeu presque prêt à
-rendre, et avec le dernier questionnaire.**
+sélection, et dire ce qu'un passage garantit pour la sélection et les bulles.
+Elle repart avec l'étape 4 du code secret, le jeu presque prêt à rendre, et
+avec le dernier questionnaire.**
 
 Si une seule chose reste : un tri se reconnaît à ce qu'un passage garantit.
 
 ## Pourquoi cette approche
 
-| Choix                                                    | Raison                                                                                                                                                                                                                       |
-| :------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Random` et `nextInt(1, 7)`                               | Demande explicite. Deux bornes, la seconde exclue : la même convention que `i < values.length`, montrée par un comptage plutôt qu'énoncée                                                                                       |
-| La graine `42`                                            | Un programme au hasard ne se vérifie pas. Avec la graine, la page donne des sorties que chaque personne doit retrouver exactement : c'est la règle de l'étape 4                                                                 |
-| Le générateur passé en paramètre                          | Créé dans `generateSecret`, il recommencerait sa suite à chaque appel. La théorie le montre avec deux codes identiques, sortie réelle                                                                                          |
-| La sélection écrite en Java                               | Demande explicite. Deux sous-buts nommés, chacun une fonction déjà proche de ce que les personnes savent faire (la plus petite note de la séance 08)                                                                          |
-| Bulles et tri rapide montrés, pas écrits                  | Demande explicite : _"que les personnes voient les autres tris aussi"_. Le tri rapide est montré **avec son code**, à lire (choix de V. Guidoux ; voir les réserves plus bas)                                                     |
-| L'insertion n'est pas montrée                             | Trois tris suffisent pour la comparaison ; l'insertion apparaît souvent spontanément au premier tour de tri à la main. Le dire si elle apparaît, sans la développer                                                            |
-| `Arrays.sort` en fin de page et en partie 5 de l'étape 4  | Demande explicite (coda seulement). Il arrive après le tri écrit à la main, et il reproduit le bug des zéros : sa documentation répond, avec la version `fromIndex` / `toIndex`                                                 |
-| De vraies cartes à jouer                                  | Reprend le matériel du cours de l'année passée (cartes françaises, main `7 3 5 2 8 4 6 9`). Le concret d'abord, puis l'image, puis le code : la progression _concreteness fading_ (Fyfe et al., 2014)                           |
-| Une vidéo muette par tri, avec et sans texte              | Demande explicite. La version avec texte est dans le support, la version sans texte dans les diapositives, commentée en classe. Voir _Les vidéos_ plus bas                                                                    |
-| Le tri à la main avant de regarder                        | Une animation regardée passivement n'apprend presque rien ; ce qui compte est ce que les personnes font avec (Hundhausen et al., 2002 ; Naps et al., 2002). D'où les cartes en main, et une prédiction avant chaque vidéo      |
-| Le bug des zéros, placé exprès                            | Un exemple erroné, annoncé comme tel et guidé par une ligne de débogage : les novices n'en profitent que si l'erreur est signalée (Große et Renkl, 2007). Il apprend ce que `count` veut dire, et prépare la partie 5                                                                                         |
-| Onze trios Code / Cartes / Fin                            | Le même format qu'en séance 10. 33 cartes pour 35 personnes : deux binômes partagent une carte                                                                                                                                |
+| Choix                                                           | Raison                                                                                                                                                                                                                                                                                                                          |
+| :-------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Random` et `nextInt(1, 7)`                                     | Demande explicite. Deux bornes, la seconde exclue : la même convention que `i < values.length`, montrée par un comptage plutôt qu'énoncée                                                                                                                                                                                       |
+| La graine `42`                                                  | Un programme au hasard ne se vérifie pas. Avec la graine, la page donne des sorties que chaque personne doit retrouver exactement : c'est la règle de l'étape 4                                                                                                                                                                 |
+| Le générateur passé en paramètre                                | Créé dans `generateSecret`, il recommencerait sa suite à chaque appel. La théorie le montre avec deux codes identiques, sortie réelle                                                                                                                                                                                           |
+| La sélection écrite en Java                                     | Demande explicite. Deux sous-buts nommés, chacun une fonction déjà proche de ce que les personnes savent faire (la plus petite note de la séance 08)                                                                                                                                                                            |
+| Bulles montré, pas écrit ; tri rapide en _Pour aller plus loin_ | Demande explicite : _"que les personnes voient les autres tris aussi"_. Le tri rapide, avec son code récursif, a d'abord été prévu en classe, puis placé en _Pour aller plus loin_ (choix de V. Guidoux) : la récursion n'est pas au programme, et 35 minutes pour les deux tris prenaient le temps du code secret              |
+| L'insertion n'est pas montrée                                   | Deux tris suffisent pour la comparaison ; l'insertion apparaît souvent spontanément au premier tour de tri à la main. Le dire si elle apparaît, sans la développer                                                                                                                                                              |
+| `Arrays.sort` en fin de page et en partie 5 de l'étape 4        | Demande explicite (coda seulement). Il arrive après le tri écrit à la main, et il reproduit le bug des zéros : sa documentation répond, avec la version `fromIndex` / `toIndex`                                                                                                                                                 |
+| De vraies cartes à jouer                                        | Reprend le matériel du cours de l'année passée (cartes françaises, main `7 3 5 2 8 4 6 9`). Le concret d'abord, puis l'image, puis le code : la progression _concreteness fading_ (Fyfe et al., 2014)                                                                                                                           |
+| Une vidéo muette par tri, avec et sans texte                    | Demande explicite. La version avec texte est dans le support, la version sans texte dans les diapositives, commentée en classe. Voir _Les vidéos_ plus bas                                                                                                                                                                      |
+| Le tri à la main avant de regarder                              | Une animation regardée passivement n'apprend presque rien ; ce qui compte est ce que les personnes font avec (Hundhausen et al., 2002 ; Naps et al., 2002). D'où les cartes en main, et une prédiction avant chaque vidéo                                                                                                       |
+| Le bug des zéros, placé exprès                                  | Un exemple erroné, annoncé comme tel et guidé par une ligne de débogage : les novices n'en profitent que si l'erreur est signalée (Große et Renkl, 2007). Il apprend ce que `count` veut dire, et prépare la partie 5                                                                                                           |
+| Onze paires Code / Cartes, une carte par groupe | Les cartes Cartes montrent toute la sortie, avec les marques du matériel de tri de l'année passée : hachurée si la carte a changé depuis la ligne précédente, bord vert et coche si elle est à sa place et que les passages déjà faits le garantissent. Six cartes et non huit, pour que la sortie la plus longue tienne sur une page en portrait. Un nombre pair de groupes, binômes et trinômes |
 
 ### Ce que dit la recherche
 
-| Source                                  | Ce qu'elle établit                                                                                                                                                    | Ce qu'on en tire                                                                                               |
-| :-------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------- |
-| Hundhausen, Douglas et Stasko (2002)    | Méta-étude : l'efficacité d'une visualisation d'algorithme dépend surtout de l'engagement des personnes, pas de la qualité graphique de l'animation                       | Prédire avant chaque vidéo, jouer le premier passage avec les cartes avant de regarder                          |
-| Naps et al. (2002)                      | Propose une échelle d'engagement, de _ne rien regarder_ à _présenter_, et l'hypothèse que regarder seul apporte peu                                                     | Les vidéos ne sont jamais le premier contact avec un tri                                                       |
-| Morrison, Margulieux et Guzdial (2015)  | Des exemples travaillés où les sous-buts sont nommés améliorent la résolution de problèmes chez les novices                                                              | Les deux commentaires de `sortBySelection`, présents dès la boucle dans `main`                                 |
-| Lister et al. (2004)                    | Beaucoup de novices échouent à tracer à la main un code court sur des tableaux, même après un premier cours                                                              | L'activité en trio, et la question 4 du questionnaire, qui fait dérouler un tri                                |
-| Danielsiek, Paul et Vahrenhold (2012)   | Recense des idées fausses sur des algorithmes de tri chez des personnes qui suivent déjà un cours d'algorithmique et de structures de données                             | Le quiz _"après trois passages"_ et le débriefing sur ce qu'un passage garantit                                |
-| Mayer (2021) ; Leahy et Sweller (2011)  | Segmenter, signaler, garder le texte près de l'image ; une information animée disparaît et charge la mémoire de travail. Le principe de modalité préfère la parole au texte écrit | Vidéos découpées en passages, arrêts de 2 s. En classe, la version sans texte, commentée à voix haute ; à la maison, la phrase sous les cartes, et la pause toujours possible |
+| Source                                 | Ce qu'elle établit                                                                                                                                                                | Ce qu'on en tire                                                                                                                                                              |
+| :------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hundhausen, Douglas et Stasko (2002)   | Méta-étude : l'efficacité d'une visualisation d'algorithme dépend surtout de l'engagement des personnes, pas de la qualité graphique de l'animation                               | Prédire avant chaque vidéo, jouer le premier passage avec les cartes avant de regarder                                                                                        |
+| Naps et al. (2002)                     | Propose une échelle d'engagement, de _ne rien regarder_ à _présenter_, et l'hypothèse que regarder seul apporte peu                                                               | Les vidéos ne sont jamais le premier contact avec un tri                                                                                                                      |
+| Morrison, Margulieux et Guzdial (2015) | Des exemples travaillés où les sous-buts sont nommés améliorent la résolution de problèmes chez les novices                                                                       | Les deux commentaires de `sortBySelection`, présents dès la boucle dans `main`                                                                                                |
+| Lister et al. (2004)                   | Beaucoup de novices échouent à tracer à la main un code court sur des tableaux, même après un premier cours                                                                       | L'activité en duo, et la question 4 du questionnaire, qui fait dérouler un tri                                                                                                |
+| Danielsiek, Paul et Vahrenhold (2012)  | Recense des idées fausses sur des algorithmes de tri chez des personnes qui suivent déjà un cours d'algorithmique et de structures de données                                     | Le quiz _"après trois passages"_ et le débriefing sur ce qu'un passage garantit                                                                                               |
+| Mayer (2021) ; Leahy et Sweller (2011) | Segmenter, signaler, garder le texte près de l'image ; une information animée disparaît et charge la mémoire de travail. Le principe de modalité préfère la parole au texte écrit | Vidéos découpées en passages, arrêts de 2 s. En classe, la version sans texte, commentée à voix haute ; à la maison, la phrase sous les cartes, et la pause toujours possible |
 
 ## Avant la séance
 
-| Quoi                                    | Détail                                                                                                                                                                                                                                     |
-| :-------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Les jeux de cartes                      | Huit cartes du 2 au 9 par binôme, d'une même couleur. Un jeu de 52 cartes fait quatre binômes : **cinq jeux** pour 18 binômes                                                                                                                |
-| Imprimer les cartes des trios           | [Le PDF des cartes](materiel/11-hasard-et-tri-cartes.pdf), **en couleur**, recto seul, toutes en paysage                                                                                                                                      |
-| Imprimer les questionnaires             | [Le questionnaire 11](../00-organisation/questionnaire-11.pdf), 5 pages, un par personne, recto verso. Aussi en [grand format](../00-organisation/questionnaire-11-verdana-16.pdf) (Verdana 16, 9 pages)                                    |
-| Ramasser les questionnaires 10          | Au début de la séance. Rendre les questionnaires 09 annotés                                                                                                                                                                                  |
-| Exécuter l'étape 4 du code secret       | Avec la graine `42` et les saisies de la page : `1 1 3 4`, `3 4 1 3`, `2`, `1`, `1 2 6 3`, `0`. Chaque sortie de la page doit sortir à l'identique                                                                                           |
-| Tester des `countMisplaced` fausses     | Le contrôle `1 1 3 4` de la partie 1 doit annoncer 3 mal placés. Trois versions fausses fréquentes (compter chaque chiffre du code présent dans la proposition, compter toutes les paires, ne pas marquer les chiffres déjà pris) annoncent 4, 5 et 4 |
-| Vérifier les vidéos sur le projecteur   | Les trois vidéos sans texte de la présentation web, en plein écran. Le PDF de la présentation n'en montre que l'affiche                                                                                                                       |
-| Préparer la solution de l'étape 3       | Pour la reprise de 02:30 : la solution de la partie 2 de l'étape 3, prête à projeter                                                                                                                                                          |
+| Quoi                                  | Détail                                                                                                                                                                                                                                                |
+| :------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Les jeux de cartes                    | Huit cartes du 2 au 9 par binôme, d'une même couleur. Un jeu de 52 cartes fait quatre binômes : **cinq jeux** pour 18 binômes                                                                                                                         |
+| Imprimer les cartes des paires        | [Le PDF des cartes](materiel/11-hasard-et-tri-cartes.pdf), **en couleur**, recto seul : les cartes Code en paysage, les cartes Cartes en portrait                                                                                                     |
+| Imprimer les questionnaires           | [Le questionnaire 11](../00-organisation/questionnaire-11.pdf), 5 pages, un par personne, recto verso. Aussi en [grand format](../00-organisation/questionnaire-11-verdana-16.pdf) (Verdana 16, 9 pages)                                              |
+| Ramasser les questionnaires 10        | Au début de la séance. Rendre les questionnaires 09 annotés                                                                                                                                                                                           |
+| Exécuter l'étape 4 du code secret     | Avec la graine `42` et les saisies de la page : `1 1 3 4`, `3 4 1 3`, `2`, `1`, `1 2 6 3`, `0`. Chaque sortie de la page doit sortir à l'identique                                                                                                    |
+| Tester des `countMisplaced` fausses   | Le contrôle `1 1 3 4` de la partie 1 doit annoncer 3 mal placés. Trois versions fausses fréquentes (compter chaque chiffre du code présent dans la proposition, compter toutes les paires, ne pas marquer les chiffres déjà pris) annoncent 4, 5 et 4 |
+| Vérifier les vidéos sur le projecteur | Les vidéos sans texte de la présentation web, en plein écran. Le PDF de la présentation n'en montre que l'affiche                                                                                                                                     |
+| Préparer la solution de l'étape 3     | Pour la reprise de 02:25 : la solution de la partie 2 de l'étape 3, prête à projeter                                                                                                                                                                  |
 
 ### Ce qu'il faut imprimer
 
-Les cartes **Cartes** montrent de vraies cartes à jouer : l'impression en
-couleur est nécessaire. La page de solutions donne, pour chaque trio, les trois
-codes à trois chiffres et la sortie complète.
+Les cartes **Cartes** montrent de vraies cartes à jouer, hachurées en orange
+ou cochées en vert : l'impression en couleur est nécessaire. La page de
+solutions donne, pour chaque paire, les deux codes à trois chiffres et la
+dernière ligne de la sortie.
 
-Avec 35 personnes, deux binômes se forment autour d'une carte : choisir de
-préférence des cartes Code. Avec moins de 33 personnes, retirer des trios en
-commençant par T10, puis T06, puis T08. **Garder ensemble** T01 et T04, T05 et
-T07 : leurs cartes Cartes sont identiques, c'est l'intérêt du débriefing.
+Une carte par groupe, et un nombre pair de groupes : des binômes, et des
+trinômes pour ajuster. Le nombre de trinômes est le reste de la division du
+nombre de personnes par 4. Avec 36 personnes : 18 binômes, neuf paires. Avec
+35 personnes : 13 binômes et 3 trinômes, 16 groupes, huit paires. Avec 34
+personnes : 14 binômes et 2 trinômes. Avec 33 personnes : 15 binômes et 1
+trinôme. Retirer des paires dans cet ordre : T06, T03, T11, T02, T10.
+**Garder** T08 et T09 : leur confusion est le cœur du débriefing. Garder aussi
+T01 et T04, T05 et T07 : elles ne diffèrent que d'une ligne. Au débriefing, ne
+poser que les questions dont les paires sont en jeu.
 
 ## Rappel - Un code secret qui n'a rien de secret
 
@@ -119,45 +125,40 @@ encore : le classement arrive avec la deuxième théorie.
 - Confondre la place et la valeur : `minIndex = values[j]`. Le quiz de l'étape
   3 le cible.
 - L'échange sans variable sauvegardée.
-- `i < values.length` : un passage de trop, sans erreur. C'est le trio T04.
+- `i < values.length` : un passage de trop, sans erreur. C'est la paire T04.
 
 ## Théorie - D'autres façons de trier
 
 ### Ce qu'il faut faire
 
 - **Bulles** : faire jouer le premier passage par deux, avec la question
-  _"quelle carte arrive au bout ?"_. Puis la vidéo, puis le code, rapidement :
-  il ressemble à la sélection.
-- **Tri rapide** : les deux tas, à la main, puis la frontière. La vidéo sans
-  texte se commente lentement : mettre en pause après le premier partage, et
-  demander ce qu'on sait maintenant.
-- Le code du tri rapide se **lit** : ce que fait `splitAroundPivot`, puis les
-  deux appels de `sortByPivot` et pourquoi ils s'arrêtent. Ne pas faire écrire
-  de fonction récursive.
+  _"quelle carte arrive au bout ?"_. Puis la vidéo, puis le code : il
+  ressemble à la sélection. Le code ne se coupe pas : quatre paires de
+  l'activité reposent dessus.
+- Terminer sur le tableau des deux garanties, et sur `Arrays.sort`.
 
 ### Ce qui rate habituellement
 
-- Croire que les cartes à gauche du pivot sont triées entre elles. Le quiz de
-  l'étape 2 le cible.
-- Confondre `border` et `j` dans le partage. La vidéo nomme les deux
-  marqueurs comme les variables.
+- Croire qu'après deux passages, les deux plus petites sont à gauche : c'est
+  la garantie de la sélection. Le quiz de l'étape 1 le cible.
+- Croire que chaque carte ne bouge que d'une place par passage : vrai vers la
+  gauche, faux vers la droite. Le même quiz le cible.
 
-### Réserve sur le tri rapide
+### Le tri rapide, en _Pour aller plus loin_
 
-La récursion n'est pas au programme, et n'a jamais été vue. Le code est montré
-à la demande de V. Guidoux, malgré l'avis contraire de la revue pédagogique :
-le risque est de perdre la moitié de la classe sur _"une fonction qui s'appelle
-elle-même"_. Garde-fous en place : la page dit _"à lire, pas à écrire"_, aucune
-question d'évaluation ne demande d'en écrire, et le débriefing porte sur ce
-qu'un partage garantit, pas sur la récursion. **À observer** : si la lecture
-du code coûte plus de 10 minutes, la couper (voir plus bas) et garder la
-phrase, les cartes et la vidéo.
+Le tri rapide, sa vidéo et son code récursif sont dans la section _Pour aller
+plus loin_ de la troisième théorie, et en annexe de la présentation, après les
+questions. Ils ne sont ni au déroulé, ni évalués. S'il reste du temps en fin
+de séance, la vidéo sans texte se commente en cinq minutes : mettre en pause
+après le premier partage, et demander ce qu'on sait maintenant. Ne pas faire
+écrire de fonction récursive : la récursion n'est pas au programme.
 
 ## Les vidéos
 
-Trois vidéos, une par tri, en deux versions de même durée : avec une phrase
-sous les cartes (support), sans phrase (présentation). Les deux versions
-gardent les indices, les marqueurs des variables et les états des cartes.
+Trois vidéos, une par tri (dont le tri rapide, en _Pour aller plus loin_), en
+deux versions de même durée : avec une phrase sous les cartes (support), sans
+phrase (présentation). Les deux versions gardent les indices, les marqueurs des
+variables et les états des cartes.
 
 - **Aucun son**, ni lecture automatique, ni boucle. Une description complète,
   générée depuis les mêmes événements que l'animation, est repliée sous chaque
@@ -168,59 +169,92 @@ gardent les indices, les marqueurs des variables et les états des cartes.
 - Les sources sont dans `materiel/11-hasard-et-tri/videos/`, avec la police
   Atkinson Hyperlegible ; `./generate-videos.sh` refait les vidéos (Manim dans
   Docker, puis ffmpeg). Les MP4 sont versionnés : le workflow GitHub n'a pas
-  Manim. Les cartes des trios se vérifient avec
+  Manim. Les cartes des paires se vérifient avec
   `python3 materiel/11-hasard-et-tri/generer-cartes.py --verify`.
 
-## Activité - Des tris en trio
+## Activité - Des tris en duo
 
 ### Déroulement
 
-1. Distribuer une carte par personne, face cachée, mélangées. Former les deux
-   binômes.
-2. Recherche des trios : 12 minutes.
-3. Vérification par trio, avec les codes de la page de solutions : 3 minutes.
-4. Débriefing : 5 minutes.
+1. Former les groupes. Annoncer la main de six cartes : les cartes à jouer
+   restent sur les tables, sans le 6 ni le 8. Distribuer une carte par groupe,
+   face cachée, mélangées. Les groupes Code restent assis, les groupes Cartes
+   circulent.
+2. Recherche et vérification : 15 minutes. Chaque paire vérifie dès qu'elle se
+   forme ; valider au fil de l'eau, après avoir posé à la paire sa question de
+   contrôle (tableau ci-dessous). Les paires validées aident les autres sans
+   donner la réponse.
+3. Débriefing : 10 minutes, dans cet ordre : T08 et T09, le côté des coches,
+   T05 et T07 ; le reste s'il reste du temps.
 
-### Les trios
+### Les paires
 
-| Trio | Code                                               | Lignes | Ce qu'il fait remarquer                                                      |
-| :--- | :------------------------------------------------- | -----: | :--------------------------------------------------------------------------- |
-| T01  | Sélection                                          |      8 | La référence ; la ligne 3 répète la ligne 2                                  |
-| T02  | Sélection, échange qui écrase                      |      8 | Des 2 qui se multiplient, des cartes qui disparaissent                       |
-| T03  | Sélection, la plus grande au bout                  |      8 | Le passage 1 ne change rien : le 9 est déjà au bout                          |
-| T04  | Sélection, `i < cards.length`                      |      9 | Mêmes cartes Cartes que T01, une ligne de plus                               |
-| T05  | Bulles                                             |      8 | Trié à la ligne 4, et pourtant quatre lignes de plus                         |
-| T06  | Bulles, décroissant                                |      8 | Le 2 part au bout dès le passage 1                                           |
-| T07  | Bulles, arrêt quand un passage n'échange rien      |      5 | Mêmes cartes Cartes que T05, et s'arrête tôt                                 |
-| T08  | Bulles, de droite à gauche                         |      8 | La plus petite arrive devant, comme la sélection, mais les autres bougent   |
-| T09  | Tri rapide                                         |      6 | Une ligne par partage, pas par passage                                       |
-| T10  | Sélection, décroissant                             |      8 | La même structure que T01, un signe changé                                   |
-| T11  | Sélection, boucle intérieure qui repart de 0       |      8 | Le 2 avance d'une place vers la droite à chaque passage : rien n'est définitif |
+Toutes trient `{7, 3, 5, 2, 4, 9}`. Les numéros de ligne sont ceux de la
+sortie, la ligne 1 étant la main de départ.
+
+| Paire | Code                                                  | Lignes | Ce qu'elle fait remarquer                                                     | Question de contrôle                                   |
+| :---- | :---------------------------------------------------- | -----: | :---------------------------------------------------------------------------- | :----------------------------------------------------- |
+| T01   | Sélection                                             |      6 | La référence ; la ligne 3 répète la ligne 2 : le 3 était déjà à sa place      | Pourquoi la ligne 3 ne change-t-elle rien ?            |
+| T02   | Sélection, échange qui écrase                         |      6 | Des 2 qui se multiplient, des cartes qui disparaissent ; une seule coche      | Quelle ligne du code fait apparaître le deuxième 2 ?   |
+| T03   | Sélection, la plus grande au bout                     |      6 | La ligne 2 répète la ligne 1 : le 9 est déjà au bout. Coches à droite         | Pourquoi les coches arrivent-elles par la droite ?     |
+| T04   | Sélection, `i < cards.length`                         |      7 | Comme T01, une ligne de plus                                                  | Quelle ligne du code donne la septième ligne ?         |
+| T05   | Bulles                                                |      6 | Trié à la ligne 4, et pourtant deux lignes de plus                            | Pourquoi continuer alors que c'est trié ?              |
+| T06   | Bulles, décroissant                                   |      6 | Le 2 part au bout dès le passage 1                                            | Quel signe a changé, et qu'est-ce que cela change ?    |
+| T07   | Bulles, arrêt quand un passage n'échange rien         |      5 | Comme T05, mais tout est coché à la ligne 5, et la sortie s'arrête là         | Pourquoi tout est-il coché à la ligne 5 ?              |
+| T08   | Bulles, de droite à gauche                            |      6 | La plus petite arrive devant, comme la sélection, mais les autres bougent     | Quelle comparaison amène le 2 devant ?                 |
+| T09   | Sélection, échange à chaque carte plus petite trouvée |      6 | Forme des bulles, garantie de la sélection ; plus de cartes hachurées que T01 | Que compare la ligne 15 : des voisines, ou autre chose ? |
+| T10   | Sélection, décroissant                                |      6 | La même structure que T01, un signe et des noms changés ; coches à gauche     | Pourquoi le 9 arrive-t-il devant ?                     |
+| T11   | Sélection, boucle intérieure qui repart de 0          |      6 | Après le passage 1, le 2 recule d'une place à chaque passage : aucune coche   | Pourquoi le 2 ne reste-t-il pas devant ?               |
+
+Les marques des cartes Cartes sont calculées, pas dessinées à la main : une
+carte est hachurée si sa place a changé depuis la ligne précédente ; elle est
+cochée si elle est dans la partie que les passages déjà faits garantissent (à
+gauche ou à droite selon le code), à sa place dans le tableau trié, et qu'elle
+n'en bouge plus. Une carte peut donc être à sa place sans coche : le 9 de T01
+n'est coché qu'à la dernière ligne, le tri ne le sait pas avant. Un code bogué
+ne finit pas trié : il ne reçoit que les coches justes, une seule pour T02
+(le 2 de la place 0), aucune pour T11. C'est ce qui le trahit.
 
 ### Débriefing
 
 Ce qu'il faut faire émerger :
 
-- **T01 et T04, T05 et T07** : mêmes cartes Cartes. Un trio T01 qui a les
-  Cartes de T04 est juste. Seule la carte Fin les distingue : on compte les
-  lignes.
-- **T02** : la carte Cartes suffit pour voir le bug : deux 2 dès le passage 1.
-- **T06 et T10** : décroissant, un signe changé. Ce qu'un passage garantit
-  change aussi : la plus grande devant, ou la plus petite au bout.
-- **T09** : le tri rapide n'affiche pas un passage, mais un partage. Six lignes
-  au lieu de huit. Sa carte Code affiche le tableau seul, sans le
-  `Pivot 7 :` du support : le pivot n'est pas donné, il faut le retrouver.
-  Garder T09 même si la lecture du code du tri rapide a été coupée, et donner
-  alors sa carte Code à un binôme.
-- **T11** : _"rien n'est jamais définitif"_. C'est le contraire de ce que
-  garantit la sélection, et c'est ce qui trahit le bug.
+- **Le côté des coches** dit ce qu'un passage garantit : une extrémité du
+  tableau, gauche ou droite, avec la plus petite ou la plus grande selon
+  l'ordre. Sélection et bulles peuvent faire l'un ou l'autre : T03 est une
+  sélection rangée par la droite, T08 des bulles rangées par la gauche. Le côté
+  ne dit donc pas quel tri c'est.
+- **T01 et T04, T05 et T07** : les mêmes lignes, une de plus ou une de moins.
+  On compte les lignes, et on cherche la boucle qui les explique. À la ligne 5,
+  T05 et T07 ont les mêmes valeurs, mais T07 coche tout : son passage n'a rien
+  échangé, il sait que c'est trié. T05 ne le sait pas, et refait un passage.
+- **T02** : deux 2 dès la ligne 2, puis des cartes qui disparaissent.
+- **T06 et T10** : décroissant, un signe changé (et, pour T10, des noms). Ce
+  qu'un passage garantit change aussi : la plus grande devant, ou la plus
+  petite au bout.
+- **T09 et T08** : T09 a la forme des bulles (deux `for`, un `if`, un échange,
+  sans `findMinIndex`), mais il compare la place `i` avec chaque carte
+  suivante, pas des voisines. Il garantit ce que garantit la sélection : la
+  plus petite restante devant, définitive. T08 garantit la même chose, et
+  pourtant ce sont des bulles : il compare des voisines. La garantie dit ce que
+  devient le tableau après chaque passage ; ce que le code compare dit quel
+  tri c'est. Ni l'une ni l'autre ne se lit à la forme du code. T09 n'est pas un
+  bug : le tableau finit trié. C'est la sélection telle qu'on l'écrit souvent
+  de mémoire : elle échange dès qu'elle trouve plus petit au lieu de retenir
+  la place, et fait 7 échanges au lieu de 3, autant que les bulles. On le voit
+  aux cartes hachurées de ses lignes 2 et 3. À partir de la ligne 4, ses
+  valeurs sont celles de T01.
+- **T11** : aucune coche, jamais. Le code prétend ranger la gauche, mais rien
+  n'y reste. C'est ce qui trahit le bug.
 
 ### Ce qui rate habituellement
 
-- Associer les cartes par la première ligne seulement. Demander : _"qu'est-ce
-  qui est à sa place définitive après le passage 1 ?"_.
-- Chercher la carte Fin par le dernier tableau : presque tous finissent triés.
-  Il faut compter les lignes, et trouver celle où le tableau devient trié.
+- Associer par le côté des coches seulement : trois cartes croissantes de six
+  lignes cochent par la gauche (T01, T08, T09). Demander de jouer le premier
+  passage avec les cartes à jouer, et de comparer la ligne 2.
+- Confondre T08 et T09 : tous deux mettent le 2 devant et le 7 en deuxième.
+  Faire dérouler le premier passage : T08 compare des voisines, de droite à
+  gauche ; T09 compare chaque carte avec la place `i`.
 
 ## Reprise de l'étape 3
 
@@ -278,17 +312,17 @@ Un questionnaire est **validé** s'il est rendu au début de la séance 12 et si
 chaque question a une réponse qui montre une réflexion. On ne note pas la
 justesse.
 
-| Question | Ce qui montre une réflexion                                                                                                      | Ce qui n'en montre pas              |
-| :------- | :------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
-| 1        | `3 4 1 3`, puis `1 2 6 3`, puis les mêmes après la relance ; l'idée qu'on peut connaître les codes à l'avance                       | _"Le même code"_ sans dire lesquels |
-| 2        | Le 0 ne peut jamais être tapé : la partie est perdue d'avance. Sans graine, le bug n'arrive que quand un 0 sort                     | _"Ça plante"_                       |
-| 3        | `Classement : 3 5 7 0 0 0 0 0 0 0`, et le rôle de `count` : les cases remplies                                                    | _"Ça affiche trop"_ sans détail     |
-| 4        | `2 4 5 3`, puis `2 4 5 3`, `2 3 5 4`, `2 3 4 5` ; puis `Classement : 2 3 4 5`                                                      | Seulement le résultat final         |
-| 5        | La plus petite part au bout, à droite ; c'est une sélection à l'envers ; fin en ordre décroissant, `9 8 7 6 5 4 3 2`               | Un nom de tri sans raison           |
-| 6        | Une prédiction, ce qui a été vu, et le rôle de la ligne de débogage ou de la graine                                                 | _"J'ai corrigé"_                    |
-| 7        | Les cases cochées, et une description si une partie ne marche pas                                                                  | Rien                                |
-| 8        | Une question qu'on pourrait poser en classe                                                                                        | _"Rien"_                            |
-| 9        | Une réponse, même _"aucune"_                                                                                                       | Vide                                |
+| Question | Ce qui montre une réflexion                                                                                          | Ce qui n'en montre pas              |
+| :------- | :------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
+| 1        | `3 4 1 3`, puis `1 2 6 3`, puis les mêmes après la relance ; l'idée qu'on peut connaître les codes à l'avance        | _"Le même code"_ sans dire lesquels |
+| 2        | Le 0 ne peut jamais être tapé : la partie est perdue d'avance. Sans graine, le bug n'arrive que quand un 0 sort      | _"Ça plante"_                       |
+| 3        | `Classement : 3 5 7 0 0 0 0 0 0 0`, et le rôle de `count` : les cases remplies                                       | _"Ça affiche trop"_ sans détail     |
+| 4        | `2 4 5 3`, puis `2 4 5 3`, `2 3 5 4`, `2 3 4 5` ; puis `Classement : 2 3 4 5`                                        | Seulement le résultat final         |
+| 5        | La plus petite part au bout, à droite ; c'est une sélection à l'envers ; fin en ordre décroissant, `9 8 7 6 5 4 3 2` | Un nom de tri sans raison           |
+| 6        | Une prédiction, ce qui a été vu, et le rôle de la ligne de débogage ou de la graine                                  | _"J'ai corrigé"_                    |
+| 7        | Les cases cochées, et une description si une partie ne marche pas                                                    | Rien                                |
+| 8        | Une question qu'on pourrait poser en classe                                                                          | _"Rien"_                            |
+| 9        | Une réponse, même _"aucune"_                                                                                         | Vide                                |
 
 Annoter brièvement, rendre les feuilles en séance 12 si possible. Relever deux
 ou trois réponses à la question 8, anonymisées, et y répondre en début de
@@ -299,22 +333,23 @@ séance 12.
 Ce qui se comprime, dans cet ordre :
 
 1. Les deux erreurs repliées de la première théorie : elles se lisent.
-2. La lecture ligne à ligne du code du tri rapide : on garde la phrase, les
-   cartes et la vidéo.
-3. La partie 5 du code secret, facultative.
-4. La partie 4 du code secret, qui se termine à la maison, après la
+2. La partie 5 du code secret, facultative.
+3. La partie 4 du code secret, qui se termine à la maison, après la
    démonstration du bug en plénière.
 
 Ce qui ne se comprime jamais :
 
 - la borne exclue et la graine ;
 - le tri par sélection écrit en Java, cartes en main d'abord ;
-- l'activité en trio et son débriefing ;
+- le tri à bulles et son code, sur lequel reposent quatre paires ;
+- l'activité en duo et son débriefing ;
 - les parties 1 à 3 de l'étape 4 du code secret, en classe.
 
 ## Points ouverts
 
-- Le code du tri rapide, récursif : à observer, voir la réserve plus haut.
+- Le tri rapide en _Pour aller plus loin_ : demander à main levée, au début de
+  la séance 12, qui l'a lu, et noter si la vidéo a trouvé sa place en fin de
+  séance.
 - Les vidéos sont nouvelles : noter si la version sans texte se commente
   facilement, ou s'il faut la version avec texte en classe aussi.
 - Le bug des zéros en plénière à 03:10 : vérifier que le temps suffit.

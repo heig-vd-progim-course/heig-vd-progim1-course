@@ -34,7 +34,7 @@ chaque séance, vous fait revenir sur ce que vous avez programmé.
 |     08 | [Tableaux et lancement du mini-projet](08-tableaux-et-lancement-du-mini-projet/index.md) | Ranger plusieurs valeurs, les parcourir. Code secret, étape 1 |
 |     09 | [Tableaux à deux dimensions](09-tableaux-a-deux-dimensions/index.md)       | Grilles, tableau en paramètre. Code secret, étape 2 |
 |     10 | [Exceptions](10-exceptions/index.md)                                       | Lire une trace, rattraper, redemander, lancer. Code secret, étape 3 |
-|     11 | [Hasard et tri](11-hasard-et-tri/index.md)                                 | `Random` et graine, tri par sélection, tri à bulles et tri rapide. Code secret, étape 4 |
+|     11 | [Hasard et tri](11-hasard-et-tri/index.md)                                 | `Random` et graine, tri par sélection, tri à bulles. Code secret, étape 4 |
 |     12 | [Git et bilan](12-git-et-bilan.md)                                         | Rendre son jeu, rappels, évaluation du cours |
 |      — | **Oral**                                                                   | Pendant la session d'examens |
 

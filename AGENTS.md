@@ -346,7 +346,9 @@ math: mathjax
   _"Pour les personnes qui révisent avec une IA"_).
 - Ordre des diapositives : titre, _"Retrouvez plus de détails dans le support de
   cours"_, _"Réviser avec une IA ?"_, rappel de la séance précédente, objectifs,
-  contenu, _"À vous de jouer !"_, questions.
+  contenu, _"À vous de jouer !"_, questions. Puis, s'il y en a, les annexes
+  _Pour aller plus loin_ : chaque diapositive d'annexe porte dans son en-tête
+  (`<!-- _header: ... -->`) qu'elle est facultative et non évaluée.
 - **Pas de diapositive de planning** : ni programme minuté de la séance, ni
   déroulé d'un atelier ou d'une activité. Le déroulé vit dans le support ;
   une diapositive d'atelier ne porte que sa règle.
@@ -589,7 +591,7 @@ qui précède.
 |     08 | Tableaux à une dimension, `Arrays.toString`, `String[] args`. Lancement du mini-projet |
 |     09 | Tableaux à deux dimensions, tableau en paramètre de fonction, `System.out.print` |
 |     10 | Exceptions                                                 |
-|     11 | `Random`, `nextInt`, graine, tri par sélection. Tri à bulles et tri rapide montrés et lus, jamais écrits ; la récursion se lit seulement |
+|     11 | `Random`, `nextInt`, graine, tri par sélection. Tri à bulles montré et lu, jamais écrit. Le tri rapide et la récursion, en _Pour aller plus loin_ seulement |
 |     12 | Git, rendu du mini-projet, bilan du cours                  |
 |      — | Oral (40 %), pendant la session d'examens                  |
 

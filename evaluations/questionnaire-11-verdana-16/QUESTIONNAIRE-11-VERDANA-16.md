@@ -174,7 +174,8 @@ l'exécutez.
 
 Écrivez une question précise que vous vous posez encore sur le hasard ou sur
 les tris. _"Je n'ai rien compris"_ n'est pas une question précise ; _"pourquoi
-le tri rapide s'arrête-t-il ?"_ en est une.
+le tri à bulles continue-t-il alors que les cartes sont déjà triées ?"_ en
+est une.
 
 ```{=latex}
 \answerbox{5cm}
