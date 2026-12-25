@@ -321,6 +321,20 @@ blockquote > *:first-child {
 	gap: 1rem;
 }
 
+/* Code à gauche, sortie console à droite, dans la proportion d'or. Le
+   min-width: 0 laisse Marp réduire un bloc de code trop large au lieu de le
+   faire déborder : une ligne de code ne revient jamais à la ligne. */
+.golden-columns {
+	display: grid;
+	grid-template-columns: 1.618fr 1fr;
+	gap: 1rem;
+	align-items: start;
+}
+
+.golden-columns > * {
+	min-width: 0;
+}
+
 .three-columns {
 	display: grid;
 	grid-template-columns: 1fr 1fr 1fr;
@@ -338,4 +352,28 @@ blockquote > *:first-child {
 
 .rounded img {
 	border-radius: 50%;
+}
+
+/* Adresse du chapitre du support, ecrite en clair sous le pied de page.
+   Le lien "Support : ..." ne garde son adresse que dans l'annotation du PDF :
+   le texte extrait par un LLM ne la contient pas. Ecrite ici, elle y est, et
+   chaque diapositive dit ou trouver le chapitre complet. */
+footer
+	a[href^="https://heig-vd-progim-course.github.io/heig-vd-progim1-course/"]:not(
+		[href="https://heig-vd-progim-course.github.io/heig-vd-progim1-course/"]
+	)::after {
+	content: attr(href);
+	position: absolute;
+	left: 25px;
+	bottom: 4px;
+	font-size: 12px;
+	letter-spacing: 0;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+/* Message a la personne qui fait lire le PDF par une IA. Visible, en petit. */
+.ai-note {
+	font-size: 60%;
+	color: var(--color-dimmed);
 }

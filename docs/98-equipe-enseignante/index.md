@@ -110,9 +110,12 @@ comprime si la séance déborde.
 |     05 | [Fonctions et portée des variables](05-fonctions-et-portee.md) |
 |     06 | [Conditions](06-conditions.md)                                |
 |     07 | [Boucles](07-boucles.md)                                      |
+|     08 | [Tableaux et lancement du mini-projet](08-tableaux-et-lancement-du-mini-projet.md) |
+|     09 | [Tableaux à deux dimensions](09-tableaux-a-deux-dimensions.md) |
+|     10 | [Exceptions](10-exceptions.md)                                |
+|     11 | [Hasard et tri](11-hasard-et-tri.md)                          |
 
-Les séances 08 à 12 n'ont pas encore de notes : leur contenu est à l'état
-d'esquisse.
+La séance 12 n'a pas encore de notes : son contenu est à l'état d'esquisse.
 
 ## Contribuer
 

@@ -1,0 +1,27 @@
+@startuml sequence-boucle
+skinparam backgroundColor transparent
+skinparam defaultFontName sans-serif
+skinparam defaultFontSize 18
+skinparam sequenceArrowThickness 2
+skinparam sequenceMessageAlign center
+skinparam sequenceGroupBodyBackgroundColor transparent
+hide footbox
+participant "Java" as java
+participant "main" as main
+participant "readGrade" as rg
+participant "Double.parseDouble" as pd
+java -> main : main(args)
+main -> rg : readGrade("Note : ")
+loop tant que !isValid
+group try [catch (NumberFormatException e)]
+rg -> pd : parseDouble("abc")
+pd -[#C62828]->x rg : <color:#C62828>NumberFormatException</color>
+end
+group try [catch (NumberFormatException e)]
+rg -> pd : parseDouble("4.5")
+pd --> rg : 4.5
+end
+end
+rg --> main : 4.5
+main --> java : fin du programme
+@enduml

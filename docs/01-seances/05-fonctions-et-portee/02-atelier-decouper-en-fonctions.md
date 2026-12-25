@@ -27,15 +27,15 @@ fausse, trouvez la ligne où votre raisonnement s'est séparé de celui de Java.
 
 ```java title="Main.java" linenums="1"
 public class Main {
-    public static int triple(int number) {
+    public static int computeTriple(int number) {
         return number * 3;
     }
 
     public static void main(String[] args) {
         int a = 4;
-        int b = triple(a);
+        int b = computeTriple(a);
         System.out.println(a + " " + b);
-        System.out.println(triple(triple(2)));
+        System.out.println(computeTriple(computeTriple(2)));
     }
 }
 ```
@@ -44,21 +44,21 @@ public class Main {
 
 ```java title="Main.java" linenums="1"
 public class Main {
-    public static double half(double value) {
-        System.out.println("half reçoit " + value);
+    public static double computeHalf(double value) {
+        System.out.println("computeHalf reçoit " + value);
         return value / 2;
     }
 
     public static void main(String[] args) {
         System.out.println("Début");
-        double result = half(10) + half(4);
+        double result = computeHalf(10) + computeHalf(4);
         System.out.println("Résultat : " + result);
     }
 }
 ```
 
-Ce programme enfreint la règle de l'atelier : `half` affiche. C'est voulu, pour
-que vous voyiez **quand** elle est exécutée.
+Ce programme enfreint la règle de l'atelier : `computeHalf` affiche. C'est
+voulu, pour que vous voyiez **quand** elle est exécutée.
 
 ### Programme C
 
@@ -102,15 +102,16 @@ public class Main {
     18
     ```
 
-    `a` vaut toujours 4 : `triple` a reçu une copie. `triple(triple(2))` calcule
-    d'abord l'appel intérieur, 6, puis `triple(6)`.
+    `a` vaut toujours 4 : `computeTriple` a reçu une copie.
+    `computeTriple(computeTriple(2))` calcule d'abord l'appel intérieur, 6, puis
+    `computeTriple(6)`.
 
     Programme B :
 
     ```text
     Début
-    half reçoit 10.0
-    half reçoit 4.0
+    computeHalf reçoit 10.0
+    computeHalf reçoit 4.0
     Résultat : 7.0
     ```
 
@@ -153,14 +154,14 @@ Chacun de ces programmes contient **une** erreur, placée exprès. Pour chacun :
 
 ```java title="Main.java" linenums="1"
 public class Main {
-    public static double toFahrenheit(double celsius) {
+    public static double convertToFahrenheit(double celsius) {
         double fahrenheit = ((celsius * 9) / 5) + 32;
         return fahrenheit;
     }
 
     public static void main(String[] args) {
         double temperature = 20;
-        toFahrenheit(temperature);
+        convertToFahrenheit(temperature);
         System.out.println(temperature + " °C = " + fahrenheit + " °F");
     }
 }
@@ -215,19 +216,19 @@ public class Main {
     1 error
     ```
 
-    `fahrenheit` est déclarée dans `toFahrenheit`, ligne 3. Elle n'existe pas
-    dans `main`. Et la valeur rendue ligne 9 est perdue. Il faut la ranger :
+    `fahrenheit` est déclarée dans `convertToFahrenheit`, ligne 3. Elle n'existe
+    pas dans `main`. Et la valeur rendue ligne 9 est perdue. Il faut la ranger :
 
     ```java title="Main.java" linenums="1" hl_lines="9"
     public class Main {
-        public static double toFahrenheit(double celsius) {
+        public static double convertToFahrenheit(double celsius) {
             double fahrenheit = ((celsius * 9) / 5) + 32;
             return fahrenheit;
         }
 
         public static void main(String[] args) {
             double temperature = 20;
-            double fahrenheit = toFahrenheit(temperature);
+            double fahrenheit = convertToFahrenheit(temperature);
             System.out.println(temperature + " °C = " + fahrenheit + " °F");
         }
     }
@@ -274,10 +275,11 @@ public class Main {
     4.3
     ```
 
-    La bonne réponse est (2.5 × 0.6) + (5.5 × 0.4) = 1.5 + 2.2 = 3.7 : une note insuffisante.
-    Le programme en affiche une suffisante. Ligne 9, les arguments sont
-    inversés : `project` arrive dans le paramètre `exam`. Java ne regarde que
-    l'ordre, et les deux sont des `double` : le compilateur ne peut rien voir.
+    La bonne réponse est (2.5 × 0.6) + (5.5 × 0.4) = 1.5 + 2.2 = 3.7 : une note
+    insuffisante. Le programme en affiche une suffisante. Ligne 9, les arguments
+    sont inversés : `project` arrive dans le paramètre `exam`. Java ne regarde
+    que l'ordre, et les deux sont des `double` : le compilateur ne peut rien
+    voir.
 
     ```java title="Main.java" linenums="1" hl_lines="9"
     public class Main {
@@ -507,10 +509,10 @@ Pour celles et ceux qui ont terminé. Pour chaque fonction : écrivez sa
 signature, puis un tableau de tests calculé à la main, puis le code, puis les
 appels de test dans `main`.
 
-1. **La température.** `celsiusToFahrenheit`, qui reçoit des degrés Celsius et
+1. **La température.** `convertToFahrenheit`, qui reçoit des degrés Celsius et
    rend des degrés Fahrenheit.
-2. **Le trajet à pied.** `walkingMinutes`, qui reçoit une distance en kilomètres
-   et une vitesse en km/h, et rend une durée en minutes.
+2. **Le trajet à pied.** `computeWalkingMinutes`, qui reçoit une distance en
+   kilomètres et une vitesse en km/h, et rend une durée en minutes.
 3. **Le partage de l'addition.** `splitBill`, qui reçoit un montant total et un
    nombre de personnes, et rend la part de chacune arrondie aux 5 centimes.
    Écrivez l'arrondi aux 5 centimes dans sa propre fonction, `roundTo5Cents`.
@@ -527,7 +529,7 @@ appels de test dans `main`.
 
     ```java title="Main.java" linenums="1"
     public class Main {
-        public static double walkingMinutes(double distanceKm, double speedKmh) {
+        public static double computeWalkingMinutes(double distanceKm, double speedKmh) {
             return (distanceKm / speedKmh) * 60;
         }
 
@@ -556,7 +558,7 @@ appels de test dans `main`.
         }
 
         public static void main(String[] args) {
-            System.out.println(walkingMinutes(10, 5));
+            System.out.println(computeWalkingMinutes(10, 5));
             System.out.println(splitBill(100, 3));
             System.out.println(computeFinalGrade(4.2, 5.5));
             System.out.println(formatDuration(135));

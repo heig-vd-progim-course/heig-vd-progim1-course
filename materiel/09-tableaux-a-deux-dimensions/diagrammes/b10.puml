@@ -1,0 +1,13 @@
+@startuml b10
+skinparam backgroundColor transparent
+skinparam defaultFontName sans-serif
+skinparam defaultFontSize 22
+!pragma useVerticalIf on
+
+start
+:grid = {{1, 2, 3}, {4, 5, 6}};
+:grid[0][0] = grid[1][2];
+:grid[1][2] = grid[0][0];
+:Afficher grid[0][0];
+stop
+@enduml

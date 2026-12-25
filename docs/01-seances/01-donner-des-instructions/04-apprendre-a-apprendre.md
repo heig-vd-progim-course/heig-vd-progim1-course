@@ -31,7 +31,7 @@ diagramme du jour de mémoire. Dix minutes.
 
 ### 2. Espacer plutôt que grouper
 
-Trois fois vingt minutes réparties sur la semaine valent mieux qu'une heure
+Trois fois vingt minutes réparties entre deux séances valent mieux qu'une heure
 d'affilée le dimanche soir. Pas parce que c'est plus agréable, mais parce
 qu'oublier un peu puis récupérer est ce qui fixe la mémoire.
 
@@ -104,11 +104,11 @@ un système d'atteindre un site.
 
 ## Planifier son semestre
 
-Ouvrez votre agenda maintenant et bloquez trois créneaux hebdomadaires de vingt
-minutes pour ce cours, jusqu'à la fin du semestre. Pas une heure : vingt
+Ouvrez votre agenda maintenant et bloquez trois créneaux de vingt minutes entre
+chaque séance de ce cours, jusqu'à la fin du semestre. Pas une heure : vingt
 minutes. Un créneau court est tenu, un créneau long est déplacé puis annulé.
 
-Ces soixante minutes hebdomadaires, plus les quatre périodes de cours, suffisent
+Ces soixante minutes entre deux séances, plus les quatre périodes de cours, suffisent
 à réussir cette unité d'enseignement. Sans elles, les quatre périodes ne
 suffisent pas.
 

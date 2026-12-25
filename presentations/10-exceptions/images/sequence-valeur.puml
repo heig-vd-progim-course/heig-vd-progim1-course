@@ -1,0 +1,19 @@
+@startuml sequence-valeur
+skinparam backgroundColor transparent
+skinparam defaultFontName sans-serif
+skinparam defaultFontSize 18
+skinparam sequenceArrowThickness 2
+skinparam sequenceMessageAlign center
+skinparam sequenceGroupBodyBackgroundColor transparent
+hide footbox
+participant "Java" as java
+participant "main" as main
+participant "readGrade" as rg
+participant "Double.parseDouble" as pd
+java -> main : main(args)
+main -> rg : readGrade("Note : ")
+rg -> pd : parseDouble("4.5")
+pd --> rg : 4.5
+rg --> main : 4.5
+main --> java : fin du programme
+@enduml

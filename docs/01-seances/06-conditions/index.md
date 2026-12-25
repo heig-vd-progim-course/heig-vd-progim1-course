@@ -108,7 +108,7 @@ La vérification est immédiate : les quiz et les exercices de remise en ordre
 du support vous disent tout de suite si vous avez juste, vos prédictions correspondent ou non à ce que la console
 affiche, et votre tableau de tests révèle les limites mal placées.
 
-## À faire pour la semaine suivante
+## À faire pour la séance suivante
 
 - Si votre évaluation écrite n'a pas encore eu lieu : c'est la priorité.
   Refaites l'[examen blanc](../../00-organisation/01-evaluation.md#comment-sy-preparer)
@@ -119,7 +119,8 @@ affiche, et votre tableau de tests révèle les limites mal placées.
   tests.
 - Reprendre votre liste de cas non couverts de la chasse. Pour chacun, dites
   quelle notion manque pour le corriger.
-- Refaire les quiz du support une semaine plus tard, sans relire la page avant.
+- Juste avant la séance suivante, refaire les quiz du support, sans relire la
+  page avant.
 
 <!-- URLs -->
 

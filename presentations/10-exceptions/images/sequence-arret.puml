@@ -1,0 +1,20 @@
+@startuml sequence-arret
+skinparam backgroundColor transparent
+skinparam defaultFontName sans-serif
+skinparam defaultFontSize 18
+skinparam sequenceArrowThickness 2
+skinparam sequenceMessageAlign center
+skinparam sequenceGroupBodyBackgroundColor transparent
+hide footbox
+participant "Java" as java
+participant "main" as main
+participant "readGrade" as rg
+participant "Double.parseDouble" as pd
+java -> main : main(args)
+main -> rg : readGrade("Note : ")
+rg -> pd : parseDouble("abc")
+pd -[#C62828]->x rg : <color:#C62828>NumberFormatException</color>
+rg -[#C62828]->x main : <color:#C62828>NumberFormatException</color>
+main -[#C62828]->x java : <color:#C62828>NumberFormatException</color>
+note over java : affiche la trace\net arrête le programme
+@enduml

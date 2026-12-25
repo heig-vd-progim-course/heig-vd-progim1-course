@@ -71,7 +71,7 @@ de pause.
 | 02:00-02:15 | 15 min | Pause                                        |
 | 02:15-03:10 | 55 min | [Phase 3 - Créer](03-creer.md)               |
 | 03:10-03:25 | 15 min | Restitution croisée                          |
-| 03:25-03:30 |  5 min | Débriefing et travail pour la semaine        |
+| 03:25-03:30 |  5 min | Débriefing et travail pour la séance suivante |
 
 ### Note sur la gestion du temps
 
@@ -109,7 +109,7 @@ Le retour est immédiat et de deux natures : le programme fait ou ne fait pas ce
 que vous aviez prévu, et une autre personne comprend ou ne comprend pas vos
 règles en jouant.
 
-## À faire pour la semaine suivante
+## À faire pour la séance suivante
 
 - Terminer le jeu de la phase 3 s'il n'est pas fini, et en garder le lien de
   partage.

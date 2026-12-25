@@ -38,7 +38,7 @@ fréquente.
   autres. C'est la seule manière de tenir cinquante minutes avec vingt machines
   différentes.
 - Tenir la liste des personnes non validées en fin de séance et les recontacter
-  dans la semaine. Ne pas attendre la séance 04 pour le découvrir.
+  avant la séance suivante. Ne pas attendre la séance 04 pour le découvrir.
 
 ### Ce qui a changé chez JetBrains
 
@@ -65,7 +65,7 @@ Elle est mentionnée dans le support pour celles et ceux qui la demandent :
 ### Ce qui doit rester
 
 La distinction entre erreur de compilation et erreur d'exécution. C'est la
-notion qui servira toutes les semaines jusqu'à la fin du semestre, et celle
+notion qui servira à chaque séance jusqu'à la fin du semestre, et celle
 qu'on peut vérifier le plus facilement à l'oral.
 
 Et la règle du remplacement : **avant d'exécuter une ligne, Java remplace chaque

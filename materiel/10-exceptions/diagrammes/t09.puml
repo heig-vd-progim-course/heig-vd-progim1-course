@@ -1,0 +1,24 @@
+@startuml t09
+skinparam backgroundColor transparent
+skinparam defaultFontName sans-serif
+skinparam defaultFontSize 22
+skinparam sequenceArrowThickness 2
+skinparam sequenceMessageAlign center
+skinparam sequenceGroupBodyBackgroundColor transparent
+hide footbox
+participant "Java" as java
+participant "main" as main
+participant "readGrade" as rg
+participant "Double.parseDouble" as pd
+participant "checkGrade" as cg
+java -> main : main(args)
+group try [catch (Exception e)]
+main -> rg : readGrade("Note : ")
+rg -> pd : parseDouble("7")
+pd --> rg : 7.0
+rg -> cg : checkGrade(7.0)
+cg -[#C62828]->x rg : <color:#C62828>IllegalArgumentException</color>
+rg -[#C62828]->x main : <color:#C62828>IllegalArgumentException</color>
+end
+main --> java : fin
+@enduml

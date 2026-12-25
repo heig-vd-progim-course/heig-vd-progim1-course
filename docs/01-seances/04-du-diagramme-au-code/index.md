@@ -76,7 +76,7 @@ La vérification est immédiate : votre programme lit deux notes, affiche leur
 moyenne au dixième, et donne les résultats que vous aviez prédits dans votre
 tableau de tests.
 
-## À faire pour la semaine suivante
+## À faire pour la séance suivante
 
 - Terminer le programme du fil rouge, s'il ne l'est pas. Il sera repris dès le
   début de la séance 05 : ne venez pas sans lui.

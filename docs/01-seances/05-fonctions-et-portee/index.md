@@ -87,7 +87,7 @@ La vérification est immédiate : vos prédictions correspondent ou non à ce qu
 la console affiche, et votre fil rouge en fonctions donne les mêmes résultats
 que votre tableau de tests de la séance 04.
 
-## À faire pour la semaine suivante
+## À faire pour la séance suivante
 
 - Terminer le fil rouge en fonctions, étape 3 comprise. Il sera repris en
   séance 06 : ne venez pas sans lui.

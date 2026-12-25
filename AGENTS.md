@@ -56,6 +56,9 @@ Deux conséquences concrètes sur la rédaction :
 6. **Vouvoiement** des personnes qui étudient. Ton direct, phrases courtes, pas
    de remplissage. On peut être sec, jamais méprisant.
 7. **Pas de promesse creuse** : si une difficulté existe, on la nomme.
+8. **Des séances, pas des semaines** : les horaires ne sont pas toujours
+   hebdomadaires. On écrit _"la séance précédente"_, _"avant la séance
+   suivante"_, jamais _"la semaine dernière"_ ni _"dans une semaine"_.
 
 ### Ce qu'on évite
 
@@ -81,16 +84,18 @@ presentations/
     images/                  diagrammes PlantUML (.puml) et SVG générés
 materiel/
   NN-nom-de-la-seance/       sources du matériel à imprimer (script Python vers HTML)
+    videos/                  sources Manim des vidéos de la séance, s'il y en a
 evaluations/
   questions-insecables.lua   filtre Pandoc : une question ne se coupe pas
   nom-de-levaluation/
     NOM.md                   source Pandoc de l'énoncé
     images/                  diagrammes PlantUML (.puml) et PNG générés
-.marp/                       config.yaml et theme.css, ne pas modifier le thème
+.marp/                       config.yaml et theme.css, ne pas modifier le thème (voir Conventions Marp)
 zensical.toml                configuration du site, dont la navigation
 generate-presentations.sh    Marp vers docs/presentations/ (HTML et PDF)
 generate-diagrams.sh         PlantUML vers SVG, à côté des sources (docs/ et presentations/)
 generate-evaluations.sh      Pandoc vers docs/00-organisation/ (PDF versionnés)
+generate-videos.sh           Manim vers docs/01-seances/NN-nom/videos/ (MP4 versionnés)
 check-presentations.py       contrôle de débordement des diapositives
 ```
 
@@ -136,7 +141,7 @@ Dans cet ordre :
    si la séance déborde, et ce qu'on ne coupe jamais.
 5. `## Méthodes d'enseignement et d'apprentissage`.
 6. `## Méthodes d'évaluation`.
-7. `## À faire pour la semaine suivante`.
+7. `## À faire pour la séance suivante`.
 
 ### Les sous-pages
 
@@ -336,19 +341,64 @@ math: mathjax
   utiliser `---` pour séparer deux diapositives** : les seuls `---` autorisés
   sont ceux des lignes 1 et 3.
 - Thème `custom-marp-theme`, jamais `default`. Ne pas ajouter de `<style>`.
+  On ne modifie pas le thème, sauf pour lui ajouter des classes, et sauf la
+  règle qui écrit l'adresse du support en clair sous le pied de page (voir
+  _"Pour les personnes qui révisent avec une IA"_).
 - Ordre des diapositives : titre, _"Retrouvez plus de détails dans le support de
-  cours"_, rappel de la séance précédente, objectifs, contenu, _"À vous de jouer
-  !"_, questions.
+  cours"_, _"Réviser avec une IA ?"_, rappel de la séance précédente, objectifs,
+  contenu, _"À vous de jouer !"_, questions. Puis, s'il y en a, les annexes
+  _Pour aller plus loin_ : chaque diapositive d'annexe porte dans son en-tête
+  (`<!-- _header: ... -->`) qu'elle est facultative et non évaluée.
 - **Pas de diapositive de planning** : ni programme minuté de la séance, ni
   déroulé d'un atelier ou d'une activité. Le déroulé vit dans le support ;
   une diapositive d'atelier ne porte que sa règle.
 - **Pas d'illustrations** dans les présentations : ni photo, ni fond
   (`![bg]`), ni diapositive de sources. Le texte et le code suffisent.
-- Seule exception : les **diagrammes**, écrits en PlantUML. La source
+- Première exception : les **diagrammes**, écrits en PlantUML. La source
   `.puml` vit dans `presentations/NN-nom/images/`, le SVG est généré à côté
   par `generate-diagrams.sh`, et la diapositive l'insère avec
   `![h:420](./images/nom.svg)`. Le même diagramme peut figurer dans le
   support en Mermaid.
+- Seconde exception : les **vidéos** d'algorithme (voir _Les vidéos_). La
+  diapositive montre la version **sans texte**, que l'on commente en classe,
+  avec sa phrase de légende sous la vidéo. L'affiche, dans `images/`, la
+  remplace dans le PDF.
+- **Chaque diapositive renvoie à son chapitre du support.** Juste sous son
+  titre, une directive locale remplace le pied de page : le pied habituel,
+  avec en plus un lien `[Support : Titre du chapitre](URL#ancre)` entre
+  _"ProgIM1 2026-2027"_ et la licence. Les diapositives `(1/n)` d'un même
+  chapitre portent le même lien. Les ancres sont celles du site construit.
+
+  ```markdown
+  ## Étape 4 : parcourir une ligne
+
+  <!-- _footer: "[**HEIG-VD**](https://heig-vd.ch) - [ProgIM1 2026-2027](...) - [Support : Étape 4 : parcourir une ligne](https://heig-vd-progim-course.github.io/heig-vd-progim1-course/01-seances/09-tableaux-a-deux-dimensions/01-des-lignes-et-des-colonnes/#etape-4-parcourir-une-ligne) - [CC BY-SA 4.0](...)" -->
+  ```
+
+### Pour les personnes qui révisent avec une IA
+
+Des personnes donnent le PDF des diapositives à une IA (Claude, ChatGPT) pour
+en tirer une théorie. Les diapositives ne suffisent pas : on les renvoie vers
+le support, en trois endroits, tous visibles.
+
+- **Sous chaque pied de page, l'adresse du chapitre en clair.** Le lien
+  _"Support : ..."_ ne garde son adresse que dans l'annotation du PDF, et le
+  texte qu'en extrait une IA ne la contient pas. Une règle du thème l'écrit en
+  petit pour tout lien du pied de page vers une page du site, sauf l'accueil :
+  rien à faire dans les fichiers des présentations.
+- **Sur _"Retrouvez plus de détails"_, une note `ai-note`** qui s'adresse à la
+  personne, pas à l'IA : _"Si vous lisez ces lignes à travers une IA..."_.
+  Testé : une note qui donne des consignes à l'IA est signalée comme une
+  instruction venue du document, et l'IA dit qu'elle ne la suit pas. Un
+  message à la personne est relayé tel quel.
+- **Juste après, la diapositive _"Réviser avec une IA ?"_**, avec la question
+  _"Avez-vous lu le support de cours avant ces diapositives ?"_ et le prompt
+  à copier.
+
+Le texte de ces deux diapositives est le même dans toutes les présentations ;
+seul le pied de page change. Ne jamais cacher le message (texte transparent ou
+minuscule) : une IA le prend pour une injection de prompt, et une personne qui
+le découvre y voit un piège.
 
 ### Densité
 
@@ -356,6 +406,40 @@ Les lignes de code et les traces d'erreur longues débordent en largeur. Sur une
 diapositive, citer la ligne utile en code en ligne et renvoyer au support pour
 le message complet. Une diapositive trop chargée se découpe en `(1/2)` et
 `(2/2)`.
+
+### La sortie console (à partir de la séance 10)
+
+Une sortie console se montre **exactement comme dans la console** : un bloc
+` ```text `, une ligne par ligne affichée, saisie comprise, sur une seule
+diapositive. Jamais résumée sur une ligne (`` `4.5`, `3`, `4` ``).
+
+- Quand le code et sa sortie tiennent ensemble, deux colonnes dans la
+  proportion d'or, le code à gauche, la sortie à droite :
+
+  ```markdown
+  <div class="golden-columns">
+  <div>
+
+  (bloc java)
+
+  </div>
+  <div>
+
+  (bloc text)
+
+  </div>
+  </div>
+  ```
+
+- Les deux colonnes ne servent que si les lignes de la sortie sont courtes. Une
+  sortie aux lignes longues (une trace, un message avec `getMessage()`) va sur
+  sa propre diapositive, en pleine largeur, juste après celle du code.
+- Une ligne de code ne revient jamais à la ligne. Marp réduit un bloc trop
+  large plutôt que de le couper ; si le texte devient trop petit pour être lu,
+  on découpe la diapositive, on ne coupe pas la ligne.
+- La classe `golden-columns` est la seule ajoutée au thème pour cette règle.
+
+Les séances 01 à 09 ne suivent pas encore cette règle.
 
 **Avant de livrer, lancer le contrôle :**
 
@@ -396,6 +480,36 @@ présentations : jamais en HTML ou en image dessinée à la main.
 la page _Évaluation_ les publie. Le workflow GitHub n'a ni Pandoc ni LaTeX : les
 PDF sont **versionnés**, et se régénèrent à chaque modification d'une source.
 
+## Les vidéos
+
+Une vidéo montre ce qu'un texte montre mal : un algorithme qui déplace des
+valeurs (séance 11). Elle ne remplace jamais le support, et ne vient jamais
+avant que les personnes aient essayé à la main.
+
+- Sources Manim dans `materiel/NN-nom-de-la-seance/videos/`, avec un
+  `render.sh` et un `README.md`. Image Docker de Manim figée par son
+  empreinte, police versionnée dans `fonts/`, et le rendu échoue si la police
+  est remplacée. `./generate-videos.sh` refait les vidéos des dossiers qui ont
+  un `render.sh` ; les MP4 sont **versionnés** dans
+  `docs/01-seances/NN-nom-de-la-seance/videos/`, le workflow GitHub n'ayant pas
+  Manim. Les vidéos de la séance 10, antérieures, ont leur propre
+  `fabriquer-videos.sh`.
+- Dans le `<video>` du support, `src` et `href` s'écrivent **relativement au
+  fichier `.md`** (`videos/nom.mp4`), que Zensical réécrit ; `poster`,
+  qu'il ne réécrit pas, s'écrit relativement à la page publiée
+  (`../videos/nom.jpg`). Les deux sont justes : ne pas les harmoniser.
+- **Aucun son.** Deux versions de même durée : avec une phrase sous l'image
+  pour le support, sans phrase pour les diapositives.
+- Fond blanc, Atkinson Hyperlegible, contrastes WCAG AA, aucun clignotement.
+  Un état n'est jamais porté par la couleur seule : bord, motif, position ou
+  symbole le doublent.
+- Dans le support : `<video controls preload="metadata">`, jamais de lecture
+  automatique ni de boucle, une affiche, un `aria-label`, une légende des
+  états sous la vidéo, et une **description complète** dans un bloc repliable,
+  générée par le même code que l'animation (WCAG 1.2.1).
+- Les valeurs de la vidéo sont celles des exemples exécutés : même main, même
+  ordre, même sortie.
+
 ## Exemples de code
 
 - Java, identifiants en anglais, commentaires en français.
@@ -416,9 +530,14 @@ PDF sont **versionnés**, et se régénèrent à chaque modification d'une sourc
   l'exemple. La concaténation de texte (`"a" + b + "c"`) n'est pas concernée.
   Règle en vigueur à partir de la séance 05.
 - **Des valeurs calculables de tête.** Choisir des arguments qui donnent des
-  résultats ronds, vérifiables sans calculatrice (`walkingMinutes(10, 5)`
+  résultats ronds, vérifiables sans calculatrice (`computeWalkingMinutes(10, 5)`
   donne 120), sauf quand l'exemple porte précisément sur un résultat
   surprenant (virgule flottante, division entière).
+- **Une fonction commence par un verbe anglais.** Une fonction fait une
+  action : son nom le dit. `computeAverage`, `readGuess`, `printHistory`,
+  `getDayName`, `convertToFahrenheit`, et non `average` ou `dayName`. Les
+  prédicats qui rendent un `boolean` commencent par `is`, `has` ou `can` :
+  `isValidGrade`, `hasPassed`, `canVote`. Une variable, elle, porte un nom.
 
 ### Toujours le fichier entier (à partir de la séance 05)
 
@@ -469,21 +588,37 @@ qui précède.
 |     06 | Conditions, opérateurs logiques, `switch`, ternaire        |
 |      — | Évaluation écrite (50 %), entre les séances 06 et 07       |
 |     07 | Boucles                                                    |
-|     08 | Tableaux. Lancement du mini-projet                         |
-|     09 | Chaînes de caractères et formatage                         |
-|     10 | Débogage et tests                                          |
-|     11 | Git                                                        |
-|     12 | Présentations orales                                       |
-|      — | Évaluation finale, après le semestre                       |
+|     08 | Tableaux à une dimension, `Arrays.toString`, `String[] args`. Lancement du mini-projet |
+|     09 | Tableaux à deux dimensions, tableau en paramètre de fonction, `System.out.print` |
+|     10 | Exceptions                                                 |
+|     11 | `Random`, `nextInt`, graine, tri par sélection. Tri à bulles montré et lu, jamais écrit. Le tri rapide et la récursion, en _Pour aller plus loin_ seulement |
+|     12 | Git, rendu du mini-projet, bilan du cours                  |
+|      — | Oral (40 %), pendant la session d'examens                  |
+
+Ce qui n'est **pas** au programme : les méthodes de `String` (`length()`,
+`charAt()`, etc.), la boucle `for each`, le débogueur et les tests. Un exemple
+ne les utilise pas.
 
 Deux points qui surprennent et qui sont volontaires : **les fonctions arrivent
 avant les conditions et les boucles**, selon l'ordre du cours Java
 d'OpenClassrooms, et **il n'y a pas de pseudo-code** dans ce cours. On passe du
 diagramme d'activité directement au Java.
 
-Un **fil rouge** traverse les séances 04 à 09 : calculer la moyenne des notes
+Un **fil rouge** traverse les séances 04 à 08 : calculer la moyenne des notes
 d'un groupe et dire qui a réussi. À chaque séance, il est repris avec l'outil du
 jour et la version précédente est réécrite.
+
+Le **mini-projet** prend le relais des séances 08 à 11 : un jeu guidé, _Code
+secret_ (deviner une combinaison de quatre chiffres, sur le principe de _Bulls
+and Cows_). Chaque séance ajoute une étape qui utilise la notion du jour. Le
+nom _Mastermind_ est une marque : ne pas l'employer pour le projet.
+
+Les **questionnaires** du mini-projet sont distribués en fin de séance (08 à
+11) et rendus, remplis à la main, au début de la suivante. Ils ne demandent
+jamais ce que fait une ligne précise : ils font raisonner sur un cas (_"que se
+passe-t-il si la personne tape 9 ?"_) et revenir sur sa manière de travailler.
+Les sources vivent dans `evaluations/questionnaire-NN/`, le PDF est publié
+comme les autres évaluations et lié depuis la page de la séance.
 
 ## Avant de livrer
 

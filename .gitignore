@@ -33,10 +33,22 @@ Thumbs.db
 # Maquettes HTML jetables, versionnées
 !conception/**/*.html
 
-## Python
-# Caches de compilation
-__pycache__/
+## Zensical
+# Site construit par `zensical build` et presentations generees par
+# `generate-presentations.sh` : jamais versionnes
+site/
+docs/presentations/
 
-# Dépendances des outils construits avec Node
+## Node
+# Dependances et rapports des essais dans `outils/`
 node_modules/
 coverage/
+
+## Vidéos
+# Fichiers intermediaires de Manim dans `materiel/*/videos/` : seuls les MP4
+# copies dans `docs/` par `generate-videos.sh` sont versionnes
+materiel/*/videos/media/
+materiel/*/videos/out-*/
+materiel/*/videos/log-*.txt
+materiel/*/videos/.cache/
+__pycache__/

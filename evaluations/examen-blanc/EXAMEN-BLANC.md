@@ -207,7 +207,7 @@ dixième la valeur rangée dans `average`.
 
 ### Question 12 (1 point)
 
-Dans l'appel `walkingMinutes(10, 5)`, `10` et `5` sont des arguments.
+Dans l'appel `computeWalkingMinutes(10, 5)`, `10` et `5` sont des arguments.
 
 - [ ] Vrai
 - [ ] Faux
@@ -556,23 +556,23 @@ Qu'affiche ce programme ?
 
 ```{.java .numberLines}
 public class Main {
-    public static double half(double value) {
-        System.out.println("half reçoit " + value);
+    public static double computeHalf(double value) {
+        System.out.println("computeHalf reçoit " + value);
         return value / 2;
     }
 
     public static void main(String[] args) {
         System.out.println("Début");
-        double result = half(10) + half(4);
+        double result = computeHalf(10) + computeHalf(4);
         System.out.println("Résultat : " + result);
     }
 }
 ```
 
-- [ ] `Début`, `Résultat : 7.0`, `half reçoit 10.0`, `half reçoit 4.0`
-- [ ] `Début`, `half reçoit 10.0`, `half reçoit 4.0`, `Résultat : 7.0`
-- [ ] `Début`, `half reçoit 10`, `half reçoit 4`, `Résultat : 7.0`
-- [ ] `half reçoit 10.0`, `half reçoit 4.0`, `Début`, `Résultat : 7.0`
+- [ ] `Début`, `Résultat : 7.0`, `computeHalf reçoit 10.0`, `computeHalf reçoit 4.0`
+- [ ] `Début`, `computeHalf reçoit 10.0`, `computeHalf reçoit 4.0`, `Résultat : 7.0`
+- [ ] `Début`, `computeHalf reçoit 10`, `computeHalf reçoit 4`, `Résultat : 7.0`
+- [ ] `computeHalf reçoit 10.0`, `computeHalf reçoit 4.0`, `Début`, `Résultat : 7.0`
 
 ### Question 36 (2 points)
 
@@ -601,14 +601,14 @@ Que se passe-t-il quand on compile ce programme ?
 
 ```{.java .numberLines}
 public class Main {
-    public static double toFahrenheit(double celsius) {
+    public static double convertToFahrenheit(double celsius) {
         double fahrenheit = ((celsius * 9) / 5) + 32;
         return fahrenheit;
     }
 
     public static void main(String[] args) {
         double temperature = 20;
-        toFahrenheit(temperature);
+        convertToFahrenheit(temperature);
         System.out.println(temperature + " °C = " + fahrenheit + " °F");
     }
 }

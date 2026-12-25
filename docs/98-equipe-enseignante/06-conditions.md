@@ -70,7 +70,7 @@ solide au moins solide.
 - **L'effet de test** (_retrieval practice_). Se tester fait mieux retenir que
   relire, à temps d'étude égal. C'est l'un des résultats les plus reproduits de
   la psychologie de l'apprentissage. Il justifie les quiz du support, et la
-  consigne de les refaire une semaine plus tard. La rétroaction après un choix
+  consigne de les refaire juste avant la séance suivante. La rétroaction après un choix
   multiple supprime l'effet négatif des leurres (Butler et Roediger, 2008).
 - **Les idées fausses répertoriées.** Le catalogue
   [progmiscon.org](https://progmiscon.org/) recense, sources à l'appui, les
@@ -322,7 +322,7 @@ Les trois questions du support. Ce qu'il faut faire émerger :
 
 ## Pendant le second atelier
 
-- **Le bug 1 (`ticketPrice`)** demande d'écrire le tableau de tests avant
+- **Le bug 1 (`computeTicketPrice`)** demande d'écrire le tableau de tests avant
   d'exécuter. Ceux qui exécutent d'abord ne voient pas le problème : 10 francs
   pour 4 ans _"paraît possible"_.
 - **Le bug 2 (`||`)** : demander une valeur pour laquelle la condition est
@@ -340,7 +340,7 @@ L'objectif est qu'ils sachent **lire** ces deux formes et choisir.
 
 - **Le ternaire** : partir du `verdict` du fil rouge, la version avec
   `if` et `else` à gauche, la version ternaire à droite.
-- **Le `switch`** : partir de la suite de `else if` de `dayName`, qui est
+- **Le `switch`** : partir de la suite de `else if` de `getDayName`, qui est
   longue et répétitive exprès.
 - **Le `String` et `==`** : faire voter avant d'exécuter. La quasi-totalité de
   la salle pense que `choice == "a"` marche. Ne pas expliquer pourquoi : _"en
