@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { readLevel } from "../src/adaptateurs/level-reader.ts";
+import { readLevel } from "../src/adaptateurs/lecture/level-reader.ts";
 
 // Extrait réel du HTML produit par Zensical pour un niveau à deux rues
 const HTML = `<div class="thealivery" data-id="essai-06-la-rue-qui-s-allonge">

@@ -1,14 +1,32 @@
 // Monter un niveau dans la page : le valider, puis afficher le jeu, ou le
-// message d'erreur à la place si le niveau est invalide.
+// message d'erreur à la place si le niveau est invalide. C'est ici que le jeu
+// reçoit ses vrais services : l'atlas, la progression et le son.
 
 import { levelErrorMessage } from "../application/level-messages.ts";
 import { validateLevel, type RawLevel } from "../domaine/validation.ts";
-import { loadAtlas } from "./assets.ts";
-import { obstacleChooser } from "./board-layout.ts";
-import { GameView } from "./game-view.ts";
+import { GameView } from "./jeu/game-view.ts";
+import { loadAtlas } from "./navigateur/assets.ts";
+import { el } from "./navigateur/dom.ts";
+import { localProgress } from "./navigateur/progress-store.ts";
+import { SoundPlayer } from "./navigateur/sound-player.ts";
+import { SpriteSheet } from "./plateau/sprite-sheet.ts";
+import { obstacleChooser } from "./plateau/street-objects.ts";
 
 export interface Mounted {
 	destroy(): void;
+}
+
+/** Un seul lecteur pour la page : le réglage du son vaut pour tous les niveaux. */
+const sound = new SoundPlayer();
+
+function errorBox(messages: readonly string[]): HTMLElement {
+	return el("div", { class: "tl-invalid", role: "alert" }, [
+		el(
+			"ul",
+			{},
+			messages.map((message) => el("li", {}, [message])),
+		),
+	]);
 }
 
 /** Remplace le contenu de `container` par le niveau, ou par ses erreurs. */
@@ -24,30 +42,20 @@ export async function mountLevel(
 			obstacleChooser(id, raw.grids[street] ?? "")(position),
 	});
 	if (!result.ok) {
-		const streets = raw.grids.length;
 		const messages = result.errors.map((error) =>
-			levelErrorMessage(error, streets),
+			levelErrorMessage(error, raw.grids.length),
 		);
-		const box = document.createElement("div");
-		box.className = "tl-invalid";
-		box.setAttribute("role", "alert");
-		const list = document.createElement("ul");
-		list.append(
-			...messages.map((message) => {
-				const li = document.createElement("li");
-				li.textContent = message;
-				return li;
-			}),
-		);
-		box.append(list);
-		container.replaceChildren(box);
+		container.replaceChildren(errorBox(messages));
 		console.error(
 			`Thealivery, niveau ${id || "sans data-id"} :\n${messages.join("\n")}`,
 		);
 		return { destroy: () => undefined };
 	}
-	const atlas = await loadAtlas();
-	const game = new GameView(result.level, raw.grids, atlas);
+	const game = new GameView(result.level, raw.grids, {
+		sheet: new SpriteSheet(await loadAtlas()),
+		store: localProgress,
+		sound,
+	});
 	container.replaceChildren(game.element);
 	return game;
 }

@@ -1,6 +1,11 @@
 // Exporte la mise en page des rues de référence, pour que
 // atlas/comparer-rendu.py la compare au rendu de generer.py.
-import { layoutStreet, widestCells } from "../src/adaptateurs/board-layout.ts";
+import {
+	layoutStreet,
+	widestCells,
+} from "../src/adaptateurs/plateau/street-layout.ts";
+import { placeObjects } from "../src/adaptateurs/plateau/street-objects.ts";
+import { gridRows } from "../src/domaine/street-parser.ts";
 
 const LEVELS: [string, string[]][] = [
 	["01-premiere-livraison", ["T> . . M"]],
@@ -28,7 +33,14 @@ console.log(
 			width: layout.width,
 			height: layout.height,
 			background: layout.background,
-			obstacles: Object.fromEntries(layout.obstacles),
+			obstacles: Object.fromEntries(
+				placeObjects(id, gridRows(grid)).obstacles.map(
+					({ position: { row, col }, sprite }) => [
+						`${String(row)},${String(col)}`,
+						sprite,
+					],
+				),
+			),
 		})),
 	),
 );

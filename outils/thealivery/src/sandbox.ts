@@ -20,73 +20,36 @@ import {
 	lineNumbers,
 } from "@codemirror/view";
 import { classHighlighter } from "@lezer/highlight";
-import { readMarkdownLevel } from "./adaptateurs/markdown-reader.ts";
-import { mountLevel, type Mounted } from "./adaptateurs/mount.ts";
+import { loadDraft, saveDraft } from "./adaptateurs/bac-a-sable/draft.ts";
+import { Preview } from "./adaptateurs/bac-a-sable/preview.ts";
+import { button, el } from "./adaptateurs/navigateur/dom.ts";
 import { EXAMPLE } from "./sandbox-example.ts";
 
-const DRAFT = "thealivery:bac-a-sable";
+/** Le temps sans frappe avant de rejouer le niveau, en millisecondes. */
+const TYPING_PAUSE = 500;
 
-function loadDraft(): string {
-	try {
-		return localStorage.getItem(DRAFT) ?? EXAMPLE;
-	} catch {
-		return EXAMPLE;
-	}
-}
-
-function saveDraft(text: string): void {
-	try {
-		localStorage.setItem(DRAFT, text);
-	} catch {
-		// Pas de stockage : le brouillon n'est pas gardé
-	}
-}
-
-function setup(root: HTMLElement): void {
-	if (root.dataset.ready !== undefined) {
-		return;
-	}
-	root.dataset.ready = "";
-
-	const editorBox = document.createElement("div");
-	editorBox.className = "tl-sandbox-editor";
-	const tools = document.createElement("div");
-	tools.className = "tl-sandbox-tools";
-	const restore = document.createElement("button");
-	restore.type = "button";
-	restore.className = "tl-chip";
-	restore.textContent = "Revenir à l'exemple";
-	tools.append(restore);
-	const preview = document.createElement("div");
-	preview.className = "tl-preview";
-	root.replaceChildren(tools, editorBox, preview);
-
-	let mounted: Mounted | null = null;
+/** Appelle `action` quand le texte n'a plus changé depuis un moment. */
+function afterTyping(action: (text: string) => void) {
 	let timer = 0;
-	let version = 0;
-	const refresh = (text: string): void => {
-		saveDraft(text);
-		const current = (version += 1);
-		const raw = readMarkdownLevel(text, "bac-a-sable");
-		mounted?.destroy();
-		mounted = null;
-		mountLevel(preview, raw)
-			.then((game) => {
-				if (current === version) {
-					mounted = game;
-				} else {
-					game.destroy();
-				}
-			})
-			.catch((error: unknown) => {
-				console.error("Thealivery, bac à sable :", error);
-			});
-	};
+	return EditorView.updateListener.of(({ docChanged, state }) => {
+		if (docChanged) {
+			clearTimeout(timer);
+			timer = window.setTimeout(() => {
+				action(state.doc.toString());
+			}, TYPING_PAUSE);
+		}
+	});
+}
 
-	const view = new EditorView({
-		parent: editorBox,
+function createEditor(
+	parent: HTMLElement,
+	doc: string,
+	onChange: (text: string) => void,
+): EditorView {
+	return new EditorView({
+		parent,
 		state: EditorState.create({
-			doc: loadDraft(),
+			doc,
 			extensions: [
 				lineNumbers(),
 				history(),
@@ -97,27 +60,38 @@ function setup(root: HTMLElement): void {
 				syntaxHighlighting(classHighlighter),
 				EditorView.lineWrapping,
 				EditorView.contentAttributes.of({ "aria-label": "Niveau en Markdown" }),
-				EditorView.updateListener.of((update) => {
-					if (update.docChanged) {
-						clearTimeout(timer);
-						timer = window.setTimeout(() => {
-							refresh(update.state.doc.toString());
-						}, 500);
-					}
-				}),
+				afterTyping(onChange),
 			],
 		}),
 	});
-	restore.addEventListener("click", () => {
-		view.dispatch({
-			changes: { from: 0, to: view.state.doc.length, insert: EXAMPLE },
+}
+
+function setup(root: HTMLElement): void {
+	const text = loadDraft() ?? EXAMPLE;
+	const preview = new Preview();
+	const refresh = (source: string): void => {
+		saveDraft(source);
+		preview.show(source);
+	};
+	const editorBox = el("div", { class: "tl-sandbox-editor" });
+	const editor = createEditor(editorBox, text, refresh);
+	const restore = button("Revenir à l'exemple", "tl-chip", () => {
+		editor.dispatch({
+			changes: { from: 0, to: editor.state.doc.length, insert: EXAMPLE },
 		});
 	});
-	refresh(view.state.doc.toString());
+	const tools = el("div", { class: "tl-sandbox-tools" }, [restore]);
+	root.replaceChildren(tools, editorBox, preview.element);
+	refresh(text);
 }
 
 function setupAll(): void {
-	document.querySelectorAll<HTMLElement>(".thealivery-sandbox").forEach(setup);
+	document
+		.querySelectorAll<HTMLElement>(".thealivery-sandbox:not([data-ready])")
+		.forEach((root) => {
+			root.dataset.ready = "";
+			setup(root);
+		});
 }
 
 declare global {

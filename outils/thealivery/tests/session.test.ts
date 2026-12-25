@@ -62,7 +62,10 @@ describe("shuffleApart", () => {
 		const cards = level(1).cards;
 		for (let seed = 0; seed < 50; seed += 1) {
 			let x = seed;
-			const random = (): number => (x = (x * 9301 + 49297) % 233280) / 233280;
+			const random = (): number => {
+				x = (x * 9301 + 49297) % 233280;
+				return x / 233280;
+			};
 			const types = shuffleApart(cards, cards, random)
 				.map((c) => c.type)
 				.join();

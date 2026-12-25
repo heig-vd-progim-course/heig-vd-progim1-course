@@ -3,7 +3,7 @@
 // listes qui suivent la première sont les routines : leurs cartes sont mises
 // bout à bout, et chaque en-tête « routine nom » marque le début d'une routine.
 
-import type { RawLevel } from "../domaine/validation.ts";
+import type { RawLevel } from "../../domaine/validation.ts";
 
 export function readLevel(element: HTMLElement): RawLevel {
 	const children = [...element.children];

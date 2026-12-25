@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readMarkdownLevel } from "../src/adaptateurs/markdown-reader.ts";
+import { readMarkdownLevel } from "../src/adaptateurs/lecture/markdown-reader.ts";
 
 describe("readMarkdownLevel", () => {
 	it("lit un niveau écrit dans son bloc div.thealivery", () => {

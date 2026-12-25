@@ -53,26 +53,26 @@ export class Animator {
 
 	private async loop(stepping: boolean): Promise<PlayResult> {
 		while (!this.stopped) {
-			await this.showStreet();
-			const played = await this.playNext();
-			if (this.isStopped()) {
-				break;
-			}
-			const last = this.isLastStep();
-			await this.leaveStreet();
-			if (last) {
-				return "done";
-			}
-			if (stepping && played) {
-				return "paused";
+			const result = await this.advance(stepping);
+			if (result !== null) {
+				return result;
 			}
 		}
 		return "stopped";
 	}
 
-	/** Relu après chaque attente : `stop` a pu être appelé entre-temps. */
-	private isStopped(): boolean {
-		return this.stopped;
+	/** Joue une étape. Rend null s'il faut continuer. */
+	private async advance(stepping: boolean): Promise<PlayResult | null> {
+		await this.showStreet();
+		const played = await this.playNext();
+		if (this.stopped) {
+			return "stopped";
+		}
+		if (this.isLastStep()) {
+			return "done";
+		}
+		await this.leaveStreet();
+		return stepping && played ? "paused" : null;
 	}
 
 	private get steps(): readonly Step[] {

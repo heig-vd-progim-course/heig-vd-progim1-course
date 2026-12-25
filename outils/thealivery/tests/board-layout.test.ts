@@ -6,10 +6,15 @@ import {
 	MARGIN,
 	TILE,
 	cellCenter,
+} from "../src/adaptateurs/plateau/geometry.ts";
+import {
 	layoutStreet,
-	obstacleChooser,
 	widestCells,
-} from "../src/adaptateurs/board-layout.ts";
+} from "../src/adaptateurs/plateau/street-layout.ts";
+import {
+	obstacleChooser,
+	placeObjects,
+} from "../src/adaptateurs/plateau/street-objects.ts";
 
 describe("layoutStreet", () => {
 	it("donne à chaque case 3 x 3 tuiles, avec une case de marge", () => {
@@ -47,7 +52,6 @@ describe("layoutStreet", () => {
 				op.sprite === "hole",
 		);
 		expect(objects).toHaveLength(2);
-		expect(layout.obstacles.size).toBe(1);
 	});
 
 	it("remonte la maison de deux tuiles, avec sa dalle au centre de l'intersection", () => {
@@ -130,11 +134,13 @@ describe("layoutStreet", () => {
 
 	it("tire les obstacles comme le domaine les voit", () => {
 		const grid = "T> ~ ~\n~ . ~";
-		const layout = layoutStreet("s03", grid);
+		const { obstacles } = placeObjects("s03", gridRows(grid));
 		const choose = obstacleChooser("s03", grid);
-		for (const [key, kind] of layout.obstacles) {
-			const [row = 0, col = 0] = key.split(",").map(Number);
-			expect(choose({ row, col })).toBe(kind);
+		const drawn = layoutStreet("s03", grid).background.map((op) => op.sprite);
+		expect(obstacles).toHaveLength(4);
+		for (const { position, sprite } of obstacles) {
+			expect(choose(position)).toBe(sprite);
+			expect(drawn).toContain(sprite);
 		}
 		expect(choose({ row: 1, col: 1 })).toBe("pond");
 	});

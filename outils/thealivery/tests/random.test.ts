@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hash, seededRandom } from "../src/adaptateurs/random.ts";
+import { hash, seededRandom } from "../src/adaptateurs/plateau/random.ts";
 
 describe("seededRandom", () => {
 	it("donne les mêmes tirages que SeededRandom de generer.py", () => {

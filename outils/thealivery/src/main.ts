@@ -2,8 +2,8 @@
 // page (div.thealivery) et les démarre. Charge le bac à sable seulement sur
 // la page qui en contient un.
 
-import { readLevel } from "./adaptateurs/level-reader.ts";
-import { scriptUrl } from "./adaptateurs/assets.ts";
+import { readLevel } from "./adaptateurs/lecture/level-reader.ts";
+import { scriptUrl } from "./adaptateurs/navigateur/assets.ts";
 import { mountLevel } from "./adaptateurs/mount.ts";
 
 function setupLevels(): void {

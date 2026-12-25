@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readMarkdownLevel } from "../src/adaptateurs/markdown-reader.ts";
+import { readMarkdownLevel } from "../src/adaptateurs/lecture/markdown-reader.ts";
 import { validateLevel } from "../src/domaine/validation.ts";
 import { EXAMPLE } from "../src/sandbox-example.ts";
 

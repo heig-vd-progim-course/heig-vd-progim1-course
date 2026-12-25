@@ -2,7 +2,7 @@
 // absent ou refusé (navigation privée, cookies bloqués) : le jeu continue
 // alors sans mémoire, sans erreur.
 
-import type { ProgressStore } from "../application/ports.ts";
+import type { ProgressStore } from "../../application/ports.ts";
 
 const PREFIX = "thealivery:";
 

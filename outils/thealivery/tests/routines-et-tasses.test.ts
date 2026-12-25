@@ -427,7 +427,7 @@ describe("GameSession, les routines", () => {
 		const session = new GameSession(level, { random: () => 0.3 });
 		const program = ids(session);
 		expect(program.indexOf("demi-tour")).toBe(9);
-		expect(program.slice(10).sort()).toEqual(["@10", "@11"]);
+		expect(new Set(program.slice(10))).toEqual(new Set(["@10", "@11"]));
 		expect(session.sectionOf("@10")).toBe(1);
 		expect(session.sectionOf("@0")).toBe(0);
 	});
