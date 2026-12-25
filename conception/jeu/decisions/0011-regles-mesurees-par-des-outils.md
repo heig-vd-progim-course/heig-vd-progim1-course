@@ -32,9 +32,11 @@ Un outil par question, et `npm run check` échoue au premier écart.
   valeur de McCabe, car ESLint laisse passer jusqu'à 20.
 - **`eslint-disable` est sans effet** (`noInlineConfig`). Une règle se respecte,
   ou se discute dans `eslint.config.js`.
-- **Les écarts qui existaient** sont gelés dans `eslint-suppressions.json`. Un
-  écart de plus fait échouer la vérification ; un écart corrigé aussi, tant que
-  la liste n'est pas réduite (`npx eslint . --prune-suppressions`).
+- **Les 85 écarts qui existaient** ont été gelés dans un fichier qui ne pouvait
+  que diminuer, le temps du [refactor](../06-refactor.md). Il n'en reste aucun :
+  le fichier est supprimé, et rien n'est toléré.
+- **Les contrôles se lancent dans le devcontainer**, avec Node et le navigateur
+  des tests déjà installés.
 
 ## Options écartées
 

@@ -66,11 +66,11 @@ flowchart TB
 Trois couches, et une règle de dépendance : **une couche ne connaît que celles
 qui sont en dessous d'elle**. Le domaine ne connaît personne.
 
-| Couche      | Contient                                                     | Testée par                        |
-| :---------- | :----------------------------------------------------------- | :-------------------------------- |
-| Domaine     | Rue, cartes, programme, moteur, validation, trace            | Tests unitaires, sans DOM         |
-| Application | Session de jeu (états, essais, aide, étoiles), animateur     | Tests unitaires, faux adaptateurs |
-| Adaptateurs | Lecture du Markdown, canevas, DOM des cartes, stockage, sons | Tests d'intégration, navigateur   |
+| Couche      | Contient                                                                  | Testée par                        |
+| :---------- | :------------------------------------------------------------------------ | :-------------------------------- |
+| Domaine     | Rue, cartes, programme, tournée, moteur, validation, trace                | Tests unitaires, sans DOM         |
+| Application | Session de jeu (états, essais, aide, étoiles), animateur, messages, ports | Tests unitaires, faux adaptateurs |
+| Adaptateurs | Lecture du Markdown, canevas, DOM des cartes, stockage, sons              | Tests d'intégration, navigateur   |
 
 ## Le modèle du domaine
 
@@ -174,14 +174,15 @@ Quatre principes :
 
 ### Les patrons de conception, là où ils servent
 
-| Patron       | Où                                                  | Pourquoi                                                            |
-| :----------- | :-------------------------------------------------- | :------------------------------------------------------------------ |
-| Interpréteur | Le moteur, avec son compteur de programme           | Exécuter une liste de cartes comme une machine notionnelle          |
-| Commande     | Une carte = une instruction avec son effet          | Ajouter une carte en un seul endroit (US-33)                        |
-| État         | `GameSession`                                       | Interdire les actions impossibles (déplacer pendant l'animation)    |
-| Observateur  | La session émet des événements, les vues s'abonnent | Plusieurs vues, aucune ne connaît les autres                        |
-| Dépôt        | La progression derrière une interface               | `localStorage` aujourd'hui, autre chose demain, faux dans les tests |
-| Fabrique     | Du mot du Markdown (`avancer`) à la carte           | Un seul endroit qui connaît le vocabulaire des niveaux              |
+| Patron       | Où                                                           | Pourquoi                                                            |
+| :----------- | :----------------------------------------------------------- | :------------------------------------------------------------------ |
+| Interpréteur | `engine.ts`, avec son compteur de programme et sa pile       | Exécuter une liste de cartes comme une machine notionnelle          |
+| Commande     | `effects.ts` : une carte = une instruction avec son effet    | Ajouter une carte en un seul endroit (US-33)                        |
+| Agrégat      | `Round`, la tournée                                          | Un seul gardien des règles de déplacement, immuable                 |
+| État         | `GameSession`                                                | Interdire les actions impossibles (déplacer pendant l'animation)    |
+| Médiateur    | `GameController`                                             | Plusieurs vues, aucune ne connaît les autres                        |
+| Port         | `ports.ts` : progression et son                              | `localStorage` aujourd'hui, autre chose demain, faux dans les tests |
+| Fabrique     | `card-parser.ts` : du mot du Markdown (`avancer`) à la carte | Une carte lue est une carte valide                                  |
 
 On évite les patrons qui ne servent pas encore. Pas de moteur de jeu, pas
 d'injection de dépendances : des fonctions, des types, et des objets passés en
@@ -192,9 +193,11 @@ paramètres.
 C'est le test de l'architecture (US-33). Ajouter « répéter 3 fois », par
 exemple, demande de toucher :
 
-1. le type `CardType` et la fabrique (le mot du Markdown) ;
-2. l'effet de la carte dans le moteur, et ses tests ;
-3. son icône et sa phrase dans la vue des cartes.
+1. le type `CardType` et son mot, dans `cards.ts` ;
+2. son effet, dans la table de `effects.ts`, et ses tests ;
+3. son icône et sa phrase, dans la table de `card-looks.ts`.
+
+Le compilateur refuse le code tant qu'une de ces tables est incomplète.
 
 Rien d'autre : ni la session, ni l'animateur, ni le plateau.
 
@@ -337,32 +340,41 @@ outils/thealivery/
   tsconfig.json              TypeScript strict
   src/
     domaine/                 sans navigateur
+      cards.ts               types de cartes, vocabulaire des niveaux
+      card-parser.ts         fabrique : du mot à la carte
+      program.ts             sections : programme principal, routines, numéros
       street.ts              rue, cases, positions, directions
-      cards.ts               types de cartes, fabrique depuis le mot
+      street-parser.ts       lecture d'une grille
       level.ts               niveau validé, solution sans les pièges
-      program.ts             zones : programme principal, routines, numéros
-      engine.ts              moteur, compteur de programme, pile d'appels, trace
+      round.ts               la tournée composée par la personne (agrégat)
+      shuffle.ts             mélange qui évite la solution
+      trace.ts               ce que rend une exécution : des données
+      effects.ts             l'effet de chaque carte
+      engine.ts              compteur de programme, pile d'appels
       validation.ts          validation d'un niveau
+      jump-rules.ts          règles des sauts et des routines
     application/
-      session.ts             machine à états, essais, aide, étoiles
+      session.ts             une partie : états, essais, aide, étoiles
       animator.ts            rejoue une trace
-      messages.ts            raisons d'échec vers phrases et émotions de Théa
+      ports.ts               ce que le navigateur doit fournir
+      thea-messages.ts       ce que dit Théa
+      level-messages.ts      les erreurs d'un niveau, pour l'enseignant
+      moods.ts               les émotions de Théa
+      step-sounds.ts         le bruitage de chaque étape
+      french.ts              pluriels et énumérations
     adaptateurs/
-      level-reader.ts        HTML de Zensical vers RawLevel
-      markdown-reader.ts     source Markdown vers RawLevel (bac à sable)
-      random.ts              hasard reproductible, le même que generer.py
-      board-layout.ts        mise en page d'une rue : ordres de dessin
-      board-view.ts          canevas, atlas, animation de Théa
-      cards-view.ts          liste, glisser-déposer, clavier, flèches des sauts
-                             (indépendant de parsons.js, voir l'ADR 0010)
-      bubble-view.ts         bulle de Théa, émotion, région annoncée
-      progress-store.ts      localStorage, protégé
-      sound-player.ts        sons, désactivés par défaut
-      game-view.ts           relie les vues, la session et l'animateur
       mount.ts               valide un niveau, monte le jeu ou ses erreurs
+      jeu/                   mise en page, contrôleur, bulle, boutons, ardoise
+      cartes/                tournée : listes, glisser, clavier, flèches
+                             (indépendant de parsons.js, voir l'ADR 0010)
+      plateau/               décor d'une rue, canevas, Théa
+      lecture/               HTML de Zensical ou Markdown vers RawLevel
+      navigateur/            DOM, animations, images, sons, localStorage
+      bac-a-sable/           brouillon et aperçu
     main.ts                  trouve les niveaux de la page et les démarre
     sandbox.ts               bac à sable : CodeMirror et aperçu du jeu
-  tests/                     un fichier de test par module
+  tests/                     règles du jeu, sans navigateur
+  tests/ui/                  parties jouées dans un vrai navigateur
   atlas/construire-atlas.py  pack Ninja Adventure vers l'atlas, l'interface, les sons
   atlas/comparer-rendu.py    rendu du jeu comparé à niveaux/generer.py
   scripts/build.mjs          esbuild vers docs/javascripts/
@@ -384,16 +396,19 @@ Identifiants en anglais, commentaires en français, comme le reste du dépôt.
 | Lecture des niveaux | Vitest et un faux DOM    | Le HTML de Zensical vers `LevelSpec`, chaque message d'erreur                      |
 | Plateau             | Comparaison d'images     | Le rendu TypeScript identique à celui de `niveaux/generer.py`                      |
 | Niveaux du site     | `verifier-niveaux`       | Tous les niveaux publiés sont valides et ont une solution qui réussit              |
-| De bout en bout     | Chrome headless          | Un niveau joué au clavier et à la souris, comme pour les maquettes                 |
+| Interface           | Playwright               | Des parties jouées au clavier et à la souris, focus, routines, bac à sable         |
+| Les tests eux-mêmes | Stryker                  | Une erreur glissée dans le domaine fait échouer un test                            |
 
 Le domaine vise une couverture complète : c'est la partie qui doit survivre à
 toutes les reprises du code.
 
 ## Qualité et livraison
 
-- **TypeScript strict**, **ESLint**, **Prettier** (déjà dans le dépôt).
-- `npm run check` enchaîne : types, lint, tests, vérification des niveaux, poids
-  du fichier construit (100 Ko compressés au plus).
+- `npm run check` enchaîne tous les contrôles : types, règles de code, couches,
+  code mort, duplication, format, tests, interface. Il échoue au premier écart
+  ([ADR 0011](decisions/0011-regles-mesurees-par-des-outils.md)).
+- Les outils sont installés dans le **devcontainer** : tout le monde a les mêmes
+  versions de Node et du navigateur.
 - Le fichier construit est **versionné** : le workflow GitHub n'a pas besoin de
   Node pour publier le site. Une vérification dans le workflow peut s'ajouter
   plus tard, pour refuser une pull request dont le fichier construit n'est pas à
@@ -431,20 +446,20 @@ La proposition de [04-conception-du-jeu.md](04-conception-du-jeu.md), section «
 Fonctions et variables avec les sauts », est codée ainsi :
 
 - **Une seule liste** : la tournée reste une liste plate. Une carte d'en-tête,
-  `routine nom`, ouvre chaque routine ; `program.ts` découpe la liste en zones.
-  Le moteur, la session et les vues partagent ce découpage, ce qui évite un
-  second modèle de programme.
+  `routine nom`, ouvre chaque routine ; `program.ts` découpe la liste en
+  sections. Le moteur, la session et les vues partagent ce découpage, ce qui
+  évite un second modèle de programme.
 - **Une pile d'appels** plutôt qu'une seule adresse de retour : c'est plus
   simple à coder qu'une règle de validation de plus, et une routine peut en
   appeler une autre. Une récursion sans fin s'arrête aux 100 cartes, comme une
   boucle infinie.
 - **La fin d'une routine est une étape** de la trace (`return`), jouée sur son
   en-tête : en _Pas à pas_, on voit l'exécution revenir après l'appel.
-- **Les numéros** continuent d'une zone à l'autre, comme des adresses ; les
+- **Les numéros** continuent d'une section à l'autre, comme des adresses ; les
   en-têtes n'en ont pas.
-- **La session** garde chaque carte dans sa zone, y compris quand elle revient
-  de la zone « Mise de côté ». L'aide verrouille les cartes de la solution dans
-  l'ordre, chacune en tête de sa zone.
+- **La tournée** garde chaque carte dans sa section, y compris quand elle
+  revient de la zone « Mise de côté ». L'aide verrouille les cartes de la
+  solution dans l'ordre, chacune en tête de sa section.
 - **Les tasses** sont une valeur de l'état de Théa (`cups`), et la commande de
   chaque maison une grille à part (`orders`), lue depuis `M1` à `M9`. Une maison
   `M` ne commande rien : les niveaux sans tasses ne changent pas.

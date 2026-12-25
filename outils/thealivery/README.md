@@ -14,12 +14,24 @@ besoin de Node.
 
 ## Travailler sur le jeu
 
-Il faut Node 20.19 ou plus récent.
+Tout est installé dans le devcontainer du cours : Node, les outils et le
+navigateur des tests d'interface.
 
 ```sh
-npm ci                 # installe les versions figées
+cd outils/thealivery
 npm run check          # tous les contrôles : types, règles, couches, tests, interface
 npm run build          # reconstruit les deux fichiers de docs/javascripts/
+```
+
+Sans le devcontainer, il faut Node 22.12 ou plus récent, `npm ci`, puis
+`npx playwright install chromium`, ou `UI_CHANNEL=chrome` pour prendre le Chrome
+de la machine.
+
+Deux outils se lancent à la main :
+
+```sh
+npm run mutation             # les tests voient-ils les erreurs ? Une minute
+npm run diagrams -- <nom>    # dessine le code dans conception/jeu/diagrammes/<nom>/
 ```
 
 Après toute modification de `src/`, relancer `npm run build` et versionner les
