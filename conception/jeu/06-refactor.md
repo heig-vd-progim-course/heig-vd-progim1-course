@@ -67,7 +67,7 @@ Diagrammes d'après : [modules](diagrammes/apres/modules.svg),
 | Plus long fichier de `src/`, hors exemple              | 595 lignes | 234 lignes |
 | Erreurs glissées dans le domaine et vues par les tests |       87 % |       96 % |
 | Tests sans navigateur                                  |        221 |        266 |
-| Tests d'interface                                      |          0 |         33 |
+| Tests d'interface                                      |          0 |         36 |
 
 ### Prévu et obtenu
 
@@ -128,6 +128,10 @@ encore :
 - La carte fautive n'était pas visible : sa teinte était cachée sous le cadre.
 - `npm run check` ne vérifiait ni les niveaux du site, ni que le fichier
   construit était à jour, alors que l'architecture l'annonçait.
+
+La troisième et dernière n'a plus trouvé qu'un défaut courant, introduit par ces
+corrections : au clavier, une carte montée se cachait sous l'en-tête du site.
+Elle a aussi montré qu'un clic droit ou un second doigt prenait une carte.
 
 <!-- URLs -->
 

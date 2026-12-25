@@ -77,7 +77,10 @@ export class CardDrag {
 		this.host = host;
 		const { element } = host;
 		element.addEventListener("pointerdown", (event) => {
-			this.take(event);
+			// Un seul geste à la fois : ni second doigt, ni clic droit
+			if (this.drag === null && event.button === 0) {
+				this.take(event);
+			}
 		});
 		element.addEventListener("pointermove", (event) => {
 			this.follow(pointOf(event));
