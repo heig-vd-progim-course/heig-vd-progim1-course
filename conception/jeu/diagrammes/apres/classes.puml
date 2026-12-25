@@ -48,15 +48,13 @@ class CardDrag {
 }
 package "adaptateurs/cartes/card-keys" {
 class "adaptateurs/cartes/card-keys.ts" as adaptateurs_cartes_card_keys_ts << (M,#f2c14e) module >> {
-+moveForKey(key: string, situation: Situation): Move | null
++moveForKey(key: string, position: CardPosition): Move | null
 }
-interface Situation {
-    +street: Street
-    +thea: TheaState
-    +cells: Cells
-    +pc: number
-    +card: Instruction
-    +target: number | undefined
+interface CardPosition {
+    +index: number | null
+    +programSize: number
+    +asideSize: number
+    +hasAside: boolean
 }
 interface Move {
     +place: Place
@@ -179,7 +177,7 @@ class CardsView implements DragHost {
     -renderCard(card: CardSpec, index: number | null, numbers: readonly (number | null)[]): HTMLElement
     -drawArrows(): void
     -pressKey(event: KeyboardEvent): void
-    -situationOf(id: string): Situation
+    -positionOf(id: string): CardPosition
 }
 }
 package "adaptateurs/cartes/jump-arrows" {
@@ -784,10 +782,12 @@ interface Frame {
     +returnTo: number
 }
 interface Situation {
-    +index: number | null
-    +programSize: number
-    +asideSize: number
-    +hasAside: boolean
+    +street: Street
+    +thea: TheaState
+    +cells: Cells
+    +pc: number
+    +card: Instruction
+    +target: number | undefined
 }
 interface Effect {
     +event: StepEvent
@@ -1055,7 +1055,7 @@ CardsView --> "1" Highlights
 CardsView --> "1" Point
 CardsView --> "1" DropSpot
 CardsView --> "1" CardSpec
-CardsView --> "1" Situation
+CardsView --> "1" CardPosition
 SpriteSheet --> "1" Atlas
 SpriteSheet --> "1" Placement
 CellMarks --> "1" SpriteSheet

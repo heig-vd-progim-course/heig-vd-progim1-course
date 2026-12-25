@@ -3,7 +3,7 @@
 import type { Place } from "../../domaine/round.ts";
 
 /** Où se trouve la carte qui a le focus. */
-export interface Situation {
+export interface CardPosition {
 	/** Sa position dans la tournée, ou null si elle est mise de côté. */
 	readonly index: number | null;
 	/** Le nombre de cartes de la tournée, et de la mise de côté. */
@@ -19,8 +19,8 @@ interface Move {
 }
 
 /** Le déplacement que demande une touche, ou null si elle ne sert à rien ici. */
-export function moveForKey(key: string, situation: Situation): Move | null {
-	const { index, programSize, asideSize, hasAside } = situation;
+export function moveForKey(key: string, position: CardPosition): Move | null {
+	const { index, programSize, asideSize, hasAside } = position;
 	if (index === null) {
 		return key === "Enter" ? { place: "program", index: programSize } : null;
 	}

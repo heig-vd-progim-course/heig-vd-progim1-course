@@ -46,10 +46,12 @@ interface Frame {
     +returnTo: number
 }
 interface Situation {
-    +index: number | null
-    +programSize: number
-    +asideSize: number
-    +hasAside: boolean
+    +street: Street
+    +thea: TheaState
+    +cells: Cells
+    +pc: number
+    +card: Instruction
+    +target: number | undefined
 }
 interface Effect {
     +event: StepEvent

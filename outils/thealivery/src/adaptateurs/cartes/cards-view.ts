@@ -8,7 +8,7 @@ import type { CardSpec } from "../../domaine/cards.ts";
 import { cardCount, cardNumbers } from "../../domaine/program.ts";
 import type { Place } from "../../domaine/round.ts";
 import { CardDrag, type DragHost } from "./card-drag.ts";
-import { moveForKey, type Situation } from "./card-keys.ts";
+import { moveForKey, type CardPosition } from "./card-keys.ts";
 import type { DropSpot, Point } from "./card-list.ts";
 import { jumpColors, targetLabel } from "./card-looks.ts";
 import { cardNode } from "./card-node.ts";
@@ -174,14 +174,14 @@ export class CardsView implements DragHost {
 		if (id === undefined || this.disabled) {
 			return;
 		}
-		const move = moveForKey(event.key, this.situationOf(id));
+		const move = moveForKey(event.key, this.positionOf(id));
 		if (move !== null) {
 			event.preventDefault();
 			this.move(id, move.place, move.index);
 		}
 	}
 
-	private situationOf(id: string): Situation {
+	private positionOf(id: string): CardPosition {
 		const { program, aside } = this.session;
 		const index = program.findIndex((card) => card.id === id);
 		return {
