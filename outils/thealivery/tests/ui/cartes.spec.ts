@@ -98,3 +98,28 @@ test("les cartes ne bougent pas pendant l'exécution", async ({
 	await game.card("c").press("ArrowUp");
 	expect(await game.order()).toEqual(["a", "b", "c", "p"]);
 });
+
+test("une carte déplacée au clavier reste à l'écran", async ({
+	page,
+	open,
+}) => {
+	await page.setViewportSize({ width: 900, height: 420 });
+	await open([
+		{
+			id: "longue",
+			grids: ["T> . . . . . . M"],
+			cards: [
+				...Array.from({ length: 7 }, (_, k) => `avancer {#c${String(k)}}`),
+				"livrer {#fin}",
+			],
+		},
+	]);
+	const game = new Game(page);
+	const [first = ""] = await game.order();
+	await game.card(first).focus();
+	for (let k = 0; k < 7; k += 1) {
+		await page.keyboard.press("ArrowDown");
+		await expect(game.card(first)).toBeInViewport({ ratio: 0.99 });
+	}
+	expect((await game.order()).at(-1)).toBe(first);
+});

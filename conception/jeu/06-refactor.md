@@ -65,9 +65,9 @@ Diagrammes d'après : [modules](diagrammes/apres/modules.svg),
 | Écarts aux règles                                      |         85 |          0 |
 | Blocs dupliqués                                        |          2 |          0 |
 | Plus long fichier de `src/`, hors exemple              | 595 lignes | 234 lignes |
-| Erreurs glissées dans le domaine et vues par les tests |       87 % |       97 % |
+| Erreurs glissées dans le domaine et vues par les tests |       87 % |       96 % |
 | Tests sans navigateur                                  |        221 |        266 |
-| Tests d'interface                                      |          0 |         31 |
+| Tests d'interface                                      |          0 |         32 |
 
 ### Prévu et obtenu
 

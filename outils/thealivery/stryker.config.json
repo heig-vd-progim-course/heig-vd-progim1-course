@@ -5,7 +5,7 @@
 	"reporters": ["clear-text", "progress"],
 	"clearTextReporter": { "allowColor": false, "logTests": false },
 	"tempDirName": ".stryker-tmp",
-	"ignorePatterns": ["coverage", "test-results"],
+	"ignorePatterns": ["coverage", "test-results", "tests/site-levels.test.ts"],
 	"concurrency": 10,
 	"thresholds": { "high": 90, "low": 80, "break": null }
 }

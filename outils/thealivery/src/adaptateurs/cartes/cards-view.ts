@@ -105,8 +105,10 @@ export class CardsView implements DragHost {
 	move(id: string, place: Place, index: number): void {
 		if (this.session.move(id, place, index)) {
 			this.onChange();
-			// Les cartes ont été redessinées : le focus revient sur celle-ci
-			this.find(id)?.focus();
+			const card = this.find(id);
+			card?.focus({ preventScroll: true });
+			// La carte a pu sortir de l'écran en se déplaçant
+			card?.scrollIntoView({ block: "nearest" });
 		}
 	}
 
