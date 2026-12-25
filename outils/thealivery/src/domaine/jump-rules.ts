@@ -12,7 +12,7 @@ export type JumpError =
 	| { readonly code: "ROUTINE_TRAP"; readonly name: string }
 	| { readonly code: "CALL_NOT_ROUTINE"; readonly label: string }
 	| { readonly code: "JUMP_TO_ROUTINE"; readonly label: string }
-	| { readonly code: "JUMP_OTHER_ZONE"; readonly label: string };
+	| { readonly code: "JUMP_OTHER_SECTION"; readonly label: string };
 
 type Cards = readonly CardSpec[];
 
@@ -64,7 +64,7 @@ function checkTargets(cards: Cards): JumpError[] {
 			return "JUMP_TO_ROUTINE";
 		}
 		const same = sections.get(card.id) === sections.get(target.id);
-		return same ? null : "JUMP_OTHER_ZONE";
+		return same ? null : "JUMP_OTHER_SECTION";
 	};
 	return cards.flatMap((card) => {
 		const target = cards.find(({ id }) => id === card.target);

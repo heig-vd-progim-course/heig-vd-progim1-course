@@ -23,6 +23,7 @@ import { classHighlighter } from "@lezer/highlight";
 import { loadDraft, saveDraft } from "./adaptateurs/bac-a-sable/draft.ts";
 import { Preview } from "./adaptateurs/bac-a-sable/preview.ts";
 import { button, el } from "./adaptateurs/navigateur/dom.ts";
+import { Residents, type Mounted } from "./adaptateurs/residents.ts";
 import { EXAMPLE } from "./sandbox-example.ts";
 
 /** Le temps sans frappe avant de rejouer le niveau, en millisecondes. */
@@ -66,12 +67,15 @@ function createEditor(
 	});
 }
 
-function setup(root: HTMLElement): void {
+function setup(root: HTMLElement): Mounted {
 	const text = loadDraft() ?? EXAMPLE;
 	const preview = new Preview();
 	const refresh = (source: string): void => {
 		saveDraft(source);
-		preview.show(source);
+		// La page a pu être quittée depuis la dernière frappe
+		if (root.isConnected) {
+			preview.show(source);
+		}
 	};
 	const editorBox = el("div", { class: "tl-sandbox-editor" });
 	const editor = createEditor(editorBox, text, refresh);
@@ -83,15 +87,18 @@ function setup(root: HTMLElement): void {
 	const tools = el("div", { class: "tl-sandbox-tools" }, [restore]);
 	root.replaceChildren(tools, editorBox, preview.element);
 	refresh(text);
+	return {
+		destroy: () => {
+			editor.destroy();
+			preview.destroy();
+		},
+	};
 }
 
+const sandboxes = new Residents();
+
 function setupAll(): void {
-	document
-		.querySelectorAll<HTMLElement>(".thealivery-sandbox:not([data-ready])")
-		.forEach((root) => {
-			root.dataset.ready = "";
-			setup(root);
-		});
+	sandboxes.settle(".thealivery-sandbox", setup);
 }
 
 declare global {

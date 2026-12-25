@@ -2,8 +2,10 @@
 // les feuilles et les marques des maisons. Le dessin se fait à la taille du
 // pack, agrandi d'un facteur entier : le pixel art reste net.
 
+import { describeStreet } from "../../application/street-description.ts";
 import type { Cells, Street } from "../../domaine/street.ts";
 import { el } from "../navigateur/dom.ts";
+import { reducedMotion } from "../navigateur/motion.ts";
 import { CellMarks } from "./cell-marks.ts";
 import type { SpriteSheet } from "./sprite-sheet.ts";
 import type { StreetLayout } from "./street-layout.ts";
@@ -32,14 +34,6 @@ function paint(
 		});
 	}
 	return canvas;
-}
-
-function describe({ rows, cols, start }: Street, index: number): string {
-	const { row, col } = start.position;
-	return (
-		`Rue ${String(index + 1)} : grille de ${String(rows)} sur ${String(cols)}, ` +
-		`Théa ligne ${String(row + 1)}, colonne ${String(col + 1)}.`
-	);
 }
 
 export class BoardView {
@@ -88,7 +82,7 @@ export class BoardView {
 		this.index = index;
 		this.cells = street.cells;
 		this.thea.place(street.start);
-		this.canvas.setAttribute("aria-label", describe(street, index));
+		this.canvas.setAttribute("aria-label", describeStreet(street, index));
 		this.draw();
 	}
 
@@ -122,7 +116,8 @@ export class BoardView {
 			return;
 		}
 		this.drawBackground(ctx, scene.background);
-		const { tick, cells } = this;
+		const { cells } = this;
+		const tick = reducedMotion() ? 0 : this.tick;
 		const bob = Math.round(Math.sin(tick / 9) * 1.5);
 		this.marks.draw(ctx, { street: scene.street, cells }, bob);
 		this.thea.draw(ctx, { tick, bob });
@@ -140,12 +135,13 @@ export class BoardView {
 
 	/** Donne au plateau la taille de la rue. */
 	private fit({ width, height }: HTMLCanvasElement): void {
-		if (this.canvas.width === width * SCALE) {
+		const { canvas } = this;
+		if (canvas.width === width * SCALE && canvas.height === height * SCALE) {
 			return;
 		}
-		this.canvas.width = width * SCALE;
-		this.canvas.height = height * SCALE;
-		this.canvas.style.aspectRatio = `${String(width)} / ${String(height)}`;
-		this.canvas.style.setProperty("--tl-map-width", `${String(width * 2)}px`);
+		canvas.width = width * SCALE;
+		canvas.height = height * SCALE;
+		canvas.style.aspectRatio = `${String(width)} / ${String(height)}`;
+		canvas.style.setProperty("--tl-map-width", `${String(width * 2)}px`);
 	}
 }

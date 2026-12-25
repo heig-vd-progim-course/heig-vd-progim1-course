@@ -68,7 +68,7 @@ const DESCRIPTIONS: {
 		`appeler -> ${label} doit viser une routine.`,
 	JUMP_TO_ROUTINE: ({ label }) =>
 		`un saut ne peut pas viser la routine ${label} : utilisez appeler -> ${label}.`,
-	JUMP_OTHER_ZONE: ({ label }) =>
+	JUMP_OTHER_SECTION: ({ label }) =>
 		`le saut vers {#${label}} sort de sa liste : un saut reste dans le programme principal, ou dans sa routine.`,
 	DUPLICATE_LABEL: ({ label }) =>
 		`l'étiquette {#${label}} est utilisée deux fois.`,

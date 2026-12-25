@@ -197,3 +197,18 @@ describe("validateLevel, la dernière routine", () => {
 		});
 	});
 });
+
+describe("validateLevel, une faute à la fois", () => {
+	it("n'accuse pas le saut quand la carte visée est mal écrite", () => {
+		const result = validateLevel({
+			id: "faute",
+			instruction: "",
+			grids: ["T> M"],
+			cards: ["avancr {#debut}", "aller -> debut"],
+		});
+		expect(result).toEqual({
+			ok: false,
+			errors: [{ code: "UNKNOWN_CARD", word: "avancr", card: 0 }],
+		});
+	});
+});

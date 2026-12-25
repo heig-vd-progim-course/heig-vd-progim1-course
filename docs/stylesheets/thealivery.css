@@ -317,6 +317,12 @@ svg.tl-arrows {
 	box-shadow: inset 0 0 0 999px rgb(220 70 50 / 0.22);
 }
 
+/* L'en-tête d'une routine n'a pas de cadre à colorer : un contour */
+.tl-card.tl-header.tl-current {
+	outline: 3px solid var(--tl-accent);
+	outline-offset: -6px;
+}
+
 .tl-card:focus-visible {
 	outline: 3px solid var(--tl-accent);
 	outline-offset: 2px;
@@ -417,15 +423,16 @@ svg.tl-arrows {
 	cursor: pointer;
 }
 
-.tl-btn:hover:not(:disabled) {
+.tl-btn:hover:not([aria-disabled="true"]) {
 	border-image-source: url("../vendor/thealivery/ui/button-hover.png");
 }
 
-.tl-btn:active:not(:disabled) {
+.tl-btn:active:not([aria-disabled="true"]) {
 	border-image-source: url("../vendor/thealivery/ui/button-pressed.png");
 }
 
-.tl-btn:disabled {
+.tl-btn[aria-disabled="true"],
+.tl-street[aria-disabled="true"] {
 	opacity: 0.45;
 	cursor: not-allowed;
 }
@@ -462,6 +469,12 @@ svg.tl-arrows {
 .md-typeset .tl-hint {
 	margin: 0;
 	color: var(--tl-muted);
+}
+
+/* Vide, il reste lisible par un lecteur d'écran, sans prendre de place */
+.md-typeset .tl-hint:empty,
+.tl-hint:empty {
+	position: absolute;
 }
 
 /* Niveau invalide : le message remplace le jeu */

@@ -177,7 +177,7 @@ Quatre principes :
 | Patron       | Où                                                           | Pourquoi                                                            |
 | :----------- | :----------------------------------------------------------- | :------------------------------------------------------------------ |
 | Interpréteur | `engine.ts`, avec son compteur de programme et sa pile       | Exécuter une liste de cartes comme une machine notionnelle          |
-| Commande     | `effects.ts` : une carte = une instruction avec son effet    | Ajouter une carte en un seul endroit (US-33)                        |
+| Commande     | `effects.ts` : une carte = une instruction avec son effet    | Ajouter l'effet d'une carte sans toucher au moteur                  |
 | Agrégat      | `Round`, la tournée                                          | Un seul gardien des règles de déplacement, immuable                 |
 | État         | `GameSession`                                                | Interdire les actions impossibles (déplacer pendant l'animation)    |
 | Médiateur    | `GameController`                                             | Plusieurs vues, aucune ne connaît les autres                        |
@@ -190,16 +190,25 @@ paramètres.
 
 ### Ajouter une carte
 
-C'est le test de l'architecture (US-33). Ajouter « répéter 3 fois », par
-exemple, demande de toucher :
+C'est le test de l'architecture (US-33). Trois tables doivent recevoir la
+nouvelle carte :
 
 1. le type `CardType` et son mot, dans `cards.ts` ;
 2. son effet, dans la table de `effects.ts`, et ses tests ;
 3. son icône et sa phrase, dans la table de `card-looks.ts`.
 
-Le compilateur refuse le code tant qu'une de ces tables est incomplète.
+Le compilateur refuse le code tant qu'une de ces tables est incomplète. Ni la
+session, ni l'animateur, ni le plateau ne changent.
 
-Rien d'autre : ni la session, ni l'animateur, ni le plateau.
+Le reste dépend de la carte, et **le compilateur ne le rappelle pas** :
+
+- ce que dit Théa, le bruitage et l'émotion de l'étape, dans `thea-messages.ts`,
+  `step-sounds.ts` et `moods.ts`. Sans ligne dans ces tables, l'étape est muette
+  ;
+- un nouvel événement, dans `trace.ts` ;
+- une nouvelle règle d'écriture, dans `card-parser.ts` ou `jump-rules.ts` ;
+- un nouvel état, dans `engine.ts`. « Répéter 3 fois », par exemple, a besoin
+  d'un compteur par boucle en cours : il irait à côté de la pile d'appels.
 
 ## Le cycle de vie d'un niveau
 

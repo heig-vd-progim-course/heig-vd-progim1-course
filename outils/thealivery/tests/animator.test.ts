@@ -110,4 +110,18 @@ describe("Animator", () => {
 		expect(await animator.play()).toBe("paused");
 		expect(await first).toBe("done");
 	});
+
+	it("arrêté pendant l'arrivée dans une rue, ne joue plus rien", async () => {
+		const spec = level(0);
+		const view = recorder();
+		const animator = new Animator(runLevel(spec, solutionOf(spec)), {
+			...view,
+			showStreet: () => {
+				animator.stop();
+				return Promise.resolve();
+			},
+		});
+		expect(await animator.play()).toBe("stopped");
+		expect(view.log).toEqual([]);
+	});
 });

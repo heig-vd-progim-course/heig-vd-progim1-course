@@ -43,6 +43,14 @@ export function button(
 	return node;
 }
 
+/**
+ * Un bouton qui attend. Il garde le focus, que `disabled` ferait perdre à une
+ * personne au clavier : c'est l'action qui doit refuser de se faire.
+ */
+export function setWaiting(node: HTMLButtonElement, waiting: boolean): void {
+	node.setAttribute("aria-disabled", String(waiting));
+}
+
 /** Joue l'animation CSS d'une classe, même si elle vient de se terminer. */
 export function replay(node: HTMLElement, className: string): void {
 	node.classList.remove(className);

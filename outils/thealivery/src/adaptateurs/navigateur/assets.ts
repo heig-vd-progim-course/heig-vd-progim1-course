@@ -24,20 +24,31 @@ export interface Atlas {
 	>;
 }
 
+async function fetchAtlas(): Promise<Atlas> {
+	const image = new Image();
+	image.src = vendorUrl("atlas.png");
+	const [response] = await Promise.all([
+		fetch(vendorUrl("atlas.json")),
+		image.decode(),
+	]);
+	if (!response.ok) {
+		throw new Error(`atlas.json : réponse ${String(response.status)}`);
+	}
+	const data = (await response.json()) as {
+		sprites: Record<string, [number, number, number, number]>;
+	};
+	return { image, sprites: new Map(Object.entries(data.sprites)) };
+}
+
 let atlas: Promise<Atlas> | null = null;
 
-export function loadAtlas(): Promise<Atlas> {
-	atlas ??= (async () => {
-		const image = new Image();
-		image.src = vendorUrl("atlas.png");
-		const [response] = await Promise.all([
-			fetch(vendorUrl("atlas.json")),
-			image.decode(),
-		]);
-		const data = (await response.json()) as {
-			sprites: Record<string, [number, number, number, number]>;
-		};
-		return { image, sprites: new Map(Object.entries(data.sprites)) };
-	})();
-	return atlas;
+export async function loadAtlas(): Promise<Atlas> {
+	atlas ??= fetchAtlas();
+	try {
+		return await atlas;
+	} catch (error) {
+		// Un échec n'est pas gardé : le niveau suivant réessaie
+		atlas = null;
+		throw error;
+	}
 }

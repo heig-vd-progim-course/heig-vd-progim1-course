@@ -40,15 +40,15 @@ export class CardsView implements DragHost {
 	private readonly arrows: JumpArrows | null;
 	private readonly colors: ReadonlyMap<string, string>;
 	private readonly drag: CardDrag;
-	private readonly onMove: () => void;
+	private readonly onChange: () => void;
 	private readonly resize: ResizeObserver;
 	private disabled = false;
 	private highlights = NO_HIGHLIGHT;
 
-	/** `onMove` est appelé avant chaque déplacement demandé. */
-	constructor(session: GameSession, onMove: () => void) {
+	/** `onChange` est appelé quand la personne a modifié la tournée. */
+	constructor(session: GameSession, onChange: () => void) {
 		this.session = session;
-		this.onMove = onMove;
+		this.onChange = onChange;
 		this.zones = new CardZones(session.level.cards);
 		this.colors = jumpColors(session.level.cards);
 		this.arrows = this.createArrows();
@@ -91,7 +91,7 @@ export class CardsView implements DragHost {
 	}
 
 	canMove(id: string): boolean {
-		return !this.disabled && !this.session.isLocked(id);
+		return !this.disabled && !this.session.isFixed(id);
 	}
 
 	find(id: string): HTMLElement | null {
@@ -103,12 +103,11 @@ export class CardsView implements DragHost {
 	}
 
 	move(id: string, place: Place, index: number): void {
-		// Une tournée modifiée annule l'exécution en cours, même en pause
-		this.onMove();
-		this.session.move(id, place, index);
-		this.clearHighlights();
-		// Les cartes ont été redessinées : le focus revient sur celle-ci
-		this.find(id)?.focus();
+		if (this.session.move(id, place, index)) {
+			this.onChange();
+			// Les cartes ont été redessinées : le focus revient sur celle-ci
+			this.find(id)?.focus();
+		}
 	}
 
 	render(): void {
@@ -151,7 +150,7 @@ export class CardsView implements DragHost {
 			number: index === null ? null : (numbers[index] ?? null),
 			target: targetLabel(card, this.session.program),
 			color: this.colors.get(card.id) ?? null,
-			locked: this.session.isLocked(card.id),
+			locked: this.session.isFixed(card.id),
 			current: index !== null && index === current,
 			failed: index !== null && index === failed,
 		});
@@ -168,14 +167,9 @@ export class CardsView implements DragHost {
 		if (id === undefined || this.disabled) {
 			return;
 		}
-		const situation = this.situationOf(id);
-		const move = moveForKey(event.key, situation);
-		if (move === null) {
-			return;
-		}
-		event.preventDefault();
-		// Déjà en haut de la tournée : l'exécution en pause continue
-		if (move.place === "aside" || move.index !== situation.index) {
+		const move = moveForKey(event.key, this.situationOf(id));
+		if (move !== null) {
+			event.preventDefault();
 			this.move(id, move.place, move.index);
 		}
 	}

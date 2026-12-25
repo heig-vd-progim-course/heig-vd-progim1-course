@@ -60,6 +60,9 @@ class ProgramShape {
 	}
 }
 
+const clamp = (n: number, [first, last]: readonly [number, number]): number =>
+	Math.max(first, Math.min(n, last));
+
 interface Contents {
 	readonly program: Program;
 	readonly aside: Cards;
@@ -104,8 +107,8 @@ export class Round implements Contents {
 
 	/**
 	 * Pose une carte à un endroit, à une position dans la liste affichée. La
-	 * position est ramenée dans la section de la carte. Rend null si la carte
-	 * ne peut pas bouger.
+	 * position est ramenée dans la section de la carte. Rend null si rien ne
+	 * change : la carte ne peut pas bouger, ou elle est déjà là.
 	 */
 	move(id: string, place: Place, index: number): Round | null {
 		const from = this.find(id);
@@ -113,17 +116,13 @@ export class Round implements Contents {
 			return null;
 		}
 		const lists = { program: [...this.program], aside: [...this.aside] };
-		const [card] = lists[from.place].splice(from.index, 1);
+		const card = lists[from.place].splice(from.index, 1);
 		// La carte retirée fait remonter celles qui la suivaient
-		const wanted =
-			from.place === place && index > from.index ? index - 1 : index;
-		const [first, last] =
-			place === "aside"
-				? [0, lists.aside.length]
-				: this.room(lists.program, id);
-		const to = Math.max(first, Math.min(wanted, last));
-		lists[place].splice(to, 0, ...(card === undefined ? [] : [card]));
-		return this.with(lists);
+		const same = from.place === place;
+		const wanted = same && index > from.index ? index - 1 : index;
+		const to = clamp(wanted, this.room(lists, place, id));
+		lists[place].splice(to, 0, ...card);
+		return same && to === from.index ? null : this.with(lists);
 	}
 
 	/** Mélange les cartes libres de chaque section, cartes de côté comprises. */
@@ -186,7 +185,14 @@ export class Round implements Contents {
 	}
 
 	/** La première et la dernière position où une carte peut être posée. */
-	private room(program: Program, id: string): readonly [number, number] {
+	private room(
+		{ program, aside }: Pick<Contents, Place>,
+		place: Place,
+		id: string,
+	): readonly [number, number] {
+		if (place === "aside") {
+			return [0, aside.length];
+		}
 		const section = this.sectionOf(id);
 		const { start, end } = sectionsOf(program)[section] ?? {
 			start: 0,

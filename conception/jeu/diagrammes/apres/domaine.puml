@@ -79,7 +79,7 @@ class Execution {
     -execute(card: Instruction): Outcome | null
     -positionOf(card: CardSpec): number | undefined
     -goOn(next: number, call?: Frame | undefined): null
-    -leaveSection(): Outcome | null
+    -leaveRoutine(): null
     -record(step: Omit<Step, "thea" | "cells">): void
     -judge(): Outcome
 }
@@ -148,7 +148,7 @@ class Round implements Contents {
     -find(id: string): { place: Place; index: number; } | null
     -free(cards: Cards): CardSpec[]
     -lockedIn(program: Program, section: number): CardSpec[]
-    -room(program: Program, id: string): readonly [number, number]
+    -room(__0: Pick<Contents, Place>, place: Place, id: string): readonly [number, number]
     +{static} deal(level: LevelSpec, random: Draw): Round
 }
 }

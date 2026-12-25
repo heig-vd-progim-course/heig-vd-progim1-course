@@ -297,7 +297,7 @@ describe("validateLevel, les routines", () => {
 		[
 			"un saut qui sort de sa zone",
 			["avancer {#x}", "routine a", "aller -> x"],
-			{ code: "JUMP_OTHER_ZONE", label: "x" },
+			{ code: "JUMP_OTHER_SECTION", label: "x" },
 		],
 	])("refuse %s", (_name, cards, error) => {
 		expect(errors({ ...DEMI_TOUR, cards })).toContainEqual(error);
@@ -338,6 +338,25 @@ describe("les messages des routines et des tasses", () => {
 		);
 		expect(trace.steps[6] && stepSays(trace.steps[6], level.cards)).toBe(
 			"Fin de la routine demi-tour : je reprends à la carte 5.",
+		);
+	});
+
+	it("ne dit pas que la tournée est finie au retour dans une routine", () => {
+		const cards = program(
+			"appeler -> a",
+			"livrer",
+			"routine a",
+			"appeler -> b",
+			"routine b",
+			"avancer",
+		);
+		const { steps } = run(street("T> M"), cards);
+		const [inner, outer] = steps.filter(({ event }) => event === "return");
+		expect(inner && stepSays(inner, cards)).toBe(
+			"Fin de la routine b : la routine a est finie aussi.",
+		);
+		expect(outer && stepSays(outer, cards)).toBe(
+			"Fin de la routine a : je reprends à la carte 2.",
 		);
 	});
 
@@ -410,7 +429,7 @@ describe("les messages des routines et des tasses", () => {
 			"un saut ne peut pas viser la routine a : utilisez appeler -> a.",
 		],
 		[
-			{ code: "JUMP_OTHER_ZONE", label: "x" },
+			{ code: "JUMP_OTHER_SECTION", label: "x" },
 			"le saut vers {#x} sort de sa liste : un saut reste dans le programme principal, ou dans sa routine.",
 		],
 	] as const)("décrit l'erreur %o", (error, text) => {
@@ -434,7 +453,7 @@ describe("GameSession, les routines", () => {
 
 	it("ne sort pas une carte de sa routine, et ne déplace pas l'en-tête", () => {
 		const session = new GameSession(level);
-		expect(session.isLocked("demi-tour")).toBe(true);
+		expect(session.isFixed("demi-tour")).toBe(true);
 		expect(session.move("demi-tour", "program", 0)).toBe(false);
 		expect(session.move("@10", "program", 0)).toBe(true);
 		expect(ids(session).indexOf("@10")).toBe(10);
@@ -478,8 +497,8 @@ describe("GameSession, les routines", () => {
 		}
 		expect(session.locked).toBe(2);
 		expect(ids(session).slice(0, 3)).toEqual(["@0", "r", "@2"]);
-		expect(session.isLocked("@2")).toBe(true);
-		expect(session.isLocked("@3")).toBe(false);
+		expect(session.isFixed("@2")).toBe(true);
+		expect(session.isFixed("@3")).toBe(false);
 	});
 
 	it("n'exécute pas une tournée sans carte", () => {

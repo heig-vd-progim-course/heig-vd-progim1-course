@@ -52,14 +52,17 @@ class Execution {
 
 	/** Joue une étape. Rend le résultat quand l'exécution est finie, sinon null. */
 	advance(): Outcome | null {
+		const card = this.program[this.pc];
+		const inSection = card !== undefined && isInstruction(card);
+		const caller = this.calls.at(-1);
+		if (!inSection && caller === undefined) {
+			return this.judge();
+		}
 		if (this.steps.length >= MAX_STEPS) {
 			// La carte fautive est l'appel en cours, s'il y en a un
-			return this.failAt(this.calls.at(-1)?.header ?? this.pc, "LOOPS_FOREVER");
+			return this.failAt(caller?.header ?? this.pc, "LOOPS_FOREVER");
 		}
-		const card = this.program[this.pc];
-		return card !== undefined && isInstruction(card)
-			? this.execute(card)
-			: this.leaveSection();
+		return inSection ? this.execute(card) : this.leaveRoutine();
 	}
 
 	private failAt(cardIndex: number, reason: CardFailureReason): Outcome {
@@ -94,13 +97,9 @@ class Execution {
 		return null;
 	}
 
-	/** Fin de section : retour de routine, ou fin du programme principal. */
-	private leaveSection(): Outcome | null {
-		const frame = this.calls.pop();
-		if (frame === undefined) {
-			return this.judge();
-		}
-		const { header, returnTo } = frame;
+	/** Fin de routine : l'exécution reprend après l'appel. */
+	private leaveRoutine(): null {
+		const { header, returnTo } = this.calls.pop() ?? { header: 0, returnTo: 0 };
 		this.record({ cardIndex: header, event: "return", jumped: true, returnTo });
 		return this.goOn(returnTo);
 	}

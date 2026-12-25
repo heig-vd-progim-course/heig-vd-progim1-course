@@ -2,7 +2,7 @@
 // en mots ici, un par ligne.
 
 import type { CardSpec } from "../domaine/cards.ts";
-import { cardNumbers, type Program } from "../domaine/program.ts";
+import { cardNumbers, sectionsOf, type Program } from "../domaine/program.ts";
 import type {
 	CardFailureReason,
 	Outcome,
@@ -68,11 +68,17 @@ function sayJump({ card, program }: Told): string {
 }
 
 function sayReturn({ step, card, program }: Told): string {
-	const back = step.returnTo ?? -1;
-	const next = program[back];
-	const rest =
-		next === undefined || next.type === "routine"
+	const back = step.returnTo ?? 0;
+	// La section de l'appel : la reprise peut tomber juste à sa fin
+	const caller = sectionsOf(program).find(({ end }) => back <= end);
+	const finished = caller?.header?.id;
+	const over =
+		finished === undefined
 			? "ma tournée est finie"
+			: `la routine ${finished} est finie aussi`;
+	const rest =
+		back === caller?.end
+			? over
 			: `je reprends à la carte ${numberAt(program, back)}`;
 	return `Fin de la routine ${card?.id ?? ""} : ${rest}.`;
 }

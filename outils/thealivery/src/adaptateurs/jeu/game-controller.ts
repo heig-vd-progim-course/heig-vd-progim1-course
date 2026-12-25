@@ -1,7 +1,11 @@
 // Le déroulement d'une partie (patron Médiateur) : il relie la session,
 // l'animateur et les vues, qui ne se connaissent pas entre elles.
 
-import { Animator, type AnimatorView } from "../../application/animator.ts";
+import {
+	Animator,
+	type AnimatorView,
+	type PlayResult,
+} from "../../application/animator.ts";
 import { moodOf } from "../../application/moods.ts";
 import type { SoundPort } from "../../application/ports.ts";
 import type { Finish, GameSession } from "../../application/session.ts";
@@ -66,37 +70,39 @@ export class GameController implements AnimatorView {
 			return;
 		}
 		this.animator = animator;
+		this.session.resume();
 		this.setRunning(true);
-		const result = await animator.play(stepping);
-		if (result === "done") {
-			this.animator = null;
-			this.finish();
+		try {
+			this.settle(await animator.play(stepping));
+		} finally {
+			this.setRunning(false);
 		}
-		this.setRunning(false);
 	}
 
 	/** Mélanger/Recommencer. */
 	shuffle(): void {
 		if (!this.running) {
 			this.session.shuffle();
-			this.reset();
+			this.restart();
 			this.parts.bubble.reset();
 		}
 	}
 
 	/** Affiche une rue choisie par la personne. */
 	selectStreet(index: number): void {
-		if (!this.running) {
+		if (this.animator === null) {
 			this.display(index);
 		}
 	}
 
-	/** Annule l'exécution, et remet Théa à son départ, sur la première rue. */
-	reset(): void {
+	/**
+	 * La tournée a changé : une exécution en pause n'a plus de sens. Théa revient
+	 * à son départ, sur la première rue.
+	 */
+	restart(): void {
 		const { tabs, cards } = this.parts;
 		this.stop();
 		this.animator = null;
-		this.session.cancel();
 		tabs.clear();
 		this.display(0);
 		cards.clearHighlights();
@@ -130,6 +136,16 @@ export class GameController implements AnimatorView {
 		await wait(STREET_DONE_PAUSE);
 	}
 
+	/** L'animation vient de s'arrêter : à la fin, ou entre deux pas. */
+	private settle(result: PlayResult): void {
+		if (result === "done") {
+			this.animator = null;
+			this.finish();
+		} else {
+			this.session.pause();
+		}
+	}
+
 	private start(): Animator | null {
 		const run = this.session.start();
 		if (run === null) {
@@ -161,10 +177,11 @@ export class GameController implements AnimatorView {
 	}
 
 	private updateControls(): void {
-		const { controls, cards } = this.parts;
+		const { controls, cards, tabs } = this.parts;
 		const { running } = this;
 		controls.update({ running, empty: cardCount(this.session.program) === 0 });
 		cards.setDisabled(running);
+		tabs.setDisabled(this.animator !== null);
 	}
 
 	private finish(): void {

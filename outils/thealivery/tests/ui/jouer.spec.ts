@@ -109,7 +109,7 @@ test("deux rues : la même tournée les livre toutes les deux", async ({
 	await expect(streets.nth(1)).toHaveAttribute("aria-current", "true");
 	await expect(game.root.locator("canvas")).toHaveAttribute(
 		"aria-label",
-		"Rue 2 : grille de 1 sur 4, Théa ligne 1, colonne 1.",
+		"Rue 2 : 1 ligne, 4 colonnes. Théa : ligne 1, colonne 1, tournée vers la droite. Maison : ligne 1, colonne 4.",
 	);
 	await game.arrange(["debut", "@1", "@2", "fin"]);
 	await expect(game.card("@1")).toHaveAttribute(

@@ -1,6 +1,6 @@
 // Les boutons du jeu, et le nombre d'essais.
 
-import { button, el } from "../navigateur/dom.ts";
+import { button, el, setWaiting } from "../navigateur/dom.ts";
 
 interface Actions {
 	readonly run: () => void;
@@ -37,9 +37,9 @@ export class ControlsView {
 
 	/** Pendant l'exécution, tout attend ; une tournée vide ne s'exécute pas. */
 	update({ running, empty }: { running: boolean; empty: boolean }): void {
-		this.runButton.disabled = running || empty;
-		this.stepButton.disabled = running || empty;
-		this.shuffleButton.disabled = running;
+		setWaiting(this.runButton, running || empty);
+		setWaiting(this.stepButton, running || empty);
+		setWaiting(this.shuffleButton, running);
 	}
 
 	showAttempts(attempts: number): void {

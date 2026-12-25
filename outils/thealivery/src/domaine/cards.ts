@@ -1,5 +1,5 @@
-// Les cartes : leurs types, et ce que chacune attend. C'est le seul endroit
-// qui connaît le vocabulaire des niveaux (« avancer », « si-maison »).
+// Les cartes : leurs types, le mot de chacune dans un niveau (« avancer »,
+// « si-maison »), et ce que chacune attend.
 
 export type CardType =
 	| "move"

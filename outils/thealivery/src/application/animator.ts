@@ -13,7 +13,7 @@ export interface AnimatorView {
 	streetDone(index: number): Promise<void>;
 }
 
-type PlayResult = "paused" | "done" | "stopped";
+export type PlayResult = "paused" | "done" | "stopped";
 
 export class Animator {
 	private readonly traces: readonly Trace[];
@@ -63,7 +63,11 @@ export class Animator {
 
 	/** Joue une étape. Rend null s'il faut continuer. */
 	private async advance(stepping: boolean): Promise<PlayResult | null> {
-		await this.showStreet();
+		if (this.shown !== this.street) {
+			// La boucle vérifie ensuite que personne n'a arrêté l'animation
+			await this.showStreet();
+			return null;
+		}
 		const played = await this.playNext();
 		if (this.stopped) {
 			return "stopped";
@@ -88,10 +92,8 @@ export class Animator {
 	}
 
 	private async showStreet(): Promise<void> {
-		if (this.shown !== this.street) {
-			this.shown = this.street;
-			await this.view.showStreet(this.street);
-		}
+		this.shown = this.street;
+		await this.view.showStreet(this.street);
 	}
 
 	/** Joue l'étape suivante. Rend faux s'il n'y en a plus dans cette rue. */

@@ -131,3 +131,13 @@ describe("Round.lockFirst", () => {
 		expect(round?.isFixed("@0")).toBe(true);
 	});
 });
+
+describe("Round.move, sans effet", () => {
+	it("rend null quand la carte reste où elle est", () => {
+		const round = deal();
+		expect(round.move("@3", "program", 4)).toBeNull();
+		expect(round.move("@3", "program", 3)).toBeNull();
+		expect(round.move("@0", "program", -1)).toBeNull();
+		expect(moved(round, ["@1", "aside", 0]).move("@1", "aside", 5)).toBeNull();
+	});
+});

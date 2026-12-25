@@ -13,7 +13,9 @@ import type { ProgressStore } from "./ports.ts";
 
 type SessionState =
 	| { readonly name: "preparation" }
-	| { readonly name: "running"; readonly run: LevelRun };
+	| { readonly name: "running"; readonly run: LevelRun }
+	/** Entre deux pas : modifier la tournée abandonne l'exécution. */
+	| { readonly name: "paused"; readonly run: LevelRun };
 
 export interface Finish {
 	readonly outcome: Outcome;
@@ -77,7 +79,7 @@ export class GameSession {
 	}
 
 	/** Une carte qu'on ne déplace pas : placée par l'aide, ou un en-tête. */
-	isLocked(id: string): boolean {
+	isFixed(id: string): boolean {
 		return this.round.isFixed(id);
 	}
 
@@ -86,19 +88,26 @@ export class GameSession {
 		return this.round.sectionOf(id);
 	}
 
-	/** Déplace une carte. Rend faux si elle ne peut pas bouger. */
+	/** Déplace une carte. Rend faux si rien n'a changé. */
 	move(id: string, place: Place, index: number): boolean {
-		const moved =
-			this.state === "preparation" ? this.round.move(id, place, index) : null;
-		this.round = moved ?? this.round;
-		return moved !== null;
+		return this.compose(this.round.move(id, place, index));
 	}
 
 	/** Mélanger/Recommencer : dans chaque section, les cartes libres mélangées. */
 	shuffle(): void {
-		if (this.state === "preparation") {
-			this.round = this.round.shuffle(this.random);
+		if (this.state !== "running") {
+			this.compose(this.round.shuffle(this.random));
 		}
+	}
+
+	/** Une nouvelle tournée, s'il y en a une : l'essai en pause ne compte pas. */
+	private compose(round: Round | null): boolean {
+		if (round === null || this.state === "running") {
+			return false;
+		}
+		this.round = round;
+		this.current = PREPARATION;
+		return true;
 	}
 
 	/** Exécuter : calcule toute l'exécution d'un coup, que la vue animera. */
@@ -111,9 +120,17 @@ export class GameSession {
 		return run;
 	}
 
-	/** La tournée est modifiée pendant une pause : l'essai ne compte pas. */
-	cancel(): void {
-		this.current = PREPARATION;
+	/** Pas à pas : l'exécution attend la personne, qui peut y renoncer. */
+	pause(): void {
+		if (this.current.name === "running") {
+			this.current = { ...this.current, name: "paused" };
+		}
+	}
+
+	resume(): void {
+		if (this.current.name === "paused") {
+			this.current = { ...this.current, name: "running" };
+		}
 	}
 
 	/** Fin de l'animation : l'essai est compté, l'aide et les étoiles suivent. */

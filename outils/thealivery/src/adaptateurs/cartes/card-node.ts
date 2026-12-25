@@ -70,8 +70,10 @@ function labelNode(text: string, { target, color }: CardFace): HTMLElement {
 }
 
 /** L'en-tête d'une routine : ni numéro, ni poignée. */
-function headerNode(card: CardSpec): HTMLLIElement {
-	return el("li", { class: "tl-card tl-header", "data-id": card.id }, [
+function headerNode(face: CardFace): HTMLLIElement {
+	const { card } = face;
+	const classes = classesOf({ ...face, locked: false });
+	return el("li", { class: `${classes} tl-header`, "data-id": card.id }, [
 		el("span", { class: "tl-grip" }),
 		el("span", { class: "tl-n" }),
 		iconNode(card),
@@ -89,13 +91,15 @@ function classesOf({ locked, current, failed }: CardFace): string {
 }
 
 export function cardNode(face: CardFace): HTMLLIElement {
-	const { card, number, target, locked } = face;
+	const { card, number, target, locked, failed } = face;
 	if (isHeader(card)) {
-		return headerNode(card);
+		return headerNode(face);
 	}
 	const text = LOOKS[card.type].text(target ?? "", card);
 	const prefix = number === null ? "" : `Carte ${String(number)} : `;
-	const suffix = locked ? ", verrouillée par l'aide" : "";
+	const suffix =
+		(locked ? ", verrouillée par l'aide" : "") +
+		(failed ? ", Théa s'est arrêtée ici" : "");
 	return el(
 		"li",
 		{

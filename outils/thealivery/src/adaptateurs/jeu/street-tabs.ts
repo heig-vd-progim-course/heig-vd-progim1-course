@@ -1,7 +1,7 @@
 // Les boutons des rues, pour les niveaux qui en ont plusieurs : la rue
 // affichée, et le résultat de chacune.
 
-import { button, el } from "../navigateur/dom.ts";
+import { button, el, setWaiting } from "../navigateur/dom.ts";
 
 type StreetResult = "none" | "done" | "fail";
 
@@ -31,6 +31,13 @@ export class StreetTabs {
 	select(index: number): void {
 		this.buttons.forEach((tab, k) => {
 			tab.setAttribute("aria-current", String(k === index));
+		});
+	}
+
+	/** Pendant une exécution, même en pause, on regarde la rue où elle a lieu. */
+	setDisabled(disabled: boolean): void {
+		this.buttons.forEach((tab) => {
+			setWaiting(tab, disabled);
 		});
 	}
 

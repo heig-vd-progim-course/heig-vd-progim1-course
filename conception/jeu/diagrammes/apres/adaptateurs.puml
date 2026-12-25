@@ -12,9 +12,8 @@ package "adaptateurs/bac-a-sable/preview" {
 class Preview {
     +element: HTMLDivElement
     -game: Mounted | null
-    -version: number
     +show(text: string): void
-    -mount(text: string, version: number): Promise<void>
+    +destroy(): void
 }
 }
 package "adaptateurs/cartes/card-drag" {
@@ -119,7 +118,7 @@ class "adaptateurs/cartes/card-node.ts" as adaptateurs_cartes_card_node_ts << (M
 +gripNode(locked: boolean): HTMLElement
 +iconNode(card: CardSpec): HTMLElement
 +labelNode(text: string, __1: CardFace): HTMLElement
-+headerNode(card: CardSpec): HTMLLIElement
++headerNode(face: CardFace): HTMLLIElement
 +classesOf(__0: CardFace): string
 +cardNode(face: CardFace): HTMLLIElement
 }
@@ -163,7 +162,7 @@ class CardsView implements DragHost {
     -arrows: JumpArrows | null
     -colors: ReadonlyMap<string, string>
     -drag: CardDrag
-    -onMove: () => void
+    -onChange: () => void
     -resize: ResizeObserver
     -disabled: boolean
     -highlights: Highlights
@@ -251,10 +250,11 @@ class GameController implements AnimatorView {
     +play(stepping: boolean): Promise<void>
     +shuffle(): void
     +selectStreet(index: number): void
-    +reset(): void
+    +restart(): void
     +showStreet(index: number): Promise<void>
     +playStep(step: Step): Promise<void>
     +streetDone(index: number): Promise<void>
+    -settle(result: PlayResult): void
     -start(): Animator | null
     -display(index: number): void
     -showCups(index: number): void
@@ -337,6 +337,7 @@ class StreetTabs {
     +element: HTMLElement
     -buttons: readonly HTMLButtonElement[]
     +select(index: number): void
+    +setDisabled(disabled: boolean): void
     +mark(index: number, result: StreetResult): void
     +clear(): void
 }
@@ -369,17 +370,21 @@ class BlockReader {
 }
 package "adaptateurs/mount" {
 class "adaptateurs/mount.ts" as adaptateurs_mount_ts << (M,#f2c14e) module >> {
-+errorBox(messages: readonly string[]): HTMLElement
-+mountLevel(container: HTMLElement, raw: RawLevel, usedIds?: ReadonlySet<string>): Promise<Mounted>
++showErrors(container: HTMLElement, messages: readonly string[]): void
++mountLevel(container: HTMLElement, raw: RawLevel, usedIds?: ReadonlySet<string>): Mounted
 }
-interface Mounted {
+class PlayableLevel implements Mounted {
+    -game: GameView | null
+    -left: boolean
     +destroy(): void
+    +show(container: HTMLElement, level: LevelSpec, grids: readonly string[]): Promise<void>
 }
 }
 package "adaptateurs/navigateur/assets" {
 class "adaptateurs/navigateur/assets.ts" as adaptateurs_navigateur_assets_ts << (M,#f2c14e) module >> {
 +vendorUrl(path: string): string
 +scriptUrl(name: string): string
++fetchAtlas(): Promise<Atlas>
 +loadAtlas(): Promise<Atlas>
 }
 interface Atlas {
@@ -393,6 +398,7 @@ class "adaptateurs/navigateur/dom.ts" as adaptateurs_navigateur_dom_ts << (M,#f2
 +el(tag: K, attributes?: Readonly<Record<string, string | number | boolean>>, children?: readonly (string | Node)[]): HTMLElementTagNameMap[K]
 +svg(tag: K, attributes: Readonly<Record<string, string | number | boolean>>): SVGElementTagNameMap[K]
 +button(label: string, className: string, onClick: () => void): HTMLButtonElement
++setWaiting(node: HTMLButtonElement, waiting: boolean): void
 +replay(node: HTMLElement, className: string): void
 }
 }
@@ -423,7 +429,6 @@ class SoundPlayer implements SoundPort {
 package "adaptateurs/plateau/board-view" {
 class "adaptateurs/plateau/board-view.ts" as adaptateurs_plateau_board_view_ts << (M,#f2c14e) module >> {
 +paint(sheet: SpriteSheet, __1: StreetLayout): HTMLCanvasElement
-+describe(__0: Street, index: number): string
 }
 interface Scene {
     +street: Street
@@ -594,6 +599,15 @@ class TheaSprite {
     -drawStanding(ctx: CanvasRenderingContext2D, tick: number): void
 }
 }
+package "adaptateurs/residents" {
+interface Mounted {
+    +destroy(): void
+}
+class Residents {
+    -mounted: Map<HTMLElement, Mounted>
+    +settle(selector: string, mount: (element: HTMLElement) => Mounted): void
+}
+}
 BlockReader --> "1" Fence
 CardList --> "1" Point
 CardList --> "1" DropSpot
@@ -651,5 +665,7 @@ GameView --> "1" GameParts
 GameView --> "1" SoundButton
 GameView --> "1" GameController
 GameView --> "1" ControlsView
+Residents --> "1" Mounted
+PlayableLevel --> "1" GameView
 Preview --> "1" Mounted
 @enduml

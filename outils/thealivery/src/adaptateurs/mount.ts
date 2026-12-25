@@ -3,6 +3,7 @@
 // reçoit ses vrais services : l'atlas, la progression et le son.
 
 import { levelErrorMessage } from "../application/level-messages.ts";
+import type { LevelSpec } from "../domaine/level.ts";
 import { validateLevel, type RawLevel } from "../domaine/validation.ts";
 import { GameView } from "./jeu/game-view.ts";
 import { loadAtlas } from "./navigateur/assets.ts";
@@ -11,51 +12,75 @@ import { localProgress } from "./navigateur/progress-store.ts";
 import { SoundPlayer } from "./navigateur/sound-player.ts";
 import { SpriteSheet } from "./plateau/sprite-sheet.ts";
 import { obstacleChooser } from "./plateau/street-objects.ts";
+import type { Mounted } from "./residents.ts";
 
-export interface Mounted {
-	destroy(): void;
-}
+const LOADING_FAILED = "Le jeu n'a pas pu se charger. Rechargez la page.";
 
 /** Un seul lecteur pour la page : le réglage du son vaut pour tous les niveaux. */
 const sound = new SoundPlayer();
 
-function errorBox(messages: readonly string[]): HTMLElement {
-	return el("div", { class: "tl-invalid", role: "alert" }, [
-		el(
-			"ul",
-			{},
-			messages.map((message) => el("li", {}, [message])),
-		),
-	]);
+function showErrors(container: HTMLElement, messages: readonly string[]): void {
+	const items = messages.map((message) => el("li", {}, [message]));
+	container.replaceChildren(
+		el("div", { class: "tl-invalid", role: "alert" }, [el("ul", {}, items)]),
+	);
+}
+
+/** Un niveau valide : il attend ses images, puis il se joue. */
+class PlayableLevel implements Mounted {
+	private game: GameView | null = null;
+	private left = false;
+
+	/** Le niveau n'est plus affiché, même s'il n'avait pas fini de charger. */
+	destroy(): void {
+		this.left = true;
+		this.game?.destroy();
+	}
+
+	async show(
+		container: HTMLElement,
+		level: LevelSpec,
+		grids: readonly string[],
+	): Promise<void> {
+		try {
+			const sheet = new SpriteSheet(await loadAtlas());
+			if (!this.left) {
+				const services = { sheet, store: localProgress, sound };
+				this.game = new GameView(level, grids, services);
+				container.replaceChildren(this.game.element);
+			}
+		} catch (error) {
+			console.error("Thealivery :", error);
+			if (!this.left) {
+				showErrors(container, [LOADING_FAILED]);
+			}
+		}
+	}
 }
 
 /** Remplace le contenu de `container` par le niveau, ou par ses erreurs. */
-export async function mountLevel(
+export function mountLevel(
 	container: HTMLElement,
 	raw: RawLevel,
 	usedIds: ReadonlySet<string> = new Set(),
-): Promise<Mounted> {
-	const id = raw.id ?? "";
+): Mounted {
+	const id = raw.id?.trim() ?? "";
 	const result = validateLevel(raw, {
 		usedIds,
 		chooseObstacle: (street, position) =>
 			obstacleChooser(id, raw.grids[street] ?? "")(position),
 	});
-	if (!result.ok) {
-		const messages = result.errors.map((error) =>
-			levelErrorMessage(error, raw.grids.length),
-		);
-		container.replaceChildren(errorBox(messages));
-		console.error(
-			`Thealivery, niveau ${id || "sans data-id"} :\n${messages.join("\n")}`,
-		);
-		return { destroy: () => undefined };
+	if (result.ok) {
+		const playable = new PlayableLevel();
+		void playable.show(container, result.level, raw.grids);
+		return playable;
 	}
-	const game = new GameView(result.level, raw.grids, {
-		sheet: new SpriteSheet(await loadAtlas()),
-		store: localProgress,
-		sound,
-	});
-	container.replaceChildren(game.element);
-	return game;
+	const messages = result.errors.map((error) =>
+		levelErrorMessage(error, raw.grids.length),
+	);
+	showErrors(container, messages);
+	console.error(
+		`Thealivery, niveau ${id || "sans data-id"} :\n${messages.join("\n")}`,
+	);
+	return { destroy: () => undefined };
 }

@@ -1,6 +1,6 @@
 // L'effet de chaque carte (patron Commande) : une carte reçoit la situation de
-// Théa, et rend ce qui change. Ajouter une carte, c'est ajouter une ligne à la
-// table EFFECTS.
+// Théa, et rend ce qui change. Ajouter une carte, c'est d'abord ajouter une
+// ligne à la table EFFECTS.
 
 import type { CardSpec, CardType } from "./cards.ts";
 import {

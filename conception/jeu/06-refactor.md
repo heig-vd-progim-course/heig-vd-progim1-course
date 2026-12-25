@@ -52,6 +52,70 @@ Diagramme écrit avant de coder : [cible](diagrammes/cible/classes.svg).
 Ce qui ne change pas : le format des niveaux, le HTML, le CSS, le dessin et le
 son. Le jeu doit rester identique, image par image.
 
+## Ce qui est obtenu
+
+Diagrammes d'après : [modules](diagrammes/apres/modules.svg),
+[domaine](diagrammes/apres/domaine.svg),
+[application](diagrammes/apres/application.svg),
+[adaptateurs](diagrammes/apres/adaptateurs.svg),
+[tout](diagrammes/apres/classes.svg).
+
+| Mesure                                                 |      Avant |      Après |
+| :----------------------------------------------------- | ---------: | ---------: |
+| Écarts aux règles                                      |         85 |          0 |
+| Blocs dupliqués                                        |          2 |          0 |
+| Plus long fichier de `src/`, hors exemple              | 595 lignes | 234 lignes |
+| Erreurs glissées dans le domaine et vues par les tests |       87 % |       97 % |
+| Tests sans navigateur                                  |        221 |        263 |
+| Tests d'interface                                      |          0 |         25 |
+
+### Prévu et obtenu
+
+Tous les modules et tous les types prévus existent. Quatre relations passent par
+un intermédiaire, et c'est voulu :
+
+| Prévu                                | Obtenu                                              |
+| :----------------------------------- | :-------------------------------------------------- |
+| `GameController` connaît chaque vue  | Il les reçoit groupées, par l'interface `GameParts` |
+| `StepPlayer` connaît chaque vue      | Il ne demande que `Stage` : trois vues              |
+| `Animator` garde l'exécution entière | Il ne garde que ses traces                          |
+| `BoardView` dessine avec l'atlas     | Il le confie à `TheaSprite` et à `CellMarks`        |
+
+Une trentaine de petits modules n'étaient pas prévus : les limites de longueur
+ont aussi découpé le plateau, les cartes et les petites vues.
+
+**Ce qui reste couplé** : `GameController` dépend de 18 modules. C'est le prix
+du médiateur : il connaît toutes les vues pour qu'aucune n'en connaisse une
+autre.
+
+### Le jeu est-il resté le même ?
+
+Les 8 niveaux d'essai ont été rejoués par l'ancien et le nouveau code, avec le
+même hasard et la même horloge : dessins, sons, textes et focus sont identiques
+à chaque instant. Les seules différences sont les corrections ci-dessous.
+
+## Ce que la relecture a trouvé
+
+Une relecture séparée a cherché des défauts dans le résultat. La plupart
+existaient avant le refactor : comparer avec l'ancien jeu ne pouvait pas les
+montrer. Chacun a reçu un test qui échouait, puis sa correction.
+
+- « Exécuter » restait actif sur une tournée vide, et inactif quand une carte y
+  revenait.
+- Une rue plus haute que la précédente était coupée.
+- Changer de rue pendant une pause jouait la suite sur la mauvaise rue.
+- Pas à pas perdait le focus du clavier à chaque étape.
+- Un niveau quitté pendant l'exécution continuait à faire du bruit, et
+  enregistrait ses étoiles.
+- « Mélanger/Recommencer » ne mélangeait pas pendant une pause.
+- Glisser une carte à sa propre place, ou avant l'exécution, annulait tout.
+- Au retour d'une routine appelée par une autre, Théa disait sa tournée finie.
+- Une solution d'exactement 100 étapes était refusée.
+- Une carte mal écrite faisait accuser le saut qui la visait.
+- Si les images manquaient, rien ne le disait.
+- Le plateau n'était pas décrit : le niveau était injouable avec un lecteur
+  d'écran.
+
 <!-- URLs -->
 
 [licence]:

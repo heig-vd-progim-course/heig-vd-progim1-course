@@ -41,7 +41,7 @@ function solve(session: GameSession): void {
 /** Une tournée qui échoue : Théa livre là où personne n'attend. */
 function fail(session: GameSession): void {
 	const deliver = session.program.find(
-		(c) => c.type === "deliver" && !session.isLocked(c.id),
+		(c) => c.type === "deliver" && !session.isFixed(c.id),
 	);
 	if (deliver !== undefined) {
 		session.move(deliver.id, "program", session.locked);
@@ -205,7 +205,7 @@ describe("GameSession", () => {
 		expect(session.locked).toBe(1);
 		const first = session.program[0];
 		expect(first?.id).toBe("@0");
-		expect(session.isLocked("@0")).toBe(true);
+		expect(session.isFixed("@0")).toBe(true);
 		expect(session.move("@0", "program", 3)).toBe(false);
 	});
 
@@ -285,15 +285,56 @@ describe("GameSession", () => {
 		expect(session.program.map((c) => c.id)).toEqual(before);
 	});
 
+	it("en pause, une carte déplacée abandonne l'exécution", () => {
+		const session = new GameSession(level(0), { random: () => 0.999 });
+		const [first = ""] = session.program.map((c) => c.id);
+		session.start();
+		session.pause();
+		expect(session.state).toBe("paused");
+		expect(session.move(first, "program", 0)).toBe(false);
+		expect(session.state).toBe("paused");
+		expect(session.move(first, "program", 2)).toBe(true);
+		expect(session.state).toBe("preparation");
+		expect(session.finish()).toBeNull();
+	});
+
+	it("après une pause, l'exécution reprend et se termine", () => {
+		const session = new GameSession(level(0));
+		solve(session);
+		session.start();
+		session.pause();
+		session.resume();
+		expect(session.state).toBe("running");
+		expect(session.finish()?.stars).toBe(3);
+	});
+
+	it("en pause, Mélanger/Recommencer mélange vraiment", () => {
+		let draw = 0;
+		const session = new GameSession(level(3), { random: () => draw });
+		const before = session.program.map((c) => c.id);
+		draw = 0.5;
+		session.start();
+		session.pause();
+		session.shuffle();
+		expect(session.state).toBe("preparation");
+		expect(session.program.map((c) => c.id)).not.toEqual(before);
+	});
+
+	it("ni pause ni reprise sans exécution", () => {
+		const session = new GameSession(level(0));
+		session.pause();
+		session.resume();
+		expect(session.state).toBe("preparation");
+	});
+
 	it("une exécution annulée ne compte pas comme un essai", () => {
 		const session = new GameSession(level(0));
 		session.start();
-		session.cancel();
+		session.pause();
+		session.shuffle();
 		expect(session.state).toBe("preparation");
 		expect(session.attempts).toBe(0);
 		expect(session.finish()).toBeNull();
-		session.cancel();
-		expect(session.state).toBe("preparation");
 	});
 
 	it("n'exécute pas une tournée vide", () => {

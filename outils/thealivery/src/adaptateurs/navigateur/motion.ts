@@ -1,7 +1,7 @@
 // Le temps des animations. Une personne qui demande moins de mouvement voit
 // directement le résultat.
 
-function reducedMotion(): boolean {
+export function reducedMotion(): boolean {
 	return matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 

@@ -367,3 +367,20 @@ describe("run, les cas que les autres tests laissaient passer", () => {
 		expect(outcome).toMatchObject({ reason: "LOOPS_FOREVER", cardIndex: 1 });
 	});
 });
+
+describe("run, la limite des étapes", () => {
+	it("accepte un programme qui finit à la dernière étape permise", () => {
+		const turns = Array.from({ length: MAX_STEPS - 2 }, () => "tourner-droite");
+		// Un nombre de tours multiple de quatre remet Théa dans son axe
+		const spare = turns.length % 4;
+		const cards = [
+			...turns.slice(spare),
+			...Array.from({ length: spare }, () => "remplir 0"),
+			"avancer",
+			"livrer",
+		];
+		const { steps, outcome } = run(street("T> M"), program(...cards));
+		expect(steps).toHaveLength(MAX_STEPS);
+		expect(outcome).toEqual({ kind: "success" });
+	});
+});

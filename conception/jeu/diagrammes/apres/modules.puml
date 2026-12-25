@@ -27,12 +27,14 @@ package "src/domaine" {
 }
 package "src/adaptateurs" {
 [mount] as src_adaptateurs_mount_ts
+[residents] as src_adaptateurs_residents_ts
 }
 package "src/application" {
 [level-messages] as src_application_level_messages_ts
 [french] as src_application_french_ts
 [ports] as src_application_ports_ts
 [session] as src_application_session_ts
+[street-description] as src_application_street_description_ts
 [moods] as src_application_moods_ts
 [animator] as src_application_animator_ts
 [step-sounds] as src_application_step_sounds_ts
@@ -88,6 +90,7 @@ package "src" {
 src_adaptateurs_bac_a_sable_preview_ts --> src_adaptateurs_lecture_markdown_reader_ts
 src_adaptateurs_bac_a_sable_preview_ts --> src_adaptateurs_mount_ts
 src_adaptateurs_bac_a_sable_preview_ts --> src_adaptateurs_navigateur_dom_ts
+src_adaptateurs_bac_a_sable_preview_ts --> src_adaptateurs_residents_ts
 src_adaptateurs_lecture_markdown_reader_ts --> src_domaine_validation_ts
 src_domaine_validation_ts --> src_domaine_card_parser_ts
 src_domaine_validation_ts --> src_domaine_cards_ts
@@ -115,6 +118,7 @@ src_domaine_jump_rules_ts --> src_domaine_cards_ts
 src_domaine_jump_rules_ts --> src_domaine_program_ts
 src_domaine_street_parser_ts --> src_domaine_street_ts
 src_adaptateurs_mount_ts --> src_application_level_messages_ts
+src_adaptateurs_mount_ts --> src_domaine_level_ts
 src_adaptateurs_mount_ts --> src_domaine_validation_ts
 src_adaptateurs_mount_ts --> src_adaptateurs_jeu_game_view_ts
 src_adaptateurs_mount_ts --> src_adaptateurs_navigateur_assets_ts
@@ -123,6 +127,7 @@ src_adaptateurs_mount_ts --> src_adaptateurs_navigateur_progress_store_ts
 src_adaptateurs_mount_ts --> src_adaptateurs_navigateur_sound_player_ts
 src_adaptateurs_mount_ts --> src_adaptateurs_plateau_sprite_sheet_ts
 src_adaptateurs_mount_ts --> src_adaptateurs_plateau_street_objects_ts
+src_adaptateurs_mount_ts --> src_adaptateurs_residents_ts
 src_application_level_messages_ts --> src_domaine_trace_ts
 src_application_level_messages_ts --> src_domaine_validation_ts
 src_application_level_messages_ts --> src_application_french_ts
@@ -183,12 +188,16 @@ src_adaptateurs_cartes_card_zones_ts --> src_adaptateurs_navigateur_dom_ts
 src_adaptateurs_cartes_card_zones_ts --> src_adaptateurs_cartes_card_list_ts
 src_adaptateurs_cartes_jump_arrows_ts --> src_domaine_program_ts
 src_adaptateurs_cartes_jump_arrows_ts --> src_adaptateurs_navigateur_dom_ts
+src_adaptateurs_plateau_board_view_ts --> src_application_street_description_ts
 src_adaptateurs_plateau_board_view_ts --> src_domaine_street_ts
 src_adaptateurs_plateau_board_view_ts --> src_adaptateurs_navigateur_dom_ts
+src_adaptateurs_plateau_board_view_ts --> src_adaptateurs_navigateur_motion_ts
 src_adaptateurs_plateau_board_view_ts --> src_adaptateurs_plateau_cell_marks_ts
 src_adaptateurs_plateau_board_view_ts --> src_adaptateurs_plateau_sprite_sheet_ts
 src_adaptateurs_plateau_board_view_ts --> src_adaptateurs_plateau_street_layout_ts
 src_adaptateurs_plateau_board_view_ts --> src_adaptateurs_plateau_thea_sprite_ts
+src_application_street_description_ts --> src_domaine_street_ts
+src_application_street_description_ts --> src_application_french_ts
 src_adaptateurs_plateau_cell_marks_ts --> src_domaine_street_ts
 src_adaptateurs_plateau_cell_marks_ts --> src_domaine_street_ts
 src_adaptateurs_plateau_cell_marks_ts --> src_adaptateurs_plateau_geometry_ts
@@ -277,8 +286,10 @@ src_adaptateurs_lecture_level_reader_ts --> src_domaine_validation_ts
 src_main_ts --> src_adaptateurs_lecture_level_reader_ts
 src_main_ts --> src_adaptateurs_mount_ts
 src_main_ts --> src_adaptateurs_navigateur_assets_ts
+src_main_ts --> src_adaptateurs_residents_ts
 src_sandbox_ts --> src_adaptateurs_bac_a_sable_draft_ts
 src_sandbox_ts --> src_adaptateurs_bac_a_sable_preview_ts
 src_sandbox_ts --> src_adaptateurs_navigateur_dom_ts
+src_sandbox_ts --> src_adaptateurs_residents_ts
 src_sandbox_ts --> src_sandbox_example_ts
 @enduml

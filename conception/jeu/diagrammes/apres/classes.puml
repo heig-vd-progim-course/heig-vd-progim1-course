@@ -12,9 +12,8 @@ package "adaptateurs/bac-a-sable/preview" {
 class Preview {
     +element: HTMLDivElement
     -game: Mounted | null
-    -version: number
     +show(text: string): void
-    -mount(text: string, version: number): Promise<void>
+    +destroy(): void
 }
 }
 package "adaptateurs/cartes/card-drag" {
@@ -119,7 +118,7 @@ class "adaptateurs/cartes/card-node.ts" as adaptateurs_cartes_card_node_ts << (M
 +gripNode(locked: boolean): HTMLElement
 +iconNode(card: CardSpec): HTMLElement
 +labelNode(text: string, __1: CardFace): HTMLElement
-+headerNode(card: CardSpec): HTMLLIElement
++headerNode(face: CardFace): HTMLLIElement
 +classesOf(__0: CardFace): string
 +cardNode(face: CardFace): HTMLLIElement
 }
@@ -163,7 +162,7 @@ class CardsView implements DragHost {
     -arrows: JumpArrows | null
     -colors: ReadonlyMap<string, string>
     -drag: CardDrag
-    -onMove: () => void
+    -onChange: () => void
     -resize: ResizeObserver
     -disabled: boolean
     -highlights: Highlights
@@ -251,10 +250,11 @@ class GameController implements AnimatorView {
     +play(stepping: boolean): Promise<void>
     +shuffle(): void
     +selectStreet(index: number): void
-    +reset(): void
+    +restart(): void
     +showStreet(index: number): Promise<void>
     +playStep(step: Step): Promise<void>
     +streetDone(index: number): Promise<void>
+    -settle(result: PlayResult): void
     -start(): Animator | null
     -display(index: number): void
     -showCups(index: number): void
@@ -337,6 +337,7 @@ class StreetTabs {
     +element: HTMLElement
     -buttons: readonly HTMLButtonElement[]
     +select(index: number): void
+    +setDisabled(disabled: boolean): void
     +mark(index: number, result: StreetResult): void
     +clear(): void
 }
@@ -369,17 +370,21 @@ class BlockReader {
 }
 package "adaptateurs/mount" {
 class "adaptateurs/mount.ts" as adaptateurs_mount_ts << (M,#f2c14e) module >> {
-+errorBox(messages: readonly string[]): HTMLElement
-+mountLevel(container: HTMLElement, raw: RawLevel, usedIds?: ReadonlySet<string>): Promise<Mounted>
++showErrors(container: HTMLElement, messages: readonly string[]): void
++mountLevel(container: HTMLElement, raw: RawLevel, usedIds?: ReadonlySet<string>): Mounted
 }
-interface Mounted {
+class PlayableLevel implements Mounted {
+    -game: GameView | null
+    -left: boolean
     +destroy(): void
+    +show(container: HTMLElement, level: LevelSpec, grids: readonly string[]): Promise<void>
 }
 }
 package "adaptateurs/navigateur/assets" {
 class "adaptateurs/navigateur/assets.ts" as adaptateurs_navigateur_assets_ts << (M,#f2c14e) module >> {
 +vendorUrl(path: string): string
 +scriptUrl(name: string): string
++fetchAtlas(): Promise<Atlas>
 +loadAtlas(): Promise<Atlas>
 }
 interface Atlas {
@@ -393,6 +398,7 @@ class "adaptateurs/navigateur/dom.ts" as adaptateurs_navigateur_dom_ts << (M,#f2
 +el(tag: K, attributes?: Readonly<Record<string, string | number | boolean>>, children?: readonly (string | Node)[]): HTMLElementTagNameMap[K]
 +svg(tag: K, attributes: Readonly<Record<string, string | number | boolean>>): SVGElementTagNameMap[K]
 +button(label: string, className: string, onClick: () => void): HTMLButtonElement
++setWaiting(node: HTMLButtonElement, waiting: boolean): void
 +replay(node: HTMLElement, className: string): void
 }
 }
@@ -423,7 +429,6 @@ class SoundPlayer implements SoundPort {
 package "adaptateurs/plateau/board-view" {
 class "adaptateurs/plateau/board-view.ts" as adaptateurs_plateau_board_view_ts << (M,#f2c14e) module >> {
 +paint(sheet: SpriteSheet, __1: StreetLayout): HTMLCanvasElement
-+describe(__0: Street, index: number): string
 }
 interface Scene {
     +street: Street
@@ -594,6 +599,15 @@ class TheaSprite {
     -drawStanding(ctx: CanvasRenderingContext2D, tick: number): void
 }
 }
+package "adaptateurs/residents" {
+interface Mounted {
+    +destroy(): void
+}
+class Residents {
+    -mounted: Map<HTMLElement, Mounted>
+    +settle(selector: string, mount: (element: HTMLElement) => Mounted): void
+}
+}
 package "application/animator" {
 interface AnimatorView {
     +showStreet(index: number): Promise<void>
@@ -672,16 +686,18 @@ class GameSession {
     -tries: number
     +program: Program
     +aside: Program
-    +state: "preparation" | "running"
+    +state: "preparation" | "running" | "paused"
     +attempts: number
     +locked: number
     +stars: number
-    +isLocked(id: string): boolean
+    +isFixed(id: string): boolean
     +sectionOf(id: string): number
     +move(id: string, place: Place, index: number): boolean
     +shuffle(): void
+    -compose(round: Round | null): boolean
     +start(): LevelRun | null
-    +cancel(): void
+    +pause(): void
+    +resume(): void
     +finish(): Finish | null
     -reward(): number
     -help(): boolean
@@ -690,6 +706,13 @@ class GameSession {
 package "application/step-sounds" {
 class "application/step-sounds.ts" as application_step_sounds_ts << (M,#f2c14e) module >> {
 +stepSound(event: StepEvent): Sound | null
+}
+}
+package "application/street-description" {
+class "application/street-description.ts" as application_street_description_ts << (M,#f2c14e) module >> {
++placesOf(__0: Street, wanted: Cell): Position[]
++locate(street: Street, position: Position): string
++describeStreet(street: Street, index: number): string
 }
 }
 package "application/thea-messages" {
@@ -786,7 +809,7 @@ class Execution {
     -execute(card: Instruction): Outcome | null
     -positionOf(card: CardSpec): number | undefined
     -goOn(next: number, call?: Frame | undefined): null
-    -leaveSection(): Outcome | null
+    -leaveRoutine(): null
     -record(step: Omit<Step, "thea" | "cells">): void
     -judge(): Outcome
 }
@@ -855,7 +878,7 @@ class Round implements Contents {
     -find(id: string): { place: Place; index: number; } | null
     -free(cards: Cards): CardSpec[]
     -lockedIn(program: Program, section: number): CardSpec[]
-    -room(program: Program, id: string): readonly [number, number]
+    -room(__0: Pick<Contents, Place>, place: Place, id: string): readonly [number, number]
     +{static} deal(level: LevelSpec, random: Draw): Round
 }
 }
@@ -960,7 +983,7 @@ package "sandbox" {
 class "sandbox.ts" as sandbox_ts << (M,#f2c14e) module >> {
 +afterTyping(action: (text: string) => void): Extension
 +createEditor(parent: HTMLElement, doc: string, onChange: (text: string) => void): EditorView
-+setup(root: HTMLElement): void
++setup(root: HTMLElement): Mounted
 +setupAll(): void
 }
 }
@@ -1076,5 +1099,8 @@ GameView --> "1" GameParts
 GameView --> "1" SoundButton
 GameView --> "1" GameController
 GameView --> "1" ControlsView
+Residents --> "1" Mounted
+PlayableLevel --> "1" GameView
+PlayableLevel --> "1" LevelSpec
 Preview --> "1" Mounted
 @enduml

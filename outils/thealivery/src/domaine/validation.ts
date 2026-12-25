@@ -126,7 +126,8 @@ export function validateLevel(
 		...checkId(id, options.usedIds),
 		...streets.errors,
 		...cards.errors,
-		...checkJumps(cards.values),
+		// Une carte illisible manque à la liste : juger les sauts accuserait à tort
+		...(cards.errors.length > 0 ? [] : checkJumps(cards.values)),
 	];
 	const errors = written.length > 0 ? written : checkSolution(level);
 	return errors.length > 0 ? { ok: false, errors } : { ok: true, level };

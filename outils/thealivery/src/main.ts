@@ -5,24 +5,20 @@
 import { readLevel } from "./adaptateurs/lecture/level-reader.ts";
 import { scriptUrl } from "./adaptateurs/navigateur/assets.ts";
 import { mountLevel } from "./adaptateurs/mount.ts";
+import { Residents } from "./adaptateurs/residents.ts";
+
+const levels = new Residents();
 
 function setupLevels(): void {
 	const usedIds = new Set<string>();
-	document
-		.querySelectorAll<HTMLElement>("div.thealivery")
-		.forEach((element) => {
-			if (element.dataset.thealiveryReady !== undefined) {
-				return;
-			}
-			element.dataset.thealiveryReady = "";
-			const raw = readLevel(element);
-			mountLevel(element, raw, new Set(usedIds)).catch((error: unknown) => {
-				console.error("Thealivery :", error);
-			});
-			if (raw.id !== null) {
-				usedIds.add(raw.id.trim());
-			}
-		});
+	levels.settle("div.thealivery", (element) => {
+		const raw = readLevel(element);
+		const mounted = mountLevel(element, raw, new Set(usedIds));
+		if (raw.id !== null) {
+			usedIds.add(raw.id.trim());
+		}
+		return mounted;
+	});
 	if (
 		document.querySelector(".thealivery-sandbox") !== null &&
 		!("TheaSandbox" in window)

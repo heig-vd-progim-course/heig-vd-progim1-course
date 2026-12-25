@@ -80,16 +80,18 @@ class GameSession {
     -tries: number
     +program: Program
     +aside: Program
-    +state: "preparation" | "running"
+    +state: "preparation" | "running" | "paused"
     +attempts: number
     +locked: number
     +stars: number
-    +isLocked(id: string): boolean
+    +isFixed(id: string): boolean
     +sectionOf(id: string): number
     +move(id: string, place: Place, index: number): boolean
     +shuffle(): void
+    -compose(round: Round | null): boolean
     +start(): LevelRun | null
-    +cancel(): void
+    +pause(): void
+    +resume(): void
     +finish(): Finish | null
     -reward(): number
     -help(): boolean
@@ -98,6 +100,13 @@ class GameSession {
 package "application/step-sounds" {
 class "application/step-sounds.ts" as application_step_sounds_ts << (M,#f2c14e) module >> {
 +stepSound(event: StepEvent): Sound | null
+}
+}
+package "application/street-description" {
+class "application/street-description.ts" as application_street_description_ts << (M,#f2c14e) module >> {
++placesOf(__0: Street, wanted: Cell): Position[]
++locate(street: Street, position: Position): string
++describeStreet(street: Street, index: number): string
 }
 }
 package "application/thea-messages" {

@@ -26,7 +26,7 @@ export function moveForKey(key: string, situation: Situation): Move | null {
 	}
 	switch (key) {
 		case "ArrowUp":
-			return { place: "program", index: Math.max(0, index - 1) };
+			return { place: "program", index: index - 1 };
 		case "ArrowDown":
 			// La carte se pose après la suivante, donc deux positions plus loin
 			return { place: "program", index: index + 2 };

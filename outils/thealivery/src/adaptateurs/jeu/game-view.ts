@@ -80,7 +80,7 @@ export class GameView {
 			controls: this.createControls(),
 			hint: new HintView(),
 			cards: new CardsView(session, () => {
-				this.controller.reset();
+				this.controller.restart();
 			}),
 		};
 		this.controller = new GameController(session, this.parts, sound);
