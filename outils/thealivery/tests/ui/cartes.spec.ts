@@ -1,0 +1,100 @@
+// Déplacer les cartes, à la souris et au clavier.
+import { expect, Game, test, type Level } from "./page-de-jeu.ts";
+
+const TRAP: Level = {
+	id: "piege",
+	grids: ["T> . M"],
+	cards: [
+		"avancer {#a}",
+		"avancer {#b}",
+		"livrer {#c}",
+		"piège : ramasser {#p}",
+	],
+};
+const ROUTINE: Level = {
+	id: "routine",
+	grids: ["T> . M"],
+	cards: [
+		"appeler -> marche {#x}",
+		"livrer {#c}",
+		"routine marche",
+		"avancer {#a}",
+		"avancer {#b}",
+	],
+};
+
+test("glisser une carte au-dessus d'une autre", async ({ page, open }) => {
+	await open([TRAP]);
+	const game = new Game(page);
+	await game.arrange(["a", "b", "c", "p"]);
+	await game.drag("c", game.card("a"));
+	expect(await game.order()).toEqual(["c", "a", "b", "p"]);
+	await expect(page.locator(".tl-ghost, .tl-mark, .tl-dragging")).toHaveCount(
+		0,
+	);
+});
+
+test("un petit mouvement ne déplace rien", async ({ page, open }) => {
+	await open([TRAP]);
+	const game = new Game(page);
+	const before = await game.order();
+	await game.card("a").locator(".tl-grip").hover();
+	await page.mouse.down();
+	const box = await game.card("a").locator(".tl-grip").boundingBox();
+	await page.mouse.move((box?.x ?? 0) + 8, (box?.y ?? 0) + 8);
+	await page.mouse.up();
+	expect(await game.order()).toEqual(before);
+});
+
+test("mettre une carte de côté, à la souris puis au clavier", async ({
+	page,
+	open,
+}) => {
+	await open([TRAP]);
+	const game = new Game(page);
+	const aside = game.root.locator('ol[data-zone="aside"]');
+	await game.drag("p", aside, 20);
+	expect(await game.order("aside")).toEqual(["p"]);
+	await expect(game.root.locator(".tl-count")).toHaveText("3 cartes");
+	await game.card("p").press("Enter");
+	expect((await game.order()).at(-1)).toBe("p");
+	await game.card("p").press("Delete");
+	await expect(game.card("p")).toBeFocused();
+	expect(await game.order("aside")).toEqual(["p"]);
+	await game.arrange(["a", "b", "c"]);
+	await game.run.click();
+	await expect(game.bubble).toHaveText("Tournée terminée ! ★★★");
+});
+
+test("une carte ne sort pas de sa routine", async ({ page, open }) => {
+	await open([ROUTINE]);
+	const game = new Game(page);
+	const [main, routine] = [
+		game.root.locator('ol[data-home="0"]'),
+		game.root.locator('ol[data-home="1"]'),
+	];
+	await expect(routine).toHaveAttribute("aria-label", "Routine marche");
+	await expect(routine.locator(".tl-header")).toHaveText(/Routine marche/);
+	const inRoutine = await routine.locator(".tl-card").count();
+	await game.drag("a", main);
+	await expect(routine.locator(".tl-card")).toHaveCount(inRoutine);
+	await game.drag("b", game.card("a"));
+	const order = await game.order();
+	expect(order.indexOf("b")).toBe(order.indexOf("a") - 1);
+	await game.drag("a", game.card("b"));
+	expect((await game.order()).slice(-2)).toEqual(["a", "b"]);
+});
+
+test("les cartes ne bougent pas pendant l'exécution", async ({
+	page,
+	open,
+}) => {
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await open([TRAP]);
+	const game = new Game(page);
+	await game.arrange(["a", "b", "c", "p"]);
+	await game.run.click();
+	await expect(game.run).toBeDisabled();
+	await game.card("c").press("ArrowUp");
+	expect(await game.order()).toEqual(["a", "b", "c", "p"]);
+});

@@ -1,3 +1,5 @@
-node_modules/
 coverage/
-package-lock.json
+reports/
+test-results/
+playwright-report/
+.stryker-tmp/

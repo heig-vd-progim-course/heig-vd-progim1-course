@@ -18,7 +18,7 @@ Il faut Node 20.19 ou plus récent.
 
 ```sh
 npm ci                 # installe les versions figées
-npm run check          # types, lint, Prettier, tests et couverture
+npm run check          # tous les contrôles : types, règles, couches, tests, interface
 npm run build          # reconstruit les deux fichiers de docs/javascripts/
 ```
 
