@@ -4,7 +4,7 @@ import type { ProgressStore } from "../src/application/ports.ts";
 import type { LevelSpec } from "../src/domaine/level.ts";
 import { shuffleApart } from "../src/domaine/shuffle.ts";
 import { validateLevel } from "../src/domaine/validation.ts";
-import { LEVELS } from "./helpers.ts";
+import { LEVELS, program } from "./helpers.ts";
 
 function level(index: number): LevelSpec {
 	const raw = LEVELS[index];
@@ -58,6 +58,65 @@ describe("starsFor", () => {
 });
 
 describe("shuffleApart", () => {
+	const cards = program("avancer", "livrer", "ramasser");
+	const ids = (list: readonly { id: string }[]) => list.map(({ id }) => id);
+
+	it("suit le hasard reçu, sans toucher à la liste d'origine", () => {
+		// 0 échange chaque carte, depuis la fin, avec la première
+		expect(ids(shuffleApart(cards, [], () => 0))).toEqual(["@1", "@2", "@0"]);
+		expect(ids(shuffleApart(cards, [], () => 0.99))).toEqual([
+			"@0",
+			"@1",
+			"@2",
+		]);
+		expect(ids(cards)).toEqual(["@0", "@1", "@2"]);
+	});
+
+	it("retire tant que l'ordre est celui de la solution, puis renverse", () => {
+		let draws = 0;
+		const stubborn = () => {
+			draws += 1;
+			return 0.99;
+		};
+		expect(ids(shuffleApart(cards, cards, stubborn))).toEqual([
+			"@2",
+			"@1",
+			"@0",
+		]);
+		// Deux tirages par mélange de trois cartes, vingt mélanges
+		expect(draws).toBe(40);
+	});
+
+	it("s'arrête au premier ordre différent de la solution", () => {
+		let draws = 0;
+		const random = () => {
+			draws += 1;
+			return draws <= 2 ? 0.99 : 0;
+		};
+		expect(ids(shuffleApart(cards, cards, random))).toEqual(["@1", "@2", "@0"]);
+		expect(draws).toBe(4);
+	});
+
+	it("compare les types des cartes, pas leurs identifiants", () => {
+		const twins = program("avancer", "avancer", "livrer");
+		// Le mélange échange les deux « avancer » : c'est encore la solution
+		let draws = 0;
+		const swapTwins = () => {
+			draws += 1;
+			return draws % 2 === 1 ? 0.9 : 0.1;
+		};
+		expect(ids(shuffleApart(twins, twins, swapTwins))).toEqual([
+			"@2",
+			"@1",
+			"@0",
+		]);
+	});
+
+	it("rend telle quelle une carte seule, même si c'est la solution", () => {
+		const alone = program("livrer");
+		expect(shuffleApart(alone, alone, () => 0)).toEqual(alone);
+	});
+
 	it("ne rend jamais l'ordre de la solution", () => {
 		const cards = level(1).cards;
 		for (let seed = 0; seed < 50; seed += 1) {

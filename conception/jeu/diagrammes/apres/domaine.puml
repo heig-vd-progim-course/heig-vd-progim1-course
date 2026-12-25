@@ -1,0 +1,271 @@
+@startuml
+title apres : domaine
+left to right direction
+skinparam packageStyle rectangle
+package "domaine/card-parser" {
+class "domaine/card-parser.ts" as domaine_card_parser_ts << (M,#f2c14e) module >> {
++splitTarget(text: string): Pick<Written, "rest" | "target">
++split(text: string): Written
++mistake(code: CardErrorCode, word: string): ParseCardResult
++parseHeader(__0: Written, name: string | undefined): ParseCardResult
++findMistake(type: CardType, target: string | undefined, amount: number | undefined): CardErrorCode | null
++splitAmount(rest: string): { readonly word: string; readonly amount: number | undefined; }
++parseInstruction(written: Written, index: number): ParseCardResult
++parseCard(text: string, index: number): ParseCardResult
+}
+interface Written {
+    +trap: boolean
+    +label: string | undefined
+    +target: string | undefined
+    +rest: string
+}
+}
+package "domaine/cards" {
+class "domaine/cards.ts" as domaine_cards_ts << (M,#f2c14e) module >> {
++isJump(type: CardType): boolean
++takesAmount(type: CardType): boolean
++isHeader(card: CardSpec): boolean
+}
+interface CardSpec {
+    +id: string
+    +type: CardType
+    +trap: boolean
+    +target?: string
+    +amount?: number
+}
+}
+package "domaine/effects" {
+class "domaine/effects.ts" as domaine_effects_ts << (M,#f2c14e) module >> {
++isInstruction(card: CardSpec): boolean
++proceed(__0: Situation, event: StepEvent, change?: { readonly thea?: Partial<TheaState>; readonly cell?: Cell; }): Effect
++fail(__0: Situation, event: StepEvent, failure: CardFailureReason): Effect
++applyCard(situation: Situation): Effect
+}
+interface Frame {
+    +header: number
+    +returnTo: number
+}
+interface Situation {
+    +index: number | null
+    +programSize: number
+    +asideSize: number
+    +hasAside: boolean
+}
+interface Effect {
+    +event: StepEvent
+    +thea: TheaState
+    +cell?: Cell
+    +next: number
+    +failure?: CardFailureReason
+    +call?: Frame
+}
+}
+package "domaine/engine" {
+class "domaine/engine.ts" as domaine_engine_ts << (M,#f2c14e) module >> {
++run(street: Street, program: Program): Trace
++runLevel(level: LevelSpec, program: Program): LevelRun
+}
+class Execution {
+    +steps: Step[]
+    -street: Street
+    -program: Program
+    -positions: ReadonlyMap<string, number>
+    -calls: Frame[]
+    -thea: TheaState
+    -cells: Cells
+    -pc: number
+    +advance(): Outcome | null
+    -failAt(cardIndex: number, reason: CardFailureReason): Outcome
+    -execute(card: Instruction): Outcome | null
+    -positionOf(card: CardSpec): number | undefined
+    -goOn(next: number, call?: Frame | undefined): null
+    -leaveSection(): Outcome | null
+    -record(step: Omit<Step, "thea" | "cells">): void
+    -judge(): Outcome
+}
+}
+package "domaine/jump-rules" {
+class "domaine/jump-rules.ts" as domaine_jump_rules_ts << (M,#f2c14e) module >> {
++checkLabels(cards: Cards): JumpError[]
++checkHeaders(cards: Cards): JumpError[]
++checkTargets(cards: Cards): JumpError[]
++checkJumps(cards: Cards): JumpError[]
+}
+}
+package "domaine/level" {
+class "domaine/level.ts" as domaine_level_ts << (M,#f2c14e) module >> {
++solutionOf(level: LevelSpec): readonly CardSpec[]
++usesCups(level: LevelSpec): boolean
++hasTraps(level: LevelSpec): boolean
+}
+interface LevelSpec {
+    +id: string
+    +instruction: string
+    +streets: readonly Street[]
+    +cards: readonly CardSpec[]
+}
+}
+package "domaine/program" {
+class "domaine/program.ts" as domaine_program_ts << (M,#f2c14e) module >> {
++sectionsOf(program: Program): Section[]
++sectionByCard(program: Program): Map<string, number>
++cardNumbers(program: Program): (number | null)[]
++cardCount(program: Program): number
+}
+interface Section {
+    +header: CardSpec | null
+    +start: number
+    +end: number
+}
+}
+package "domaine/round" {
+class ProgramShape {
+    -solution: Cards
+    -sections: ReadonlyMap<string, number>
+    -headers: readonly (CardSpec | null)[]
+    +sectionOf(id: string): number
+    +inSection(cards: Cards, section: number): CardSpec[]
+    +solutionIn(section: number): CardSpec[]
+    +firstCards(k: number): CardSpec[]
+    +assemble(bodyOf: (section: number) => Cards): CardSpec[]
+}
+interface Contents {
+    +program: Program
+    +aside: Cards
+    +locked: ReadonlySet<string>
+}
+class Round implements Contents {
+    +program: Program
+    +aside: Cards
+    +locked: ReadonlySet<string>
+    -shape: ProgramShape
+    +sectionOf(id: string): number
+    +isFixed(id: string): boolean
+    +move(id: string, place: Place, index: number): Round | null
+    +shuffle(random: Draw): Round
+    +lockFirst(k: number): Round | null
+    -with(change: Partial<Contents>): Round
+    -find(id: string): { place: Place; index: number; } | null
+    -free(cards: Cards): CardSpec[]
+    -lockedIn(program: Program, section: number): CardSpec[]
+    -room(program: Program, id: string): readonly [number, number]
+    +{static} deal(level: LevelSpec, random: Draw): Round
+}
+}
+package "domaine/shuffle" {
+class "domaine/shuffle.ts" as domaine_shuffle_ts << (M,#f2c14e) module >> {
++shuffle(cards: readonly CardSpec[], random: Draw): CardSpec[]
++shuffleApart(cards: readonly CardSpec[], solution: readonly CardSpec[], random: Draw): CardSpec[]
+}
+}
+package "domaine/street-parser" {
+class "domaine/street-parser.ts" as domaine_street_parser_ts << (M,#f2c14e) module >> {
++gridRows(text: string): string[][]
++rowErrors(row: readonly string[], line: number, expected: number): GridError[]
++findTheas(grid: Grid): TheaState[]
++readCell(symbol: string): Cell
++gridErrors(grid: Grid, theas: number): GridError[]
++mapGrid(grid: Grid, read: (symbol: string, position: Position) => T): T[][]
++parseStreet(text: string, chooseObstacle?: ObstacleChooser): ParseStreetResult
+}
+}
+package "domaine/street" {
+class "domaine/street.ts" as domaine_street_ts << (M,#f2c14e) module >> {
++turnRight(direction: Direction): Direction
++turnLeft(direction: Direction): Direction
++ahead(position: Position, direction: Direction): Position
++isInside(street: Street, position: Position): boolean
++cellAt(cells: Cells, position: Position): Cell
++orderAt(street: Street, position: Position): number
++count(cells: Cells, cell: Cell): number
++withCell(cells: Cells, position: Position, cell: Cell | undefined): Cells
+}
+interface Position {
+    +row: number
+    +col: number
+}
+interface TheaState {
+    +position: Position
+    +direction: Direction
+    +cups: number
+}
+interface Street {
+    +rows: number
+    +cols: number
+    +cells: Cells
+    +orders: Orders
+    +start: TheaState
+}
+}
+package "domaine/trace" {
+class "domaine/trace.ts" as domaine_trace_ts << (M,#f2c14e) module >> {
++failedCardOf(outcome: Outcome): number | null
+}
+interface Step {
+    +cardIndex: number
+    +event: StepEvent
+    +thea: TheaState
+    +cells: Cells
+    +jumped: boolean
+    +returnTo?: number
+}
+interface Trace {
+    +steps: readonly Step[]
+    +outcome: Outcome
+}
+interface LevelRun {
+    +traces: readonly Trace[]
+    +outcome: Outcome
+    +streetIndex: number
+}
+}
+package "domaine/validation" {
+class "domaine/validation.ts" as domaine_validation_ts << (M,#f2c14e) module >> {
++checkId(id: string, usedIds?: ReadonlySet<string> | undefined): LevelError[]
++parseStreets(grids: readonly string[], choose?: ((street: number, position: Position) => ObstacleKind) | undefined): Parsed<Street>
++parseCards(lines: readonly string[]): Parsed<CardSpec>
++checkSolution(level: LevelSpec): LevelError[]
++validateLevel(raw: RawLevel, options?: ValidationOptions): ValidationResult
+}
+interface RawLevel {
+    +id: string | null
+    +instruction: string
+    +grids: readonly string[]
+    +cards: readonly string[]
+}
+interface ValidationOptions {
+    +usedIds?: ReadonlySet<string>
+    +chooseObstacle?: (street: number, position: Position) => ObstacleKind
+}
+interface Parsed<T> {
+    +values: readonly T[]
+    +errors: readonly LevelError[]
+}
+}
+TheaState --> "1" Position
+Street --> "1" TheaState
+Step --> "1" TheaState
+Trace --> "*" Step
+LevelRun --> "*" Trace
+Situation --> "1" Street
+Situation --> "1" TheaState
+Effect --> "1" TheaState
+Effect --> "1" Frame
+LevelSpec --> "*" Street
+LevelSpec --> "*" CardSpec
+Section --> "1" CardSpec
+Execution --> "*" Step
+Execution --> "1" Street
+Execution --> "*" Frame
+Execution --> "1" TheaState
+Execution --> "1" CardSpec
+Execution --> "1" Frame
+Execution --> "1" Step
+ValidationOptions --> "1" Position
+ProgramShape --> "1" CardSpec
+ProgramShape --> "*" CardSpec
+Round --> "1" ProgramShape
+Round --> "1" Contents
+Round --> "*" CardSpec
+Round --> "1" LevelSpec
+@enduml

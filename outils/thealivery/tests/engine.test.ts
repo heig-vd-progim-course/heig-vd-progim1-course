@@ -318,3 +318,52 @@ describe("runLevel", () => {
 		expect(runLevel(spec, other).outcome).toEqual({ kind: "success" });
 	});
 });
+
+describe("run, les cas que les autres tests laissaient passer", () => {
+	it("nomme chaque événement", () => {
+		const { steps } = run(
+			street("T> f"),
+			program("tourner-droite", "tourner-gauche", "avancer", "ramasser"),
+		);
+		expect(steps.map(({ event }) => event)).toEqual([
+			"turn-right",
+			"turn-left",
+			"move",
+			"pick-up",
+		]);
+	});
+
+	it("nomme le saut d'une carte aller", () => {
+		const { steps } = run(
+			street("T> M"),
+			program("aller -> fin", "ramasser", "avancer {#fin}", "livrer"),
+		);
+		expect(steps[0]).toMatchObject({ event: "jump", jumped: true });
+	});
+
+	it("refuse une tournée où il ne reste que des feuilles", () => {
+		const { outcome } = run(
+			street("T> f M"),
+			program("avancer", "avancer", "livrer"),
+		);
+		expect(outcome).toEqual({
+			kind: "failure",
+			reason: "ROUND_NOT_FINISHED",
+			houses: 0,
+			leaves: 1,
+		});
+	});
+
+	it("désigne la routine en cours quand elle ne finit jamais", () => {
+		const { outcome } = run(
+			street("T> M"),
+			program(
+				"appeler -> ronde",
+				"routine ronde",
+				"tourner-droite {#tour}",
+				"aller -> tour",
+			),
+		);
+		expect(outcome).toMatchObject({ reason: "LOOPS_FOREVER", cardIndex: 1 });
+	});
+});

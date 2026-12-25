@@ -1,0 +1,123 @@
+@startuml
+title apres : application
+left to right direction
+skinparam packageStyle rectangle
+package "application/animator" {
+interface AnimatorView {
+    +showStreet(index: number): Promise<void>
+    +playStep(step: Step, street: number): Promise<void>
+    +streetDone(index: number): Promise<void>
+}
+class Animator {
+    -traces: readonly Trace[]
+    -view: AnimatorView
+    -street: number
+    -next: number
+    -shown: number
+    -stopped: boolean
+    -busy: boolean
+    +stop(): void
+    +play(stepping?: boolean): Promise<PlayResult>
+    -loop(stepping: boolean): Promise<PlayResult>
+    -advance(stepping: boolean): Promise<PlayResult | null>
+    -steps: readonly Step[]
+    -inLastStreet: boolean
+    -isLastStep(): boolean
+    -showStreet(): Promise<void>
+    -playNext(): Promise<boolean>
+    -leaveStreet(): Promise<void>
+}
+}
+package "application/french" {
+class "application/french.ts" as application_french_ts << (M,#f2c14e) module >> {
++plural(n: number, noun: string): string
++remaining(houses: number, leaves: number): string
+}
+}
+package "application/level-messages" {
+class "application/level-messages.ts" as application_level_messages_ts << (M,#f2c14e) module >> {
++solutionFails(outcome: Failure, card: number | null): string
++named(error: { readonly card: number; readonly word: string; }): string
++levelErrorMessage(error: LevelError, streetCount?: number): string
+}
+}
+package "application/moods" {
+class "application/moods.ts" as application_moods_ts << (M,#f2c14e) module >> {
++moodOf(outcome: Outcome): Mood
++stepMood(event: StepEvent): Mood | null
+}
+}
+package "application/ports" {
+interface ProgressStore {
+    +getStars(levelId: string): number
+    +setStars(levelId: string, stars: number): void
+}
+interface SoundPort {
+    +on: boolean
+    +toggle(): void
+    +play(sound: Sound): void
+    +onChange(listener: () => void): () => void
+}
+}
+package "application/session" {
+class "application/session.ts" as application_session_ts << (M,#f2c14e) module >> {
++starsFor(attempts: number, helped: boolean): number
+}
+interface Finish {
+    +outcome: Outcome
+    +streetIndex: number
+    +attempts: number
+    +stars: number | null
+    +helped: boolean
+    +failedCard: number | null
+}
+class GameSession {
+    +level: LevelSpec
+    -random: Draw
+    -store: ProgressStore | null
+    -round: Round
+    -current: SessionState
+    -tries: number
+    +program: Program
+    +aside: Program
+    +state: "preparation" | "running"
+    +attempts: number
+    +locked: number
+    +stars: number
+    +isLocked(id: string): boolean
+    +sectionOf(id: string): number
+    +move(id: string, place: Place, index: number): boolean
+    +shuffle(): void
+    +start(): LevelRun | null
+    +cancel(): void
+    +finish(): Finish | null
+    -reward(): number
+    -help(): boolean
+}
+}
+package "application/step-sounds" {
+class "application/step-sounds.ts" as application_step_sounds_ts << (M,#f2c14e) module >> {
++stepSound(event: StepEvent): Sound | null
+}
+}
+package "application/thea-messages" {
+class "application/thea-messages.ts" as application_thea_messages_ts << (M,#f2c14e) module >> {
++theaSays(outcome: Outcome, street?: number, streetCount?: number): string
++numberAt(program: Program, index: number): string
++sayJump(__0: Told): string
++sayReturn(__0: Told): string
++sayAdd(__0: Told): string
++stepSays(step: Step, program: Program, withCups?: boolean): string | null
++helpSays(locked: number): string
+}
+interface Told {
+    +step: Step
+    +card: CardSpec | undefined
+    +program: Program
+    +withCups: boolean
+}
+}
+GameSession --> "1" ProgressStore
+GameSession --> "1" Finish
+Animator --> "1" AnimatorView
+@enduml

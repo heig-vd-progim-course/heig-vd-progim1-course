@@ -182,3 +182,18 @@ describe("validateLevel, la solution de l'enseignant", () => {
 		]);
 	});
 });
+
+describe("validateLevel, la dernière routine", () => {
+	it("refuse une routine vide à la fin de la liste", () => {
+		const result = validateLevel({
+			id: "vide",
+			instruction: "",
+			grids: ["T> M"],
+			cards: ["avancer", "livrer", "routine rien"],
+		});
+		expect(result).toEqual({
+			ok: false,
+			errors: [{ code: "EMPTY_ROUTINE", name: "rien" }],
+		});
+	});
+});
