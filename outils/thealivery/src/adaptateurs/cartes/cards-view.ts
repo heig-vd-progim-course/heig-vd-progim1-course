@@ -113,9 +113,14 @@ export class CardsView implements DragHost {
 	render(): void {
 		const { program, aside } = this.session;
 		const numbers = cardNumbers(program);
+		const focused = this.zones.focusedCard();
 		this.zones.fill(program, aside, (card, index) =>
 			this.renderCard(card, index, numbers),
 		);
+		// Redessiner la carte qui a le focus le ferait perdre
+		if (focused !== null) {
+			this.find(focused)?.focus({ preventScroll: true });
+		}
 		this.zones.showCount(cardCount(program));
 		requestAnimationFrame(() => {
 			this.drawArrows();

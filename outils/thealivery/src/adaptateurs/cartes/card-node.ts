@@ -5,6 +5,9 @@ import { vendorUrl } from "../navigateur/assets.ts";
 import { el, svg } from "../navigateur/dom.ts";
 import { LOOKS } from "./card-looks.ts";
 
+/** La carte fautive, pour une personne qui ne voit pas sa couleur. */
+const STOPPED = ", Théa s'est arrêtée ici";
+
 /** Tout ce qu'une carte montre, une fois la tournée connue. */
 export interface CardFace {
 	readonly card: CardSpec;
@@ -78,6 +81,7 @@ function headerNode(face: CardFace): HTMLLIElement {
 		el("span", { class: "tl-n" }),
 		iconNode(card),
 		el("span", { class: "tl-txt" }, ["Routine ", el("b", {}, [card.id])]),
+		...(face.failed ? [el("span", { class: "tl-spoken" }, [STOPPED])] : []),
 	]);
 }
 
@@ -98,8 +102,7 @@ export function cardNode(face: CardFace): HTMLLIElement {
 	const text = LOOKS[card.type].text(target ?? "", card);
 	const prefix = number === null ? "" : `Carte ${String(number)} : `;
 	const suffix =
-		(locked ? ", verrouillée par l'aide" : "") +
-		(failed ? ", Théa s'est arrêtée ici" : "");
+		(locked ? ", verrouillée par l'aide" : "") + (failed ? STOPPED : "");
 	return el(
 		"li",
 		{

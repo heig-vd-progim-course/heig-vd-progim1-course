@@ -3,10 +3,6 @@ title apres : classes
 left to right direction
 skinparam packageStyle rectangle
 package "adaptateurs/bac-a-sable/draft" {
-class "adaptateurs/bac-a-sable/draft.ts" as adaptateurs_bac_a_sable_draft_ts << (M,#f2c14e) module >> {
-+loadDraft(): string | null
-+saveDraft(text: string): void
-}
 }
 package "adaptateurs/bac-a-sable/preview" {
 class Preview {
@@ -142,6 +138,7 @@ class CardZones {
     +hasAside: boolean
     +fill(program: Program, aside: Program, render: Render): void
     +showCount(count: number): void
+    +focusedCard(): string | null
     +find(id: string): HTMLElement | null
     +spotAt(point: Point, section: number): DropSpot | null
     -sections(): HTMLElement[]
@@ -371,13 +368,18 @@ class BlockReader {
 package "adaptateurs/mount" {
 class "adaptateurs/mount.ts" as adaptateurs_mount_ts << (M,#f2c14e) module >> {
 +showErrors(container: HTMLElement, messages: readonly string[]): void
-+mountLevel(container: HTMLElement, raw: RawLevel, usedIds?: ReadonlySet<string>): Mounted
++mountLevel(container: HTMLElement, raw: RawLevel, __2?: MountOptions): Mounted
 }
 class PlayableLevel implements Mounted {
     -game: GameView | null
     -left: boolean
+    -store: ProgressStore
     +destroy(): void
     +show(container: HTMLElement, level: LevelSpec, grids: readonly string[]): Promise<void>
+}
+interface MountOptions {
+    +usedIds?: ReadonlySet<string>
+    +store?: ProgressStore
 }
 }
 package "adaptateurs/navigateur/assets" {
@@ -411,8 +413,7 @@ class "adaptateurs/navigateur/motion.ts" as adaptateurs_navigateur_motion_ts << 
 }
 package "adaptateurs/navigateur/progress-store" {
 class "adaptateurs/navigateur/progress-store.ts" as adaptateurs_navigateur_progress_store_ts << (M,#f2c14e) module >> {
-+read(key: string): string | null
-+write(key: string, value: string): void
++fleetingProgress(): ProgressStore
 }
 }
 package "adaptateurs/navigateur/sound-player" {
@@ -424,6 +425,12 @@ class SoundPlayer implements SoundPort {
     +onChange(listener: () => void): () => void
     +play(sound: Sound): void
     -load(sound: Sound): HTMLAudioElement
+}
+}
+package "adaptateurs/navigateur/storage" {
+class "adaptateurs/navigateur/storage.ts" as adaptateurs_navigateur_storage_ts << (M,#f2c14e) module >> {
++read(key: string): string | null
++write(key: string, value: string): void
 }
 }
 package "adaptateurs/plateau/board-view" {
@@ -684,6 +691,7 @@ class GameSession {
     -round: Round
     -current: SessionState
     -tries: number
+    -failures: number
     +program: Program
     +aside: Program
     +state: "preparation" | "running" | "paused"
@@ -1101,6 +1109,8 @@ GameView --> "1" GameController
 GameView --> "1" ControlsView
 Residents --> "1" Mounted
 PlayableLevel --> "1" GameView
+PlayableLevel --> "1" ProgressStore
 PlayableLevel --> "1" LevelSpec
+MountOptions --> "1" ProgressStore
 Preview --> "1" Mounted
 @enduml

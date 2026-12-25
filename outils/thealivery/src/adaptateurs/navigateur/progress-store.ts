@@ -1,26 +1,7 @@
-// La progression, dans le localStorage du navigateur. Le stockage peut être
-// absent ou refusé (navigation privée, cookies bloqués) : le jeu continue
-// alors sans mémoire, sans erreur.
+// La progression et le choix du son, gardés dans le navigateur.
 
 import type { ProgressStore } from "../../application/ports.ts";
-
-const PREFIX = "thealivery:";
-
-function read(key: string): string | null {
-	try {
-		return localStorage.getItem(PREFIX + key);
-	} catch {
-		return null;
-	}
-}
-
-function write(key: string, value: string): void {
-	try {
-		localStorage.setItem(PREFIX + key, value);
-	} catch {
-		// Pas de stockage : rien n'est mémorisé
-	}
-}
+import { read, write } from "./storage.ts";
 
 export const localProgress: ProgressStore = {
 	getStars(levelId) {
@@ -31,6 +12,17 @@ export const localProgress: ProgressStore = {
 		write(`stars:${levelId}`, String(stars));
 	},
 };
+
+/** Une progression oubliée avec le niveau, pour essayer sans conséquence. */
+export function fleetingProgress(): ProgressStore {
+	const stars = new Map<string, number>();
+	return {
+		getStars: (levelId) => stars.get(levelId) ?? 0,
+		setStars: (levelId, count) => {
+			stars.set(levelId, count);
+		},
+	};
+}
 
 export const soundPreference = {
 	get(): boolean {

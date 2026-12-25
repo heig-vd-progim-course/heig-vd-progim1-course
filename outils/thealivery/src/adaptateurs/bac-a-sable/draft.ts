@@ -1,19 +1,11 @@
 // Le brouillon du bac à sable, gardé dans le navigateur s'il le permet.
 
-const KEY = "thealivery:bac-a-sable";
+import { read, write } from "../navigateur/storage.ts";
 
-export function loadDraft(): string | null {
-	try {
-		return localStorage.getItem(KEY);
-	} catch {
-		return null;
-	}
-}
+const KEY = "bac-a-sable";
 
-export function saveDraft(text: string): void {
-	try {
-		localStorage.setItem(KEY, text);
-	} catch {
-		// Pas de stockage : le brouillon n'est pas gardé
-	}
-}
+export const loadDraft = (): string | null => read(KEY);
+
+export const saveDraft = (text: string): void => {
+	write(KEY, text);
+};

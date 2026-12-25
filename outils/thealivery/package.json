@@ -18,8 +18,9 @@
 		"mutation": "stryker run",
 		"diagrams": "node scripts/diagrams.mjs",
 		"test:ui": "playwright test",
-		"check": "npm run typecheck && npm run lint && npm run layers && npm run dead-code && npm run duplication && npm run format:check && npm run coverage && npm run test:ui",
+		"check": "npm run typecheck && npm run lint && npm run layers && npm run dead-code && npm run duplication && npm run format:check && npm run build:check && npm run coverage && npm run test:ui",
 		"build": "node scripts/build.mjs",
+		"build:check": "node scripts/build.mjs --check",
 		"compare-rendu": "esbuild scripts/exporter-rues.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/exporter-rues.mjs && node node_modules/.cache/exporter-rues.mjs | python3 -I -B atlas/comparer-rendu.py"
 	},
 	"devDependencies": {

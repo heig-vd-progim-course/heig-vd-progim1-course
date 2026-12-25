@@ -286,6 +286,16 @@ svg.tl-arrows {
 	color: inherit;
 }
 
+/* Lu par un lecteur d'écran, jamais affiché */
+.tl-spoken {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
 /* Le thème décale les éléments de liste : pas dans la tournée */
 [dir] .md-typeset ol.tl-cards > li {
 	margin: 0;

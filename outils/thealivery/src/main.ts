@@ -13,7 +13,9 @@ function setupLevels(): void {
 	const usedIds = new Set<string>();
 	levels.settle("div.thealivery", (element) => {
 		const raw = readLevel(element);
-		const mounted = mountLevel(element, raw, new Set(usedIds));
+		const mounted = mountLevel(element, raw, {
+			usedIds: new Set(usedIds),
+		});
 		if (raw.id !== null) {
 			usedIds.add(raw.id.trim());
 		}

@@ -69,3 +69,24 @@ test("si les images manquent, la page le dit", async ({ page, open }) => {
 		"Le jeu n'a pas pu se charger. Rechargez la page.",
 	);
 });
+
+test("sans stockage, la page garde quand même les étoiles et le son", async ({
+	page,
+	open,
+}) => {
+	await page.addInitScript(() => {
+		Object.defineProperty(window, "localStorage", {
+			get() {
+				throw new Error("refusé");
+			},
+		});
+	});
+	await open([FIRST]);
+	const game = new Game(page);
+	const sound = game.root.locator(".tl-chip");
+	await sound.click();
+	await expect(sound).toHaveText("Son activé");
+	await game.arrange(["a", "b", "c", "d", "e"]);
+	await game.run.click();
+	await expect(game.root.locator(".tl-stars")).toHaveText("★★★");
+});

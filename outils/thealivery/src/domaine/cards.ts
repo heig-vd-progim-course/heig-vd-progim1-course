@@ -29,19 +29,29 @@ export interface CardSpec {
 	readonly amount?: number;
 }
 
-/** Le mot du Markdown pour chaque type de carte. */
-export const WORDS: ReadonlyMap<string, CardType> = new Map([
-	["avancer", "move"],
-	["tourner-gauche", "turn-left"],
-	["tourner-droite", "turn-right"],
-	["ramasser", "pick-up"],
-	["livrer", "deliver"],
-	["aller", "go-to"],
-	["si-maison", "if-house"],
-	["appeler", "call"],
-	["remplir", "fill"],
-	["ajouter", "add"],
-]);
+type InstructionType = Exclude<CardType, "routine">;
+
+/** Le mot de chaque carte dans un niveau. Une carte sans mot ne compile pas. */
+const WORD_OF: Readonly<Record<InstructionType, string>> = {
+	move: "avancer",
+	"turn-left": "tourner-gauche",
+	"turn-right": "tourner-droite",
+	"pick-up": "ramasser",
+	deliver: "livrer",
+	"go-to": "aller",
+	"if-house": "si-maison",
+	call: "appeler",
+	fill: "remplir",
+	add: "ajouter",
+};
+
+/** La carte que désigne chaque mot. */
+export const WORDS: ReadonlyMap<string, CardType> = new Map(
+	Object.entries(WORD_OF).map(([type, word]) => [
+		word,
+		type as InstructionType,
+	]),
+);
 
 const JUMPS: ReadonlySet<CardType> = new Set(["go-to", "if-house", "call"]);
 const AMOUNTS: ReadonlySet<CardType> = new Set(["fill", "add"]);

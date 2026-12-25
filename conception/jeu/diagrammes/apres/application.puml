@@ -78,6 +78,7 @@ class GameSession {
     -round: Round
     -current: SessionState
     -tries: number
+    -failures: number
     +program: Program
     +aside: Program
     +state: "preparation" | "running" | "paused"

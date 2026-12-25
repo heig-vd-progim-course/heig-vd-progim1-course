@@ -234,6 +234,22 @@ describe("GameSession", () => {
 		expect(session.program[1]?.id).toBe(free?.id);
 	});
 
+	it("US-10 : une réussite ne rapproche pas de l'aide", () => {
+		const session = new GameSession(level(1));
+		for (let n = 0; n < 3; n += 1) {
+			solve(session);
+			session.start();
+			session.finish();
+		}
+		const helped = [1, 2, 3].map(() => {
+			fail(session);
+			session.start();
+			return session.finish()?.helped;
+		});
+		expect(helped).toEqual([false, false, true]);
+		expect(session.locked).toBe(1);
+	});
+
 	it("1 étoile après l'aide", () => {
 		const session = new GameSession(level(1));
 		for (let n = 0; n < 3; n += 1) {

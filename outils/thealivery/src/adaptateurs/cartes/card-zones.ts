@@ -70,6 +70,15 @@ export class CardZones {
 		this.count.textContent = `${String(count)} carte${count > 1 ? "s" : ""}`;
 	}
 
+	/** L'identifiant de la carte qui a le focus, s'il y en a une. */
+	focusedCard(): string | null {
+		const { activeElement } = document;
+		return activeElement instanceof HTMLElement &&
+			this.element.contains(activeElement)
+			? (activeElement.dataset.id ?? null)
+			: null;
+	}
+
 	/** Le nœud d'une carte, où qu'elle soit. */
 	find(id: string): HTMLElement | null {
 		return this.element.querySelector<HTMLElement>(

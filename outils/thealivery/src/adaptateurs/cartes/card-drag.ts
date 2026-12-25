@@ -82,11 +82,13 @@ export class CardDrag {
 		element.addEventListener("pointermove", (event) => {
 			this.follow(pointOf(event));
 		});
-		for (const end of ["pointerup", "pointercancel"] as const) {
-			element.addEventListener(end, () => {
-				this.release();
-			});
-		}
+		element.addEventListener("pointerup", () => {
+			this.release();
+		});
+		// L'appareil reprend le geste, pour faire défiler par exemple
+		element.addEventListener("pointercancel", () => {
+			this.destroy();
+		});
 	}
 
 	destroy(): void {
@@ -110,7 +112,8 @@ export class CardDrag {
 			carried: null,
 			spot: null,
 		};
-		grip.setPointerCapture(event.pointerId);
+		// La carte peut être redessinée pendant le geste, pas la liste
+		this.host.element.setPointerCapture(event.pointerId);
 		event.preventDefault();
 	}
 

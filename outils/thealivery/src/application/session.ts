@@ -31,13 +31,15 @@ export interface Finish {
 
 /** À partir de cet essai raté, l'aide place une carte de plus par échec. */
 const HELP_AFTER = 3;
+/** Au-delà, il ne reste qu'une étoile à gagner. */
+const TRIES_FOR_TWO_STARS = 3;
 const PREPARATION: SessionState = { name: "preparation" };
 
 export function starsFor(attempts: number, helped: boolean): number {
 	if (attempts === 1) {
 		return 3;
 	}
-	return attempts <= HELP_AFTER && !helped ? 2 : 1;
+	return attempts <= TRIES_FOR_TWO_STARS && !helped ? 2 : 1;
 }
 
 export class GameSession {
@@ -47,6 +49,8 @@ export class GameSession {
 	private round: Round;
 	private current: SessionState = PREPARATION;
 	private tries = 0;
+	/** Les essais ratés : eux seuls rapprochent de l'aide. */
+	private failures = 0;
 
 	constructor(
 		level: LevelSpec,
@@ -163,7 +167,8 @@ export class GameSession {
 
 	/** Une carte de plus à chaque échec, à partir du troisième. */
 	private help(): boolean {
-		const cards = this.tries - HELP_AFTER + 1;
+		this.failures += 1;
+		const cards = this.failures - HELP_AFTER + 1;
 		const helped = cards > 0 ? this.round.lockFirst(cards) : null;
 		this.round = helped ?? this.round;
 		return helped !== null;

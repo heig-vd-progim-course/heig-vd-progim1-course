@@ -452,7 +452,7 @@ describe("GameSession, les routines", () => {
 	});
 
 	it("ne sort pas une carte de sa routine, et ne déplace pas l'en-tête", () => {
-		const session = new GameSession(level);
+		const session = new GameSession(level, { random: () => 0.3 });
 		expect(session.isFixed("demi-tour")).toBe(true);
 		expect(session.move("demi-tour", "program", 0)).toBe(false);
 		expect(session.move("@10", "program", 0)).toBe(true);

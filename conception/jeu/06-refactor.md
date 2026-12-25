@@ -66,8 +66,8 @@ Diagrammes d'après : [modules](diagrammes/apres/modules.svg),
 | Blocs dupliqués                                        |          2 |          0 |
 | Plus long fichier de `src/`, hors exemple              | 595 lignes | 234 lignes |
 | Erreurs glissées dans le domaine et vues par les tests |       87 % |       97 % |
-| Tests sans navigateur                                  |        221 |        263 |
-| Tests d'interface                                      |          0 |         25 |
+| Tests sans navigateur                                  |        221 |        266 |
+| Tests d'interface                                      |          0 |         31 |
 
 ### Prévu et obtenu
 
@@ -115,6 +115,18 @@ montrer. Chacun a reçu un test qui échouait, puis sa correction.
 - Si les images manquaient, rien ne le disait.
 - Le plateau n'était pas décrit : le niveau était injouable avec un lecteur
   d'écran.
+
+Une deuxième relecture, par un autre agent, a confirmé ces corrections et trouvé
+encore :
+
+- Une carte perdait le focus du clavier quand elle était redessinée.
+- Sans stockage dans le navigateur, le son ne s'activait pas et les étoiles
+  gagnées ne s'affichaient pas.
+- Les réussites comptaient comme des échecs pour déclencher l'aide.
+- Un glisser interrompu par une exécution laissait une copie de la carte.
+- Réussir au bac à sable pouvait donner les étoiles d'un vrai niveau.
+- `npm run check` ne vérifiait ni les niveaux du site, ni que le fichier
+  construit était à jour, alors que l'architecture l'annonçait.
 
 <!-- URLs -->
 

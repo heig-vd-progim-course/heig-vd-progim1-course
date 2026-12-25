@@ -165,3 +165,80 @@ test("la carte fautive et la rue sont décrites, pas seulement montrées", async
 		"Carte 1 : Livrer le thé, Théa s'est arrêtée ici",
 	);
 });
+
+test("le focus reste sur la carte pendant l'exécution", async ({
+	page,
+	open,
+}) => {
+	await open([FIRST]);
+	const game = new Game(page);
+	await game.arrange(["a", "b", "c"]);
+	await game.run.click();
+	await expect(game.bubble).toHaveText("Tournée terminée ! ★★★");
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await game.run.click();
+	await game.card("b").focus();
+	await expect(game.card("c")).toHaveClass(/tl-current/);
+	await expect(game.card("b")).toBeFocused();
+});
+
+test("un glisser interrompu par l'exécution ne laisse pas de copie", async ({
+	page,
+	open,
+}) => {
+	await page.emulateMedia({ reducedMotion: "no-preference" });
+	await open([FIRST]);
+	const game = new Game(page);
+	await game.arrange(["a", "b", "c"]);
+	await game.card("c").locator(".tl-grip").hover();
+	await page.mouse.down();
+	await page.mouse.move(300, 500, { steps: 4 });
+	await game.run.press("Enter");
+	await expect(game.card("b")).toHaveClass(/tl-current/);
+	await page.mouse.move(5, 5);
+	await page.mouse.up();
+	await expect(page.locator(".tl-ghost")).toHaveCount(0);
+});
+
+test("un geste annulé par l'appareil ne déplace rien", async ({
+	page,
+	open,
+}) => {
+	await open([FIRST]);
+	const game = new Game(page);
+	await game.arrange(["a", "b", "c"]);
+	await game.card("c").locator(".tl-grip").hover();
+	await page.mouse.down();
+	const top = await game.card("a").boundingBox();
+	await page.mouse.move((top?.x ?? 0) + 30, (top?.y ?? 0) + 4, { steps: 4 });
+	await expect(page.locator(".tl-ghost")).toHaveCount(1);
+	await game.card("b").dispatchEvent("pointercancel");
+	await expect(page.locator(".tl-ghost")).toHaveCount(0);
+	expect(await game.order()).toEqual(["a", "b", "c"]);
+	await page.mouse.up();
+});
+
+test("une routine sans fin est désignée, aussi en mots", async ({
+	page,
+	open,
+}) => {
+	await open([
+		{
+			id: "sans-fin",
+			grids: ["T> M"],
+			cards: [
+				"appeler -> marche {#x}",
+				"livrer {#c}",
+				"routine marche",
+				"avancer {#a}",
+				"piège : appeler -> marche {#r}",
+			],
+		},
+	]);
+	const game = new Game(page);
+	await game.arrange(["x", "c", "marche", "r", "a"]);
+	await game.run.click();
+	await expect(game.bubble).toContainText("Je tourne en rond");
+	await expect(game.card("marche")).toHaveClass(/tl-failed/);
+	await expect(game.card("marche")).toContainText("Théa s'est arrêtée ici");
+});

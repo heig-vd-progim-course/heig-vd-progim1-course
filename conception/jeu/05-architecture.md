@@ -236,7 +236,7 @@ stateDiagram-v2
 
 La session refuse toute action qui n'a pas de flèche dans ce diagramme. C'est
 elle, et elle seule, qui compte les essais, déclenche l'aide (une carte de plus
-verrouillée à chaque échec après le troisième) et attribue les étoiles.
+verrouillée à chaque échec, à partir du troisième) et attribue les étoiles.
 
 ## Une exécution, de bout en bout
 
@@ -317,8 +317,9 @@ T> .  .  .  .  M
   dans la console.
 
 Une vérification hors navigateur relit toutes les pages du site et valide chaque
-niveau, comme `check-presentations.py` pour les diapositives : un niveau
-impossible ne peut pas être publié (US-24).
+niveau, comme `check-presentations.py` pour les diapositives (US-24). Elle fait
+partie de `npm run check`. Le workflow qui publie le site ne lance pas encore
+cette commande : il faut le faire avant de pousser.
 
 ## Le plateau : un atlas et un rendu au hasard reproductible
 
@@ -404,7 +405,7 @@ Identifiants en anglais, commentaires en français, comme le reste du dépôt.
 | Application         | Vitest, faux adaptateurs | États interdits, essais, aide, étoiles, carte en trop                              |
 | Lecture des niveaux | Vitest et un faux DOM    | Le HTML de Zensical vers `LevelSpec`, chaque message d'erreur                      |
 | Plateau             | Comparaison d'images     | Le rendu TypeScript identique à celui de `niveaux/generer.py`                      |
-| Niveaux du site     | `verifier-niveaux`       | Tous les niveaux publiés sont valides et ont une solution qui réussit              |
+| Niveaux du site     | `site-levels.test.ts`    | Tous les niveaux publiés sont valides et ont une solution qui réussit              |
 | Interface           | Playwright               | Des parties jouées au clavier et à la souris, focus, routines, bac à sable         |
 | Les tests eux-mêmes | Stryker                  | Une erreur glissée dans le domaine fait échouer un test                            |
 
@@ -430,7 +431,7 @@ toutes les reprises du code.
 | Le rendu TypeScript diverge des images de référence               | Comparaison automatique avec `niveaux/generer.py`             |
 | Le HTML de Zensical change et casse la lecture des niveaux        | Tests de lecture sur un extrait réel, versionné               |
 | Le glisser-déposer marche mal sur un téléphone précis             | Poignée dédiée, clavier, test sur deux téléphones avant usage |
-| Le fichier construit n'est pas reconstruit après une modification | Vérification dans `npm run check`, puis dans le workflow      |
+| Le fichier construit n'est pas reconstruit après une modification | `npm run build:check`, dans `npm run check`                   |
 | Une seule personne connaît le code                                | Ce document, les ADR, des tests lisibles                      |
 
 ## Premier code : ce qui a changé

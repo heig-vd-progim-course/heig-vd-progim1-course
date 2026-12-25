@@ -4,6 +4,7 @@
 
 import { levelErrorMessage } from "../application/level-messages.ts";
 import type { LevelSpec } from "../domaine/level.ts";
+import type { ProgressStore } from "../application/ports.ts";
 import { validateLevel, type RawLevel } from "../domaine/validation.ts";
 import { GameView } from "./jeu/game-view.ts";
 import { loadAtlas } from "./navigateur/assets.ts";
@@ -30,6 +31,11 @@ function showErrors(container: HTMLElement, messages: readonly string[]): void {
 class PlayableLevel implements Mounted {
 	private game: GameView | null = null;
 	private left = false;
+	private readonly store: ProgressStore;
+
+	constructor(store: ProgressStore) {
+		this.store = store;
+	}
 
 	/** Le niveau n'est plus affiché, même s'il n'avait pas fini de charger. */
 	destroy(): void {
@@ -45,7 +51,7 @@ class PlayableLevel implements Mounted {
 		try {
 			const sheet = new SpriteSheet(await loadAtlas());
 			if (!this.left) {
-				const services = { sheet, store: localProgress, sound };
+				const services = { sheet, store: this.store, sound };
 				this.game = new GameView(level, grids, services);
 				container.replaceChildren(this.game.element);
 			}
@@ -58,11 +64,17 @@ class PlayableLevel implements Mounted {
 	}
 }
 
+interface MountOptions {
+	/** Les identifiants déjà pris par les niveaux précédents de la page. */
+	readonly usedIds?: ReadonlySet<string>;
+	readonly store?: ProgressStore;
+}
+
 /** Remplace le contenu de `container` par le niveau, ou par ses erreurs. */
 export function mountLevel(
 	container: HTMLElement,
 	raw: RawLevel,
-	usedIds: ReadonlySet<string> = new Set(),
+	{ usedIds = new Set(), store = localProgress }: MountOptions = {},
 ): Mounted {
 	const id = raw.id?.trim() ?? "";
 	const result = validateLevel(raw, {
@@ -71,7 +83,7 @@ export function mountLevel(
 			obstacleChooser(id, raw.grids[street] ?? "")(position),
 	});
 	if (result.ok) {
-		const playable = new PlayableLevel();
+		const playable = new PlayableLevel(store);
 		void playable.show(container, result.level, raw.grids);
 		return playable;
 	}
