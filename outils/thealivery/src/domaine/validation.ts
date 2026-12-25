@@ -1,17 +1,14 @@
 // La validation d'un niveau écrit par l'enseignant. Un niveau invalide n'est
 // jamais montré : il est remplacé par la liste de ses erreurs.
 
-import { isHeader, parseCard, type CardError, type CardSpec } from "./cards.ts";
-import { runLevel, type Outcome } from "./engine.ts";
+import { parseCard, type CardError } from "./card-parser.ts";
+import type { CardSpec } from "./cards.ts";
+import { runLevel } from "./engine.ts";
+import { checkJumps, type JumpError } from "./jump-rules.ts";
 import { solutionOf, type LevelSpec } from "./level.ts";
-import { homeZones } from "./program.ts";
-import {
-	parseStreet,
-	type GridError,
-	type ObstacleKind,
-	type Position,
-	type Street,
-} from "./street.ts";
+import { parseStreet, type GridError } from "./street-parser.ts";
+import type { ObstacleKind, Position, Street } from "./street.ts";
+import { failedCardOf, type Failure } from "./trace.ts";
 
 /** Un niveau tel que le lecteur l'a trouvé dans la page, pas encore vérifié. */
 export interface RawLevel {
@@ -28,27 +25,20 @@ export type LevelError =
 	| (GridError & { readonly street: number })
 	| { readonly code: "NO_CARDS" }
 	| (CardError & { readonly card: number })
-	| { readonly code: "DUPLICATE_LABEL"; readonly label: string }
-	| { readonly code: "UNKNOWN_LABEL"; readonly label: string }
-	| { readonly code: "ROUTINE_FIRST" }
-	| { readonly code: "EMPTY_ROUTINE"; readonly name: string }
-	| { readonly code: "ROUTINE_TRAP"; readonly name: string }
-	| { readonly code: "CALL_NOT_ROUTINE"; readonly label: string }
-	| { readonly code: "JUMP_TO_ROUTINE"; readonly label: string }
-	| { readonly code: "JUMP_OTHER_ZONE"; readonly label: string }
+	| JumpError
 	| {
 			readonly code: "SOLUTION_FAILS";
 			readonly street: number;
 			/** La carte fautive, par sa position dans la liste écrite, pièges compris. */
 			readonly card: number | null;
-			readonly outcome: Exclude<Outcome, { readonly kind: "success" }>;
+			readonly outcome: Failure;
 	  };
 
-export type ValidationResult =
+type ValidationResult =
 	| { readonly ok: true; readonly level: LevelSpec }
 	| { readonly ok: false; readonly errors: readonly LevelError[] };
 
-export interface ValidationOptions {
+interface ValidationOptions {
 	/** Les identifiants déjà pris par les niveaux précédents de la page. */
 	readonly usedIds?: ReadonlySet<string>;
 	/** La sorte de chaque obstacle, décidée par le rendu de la rue. */
@@ -56,6 +46,62 @@ export interface ValidationOptions {
 		street: number,
 		position: Position,
 	) => ObstacleKind;
+}
+
+/** Ce qu'une lecture a donné, et les erreurs trouvées en chemin. */
+interface Parsed<T> {
+	readonly values: readonly T[];
+	readonly errors: readonly LevelError[];
+}
+
+function checkId(id: string, usedIds?: ReadonlySet<string>): LevelError[] {
+	if (id === "") {
+		return [{ code: "MISSING_ID" }];
+	}
+	return usedIds?.has(id) === true ? [{ code: "DUPLICATE_ID", id }] : [];
+}
+
+function parseStreets(
+	grids: readonly string[],
+	choose: ValidationOptions["chooseObstacle"] = () => "pond",
+): Parsed<Street> {
+	const parsed = grids.map((grid, street) =>
+		parseStreet(grid, (position) => choose(street, position)),
+	);
+	return {
+		values: parsed.flatMap((result) => (result.ok ? [result.street] : [])),
+		errors:
+			grids.length === 0
+				? [{ code: "NO_GRID" }]
+				: parsed.flatMap((result, street) =>
+						result.ok ? [] : result.errors.map((e) => ({ ...e, street })),
+					),
+	};
+}
+
+function parseCards(lines: readonly string[]): Parsed<CardSpec> {
+	const parsed = lines.map(parseCard);
+	return {
+		values: parsed.flatMap((result) => (result.ok ? [result.card] : [])),
+		errors:
+			lines.length === 0
+				? [{ code: "NO_CARDS" }]
+				: parsed.flatMap((result, card) =>
+						result.ok ? [] : [{ ...result.error, card }],
+					),
+	};
+}
+
+/** La solution de l'enseignant doit réussir sur chaque rue. */
+function checkSolution(level: LevelSpec): LevelError[] {
+	const solution = solutionOf(level);
+	const { outcome, streetIndex: street } = runLevel(level, solution);
+	if (outcome.kind === "success") {
+		return [];
+	}
+	const failed = solution[failedCardOf(outcome) ?? -1];
+	const card = failed === undefined ? null : level.cards.indexOf(failed);
+	return [{ code: "SOLUTION_FAILS", street, card, outcome }];
 }
 
 /**
@@ -67,147 +113,21 @@ export function validateLevel(
 	raw: RawLevel,
 	options: ValidationOptions = {},
 ): ValidationResult {
-	const errors: LevelError[] = [];
-
 	const id = raw.id?.trim() ?? "";
-	if (id === "") {
-		errors.push({ code: "MISSING_ID" });
-	} else if (options.usedIds?.has(id) === true) {
-		errors.push({ code: "DUPLICATE_ID", id });
-	}
-
-	const streets = parseStreets(raw.grids, options, errors);
-	const cards = parseCards(raw.cards, errors);
-	checkLabels(cards, errors);
-	checkRoutines(cards, errors);
-
-	if (errors.length > 0) {
-		return { ok: false, errors };
-	}
-
+	const streets = parseStreets(raw.grids, options.chooseObstacle);
+	const cards = parseCards(raw.cards);
 	const level: LevelSpec = {
 		id,
 		instruction: raw.instruction.trim(),
-		streets,
-		cards,
+		streets: streets.values,
+		cards: cards.values,
 	};
-	const solution = solutionOf(level);
-	const result = runLevel(level, solution);
-	if (result.outcome.kind === "failure") {
-		const failed =
-			"cardIndex" in result.outcome
-				? solution[result.outcome.cardIndex]
-				: undefined;
-		return {
-			ok: false,
-			errors: [
-				{
-					code: "SOLUTION_FAILS",
-					street: result.streetIndex,
-					card: failed === undefined ? null : cards.indexOf(failed),
-					outcome: result.outcome,
-				},
-			],
-		};
-	}
-	return { ok: true, level };
-}
-
-function parseStreets(
-	grids: readonly string[],
-	options: ValidationOptions,
-	errors: LevelError[],
-): Street[] {
-	if (grids.length === 0) {
-		errors.push({ code: "NO_GRID" });
-	}
-	const streets: Street[] = [];
-	for (const [index, grid] of grids.entries()) {
-		const choose = options.chooseObstacle;
-		const parsed = parseStreet(
-			grid,
-			choose === undefined ? undefined : (position) => choose(index, position),
-		);
-		if (parsed.ok) {
-			streets.push(parsed.street);
-		} else {
-			errors.push(
-				...parsed.errors.map((error) => ({ ...error, street: index })),
-			);
-		}
-	}
-	return streets;
-}
-
-function parseCards(
-	lines: readonly string[],
-	errors: LevelError[],
-): CardSpec[] {
-	if (lines.length === 0) {
-		errors.push({ code: "NO_CARDS" });
-	}
-	const cards: CardSpec[] = [];
-	for (const [index, line] of lines.entries()) {
-		const parsed = parseCard(line, index);
-		if (parsed.ok) {
-			cards.push(parsed.card);
-		} else {
-			errors.push({ ...parsed.error, card: index });
-		}
-	}
-	return cards;
-}
-
-function checkLabels(cards: readonly CardSpec[], errors: LevelError[]): void {
-	const seen = new Set<string>();
-	for (const card of cards) {
-		if (seen.has(card.id)) {
-			errors.push({ code: "DUPLICATE_LABEL", label: card.id });
-		}
-		seen.add(card.id);
-	}
-	for (const card of cards) {
-		if (card.target !== undefined && !seen.has(card.target)) {
-			errors.push({ code: "UNKNOWN_LABEL", label: card.target });
-		}
-	}
-}
-
-/**
- * Les routines : le programme principal vient d'abord, une routine a au moins
- * une carte, « appeler » vise une routine, et un saut reste dans sa zone.
- */
-function checkRoutines(cards: readonly CardSpec[], errors: LevelError[]): void {
-	if (cards[0] !== undefined && isHeader(cards[0])) {
-		errors.push({ code: "ROUTINE_FIRST" });
-	}
-	cards.forEach((card, i) => {
-		if (!isHeader(card)) {
-			return;
-		}
-		if (card.trap) {
-			errors.push({ code: "ROUTINE_TRAP", name: card.id });
-		}
-		const next = cards[i + 1];
-		if (next === undefined || isHeader(next)) {
-			errors.push({ code: "EMPTY_ROUTINE", name: card.id });
-		}
-	});
-	const homes = homeZones(cards);
-	for (const card of cards) {
-		const target = cards.find((c) => c.id === card.target);
-		if (target === undefined) {
-			continue;
-		}
-		if (card.type === "call" && !isHeader(target)) {
-			errors.push({ code: "CALL_NOT_ROUTINE", label: target.id });
-		} else if (card.type !== "call" && isHeader(target)) {
-			errors.push({ code: "JUMP_TO_ROUTINE", label: target.id });
-		} else if (
-			card.type !== "call" &&
-			homes.get(card.id) !== homes.get(target.id)
-		) {
-			errors.push({ code: "JUMP_OTHER_ZONE", label: target.id });
-		}
-	}
+	const written = [
+		...checkId(id, options.usedIds),
+		...streets.errors,
+		...cards.errors,
+		...checkJumps(cards.values),
+	];
+	const errors = written.length > 0 ? written : checkSolution(level);
+	return errors.length > 0 ? { ok: false, errors } : { ok: true, level };
 }

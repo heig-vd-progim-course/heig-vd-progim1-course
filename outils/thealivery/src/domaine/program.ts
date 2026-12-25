@@ -1,54 +1,47 @@
-// Les zones d'un programme. La tournée est une seule liste : le programme
+// Les sections d'un programme. La tournée est une seule liste : le programme
 // principal, puis chaque routine, qui commence par son en-tête
-// (« routine demi-tour »). Le moteur, la session et les vues partagent ce
+// (« routine demi-tour »). Le moteur, la tournée et les vues partagent ce
 // découpage.
 
 import { isHeader, type CardSpec } from "./cards.ts";
 
-export interface Zone {
+export type Program = readonly CardSpec[];
+
+export interface Section {
 	/** L'en-tête de la routine, ou null pour le programme principal. */
 	readonly header: CardSpec | null;
-	/** La position de la première carte de la zone, après son en-tête. */
+	/** La position de la première carte de la section, après son en-tête. */
 	readonly start: number;
-	/** La position qui suit la dernière carte de la zone. */
+	/** La position qui suit la dernière carte de la section. */
 	readonly end: number;
 }
 
-/** Découpe une liste de cartes en zones : le programme principal d'abord. */
-export function zonesOf(program: readonly CardSpec[]): Zone[] {
-	const zones: Zone[] = [];
-	let header: CardSpec | null = null;
-	let start = 0;
-	program.forEach((card, i) => {
-		if (isHeader(card)) {
-			zones.push({ header, start, end: i });
-			header = card;
-			start = i + 1;
-		}
-	});
-	zones.push({ header, start, end: program.length });
-	return zones;
+/** Découpe une liste de cartes en sections : le programme principal d'abord. */
+export function sectionsOf(program: Program): Section[] {
+	const headers = program.flatMap((card, i) => (isHeader(card) ? [i] : []));
+	return [-1, ...headers].map((at, k) => ({
+		header: program[at] ?? null,
+		start: at + 1,
+		end: headers[k] ?? program.length,
+	}));
 }
 
-/** La zone de chaque carte, par son identifiant : 0 pour le programme principal. */
-export function homeZones(program: readonly CardSpec[]): Map<string, number> {
-	const homes = new Map<string, number>();
-	zonesOf(program).forEach((zone, z) => {
-		if (zone.header !== null) {
-			homes.set(zone.header.id, z);
-		}
-		program.slice(zone.start, zone.end).forEach((card) => {
-			homes.set(card.id, z);
-		});
-	});
-	return homes;
+/** La section de chaque carte, par son identifiant : 0 pour le programme principal. */
+export function sectionByCard(program: Program): Map<string, number> {
+	return new Map(
+		sectionsOf(program).flatMap(({ header, start, end }, section) =>
+			[...(header === null ? [] : [header]), ...program.slice(start, end)].map(
+				(card) => [card.id, section] as const,
+			),
+		),
+	);
 }
 
 /**
  * Le numéro affiché de chaque carte : les en-têtes n'en ont pas, et les
- * numéros continuent d'une zone à l'autre, comme des adresses.
+ * numéros continuent d'une section à l'autre, comme des adresses.
  */
-export function cardNumbers(program: readonly CardSpec[]): (number | null)[] {
+export function cardNumbers(program: Program): (number | null)[] {
 	let n = 0;
 	return program.map((card) => {
 		if (isHeader(card)) {
@@ -60,6 +53,6 @@ export function cardNumbers(program: readonly CardSpec[]): (number | null)[] {
 }
 
 /** Le nombre de cartes à exécuter, en-têtes exclus. */
-export function cardCount(program: readonly CardSpec[]): number {
+export function cardCount(program: Program): number {
 	return program.filter((card) => !isHeader(card)).length;
 }

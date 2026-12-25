@@ -1,7 +1,7 @@
 // Monter un niveau dans la page : le valider, puis afficher le jeu, ou le
 // message d'erreur à la place si le niveau est invalide.
 
-import { levelErrorMessage } from "../application/messages.ts";
+import { levelErrorMessage } from "../application/level-messages.ts";
 import { validateLevel, type RawLevel } from "../domaine/validation.ts";
 import { loadAtlas } from "./assets.ts";
 import { obstacleChooser } from "./board-layout.ts";

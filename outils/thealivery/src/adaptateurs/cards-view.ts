@@ -3,14 +3,15 @@
 // par sa poignée (souris, doigt) ou au clavier, sans jamais la sortir de sa
 // routine. Indépendant de parsons.js (voir l'ADR 0010).
 
-import type { GameSession, Zone } from "../application/session.ts";
+import type { GameSession } from "../application/session.ts";
 import {
 	isHeader,
 	isJump,
 	type CardSpec,
 	type CardType,
 } from "../domaine/cards.ts";
-import { cardCount, cardNumbers, zonesOf } from "../domaine/program.ts";
+import { cardCount, cardNumbers, sectionsOf } from "../domaine/program.ts";
+import type { Place } from "../domaine/round.ts";
 import { vendorUrl } from "./assets.ts";
 
 interface CardLook {
@@ -117,7 +118,7 @@ interface Drag {
 	moved: boolean;
 	ghost: HTMLElement | null;
 	mark: HTMLElement | null;
-	target: { zone: Zone; index: number } | null;
+	target: { zone: Place; index: number } | null;
 }
 
 export class CardsView {
@@ -152,7 +153,7 @@ export class CardsView {
 		head.append(el("span", "", "Tournée de Théa"));
 		this.count = el("span", "tl-count");
 		head.append(this.count);
-		this.lists = zonesOf(cards).map((zone, z) => {
+		this.lists = sectionsOf(cards).map((zone, z) => {
 			const list = el("ol", z === 0 ? "tl-cards" : "tl-cards tl-routine");
 			list.dataset.zone = "program";
 			list.dataset.home = String(z);
@@ -349,7 +350,7 @@ export class CardsView {
 	render(focusId: string | null = null): void {
 		const { program, aside } = this.session;
 		const numbers = cardNumbers(program);
-		zonesOf(program).forEach((zone, z) => {
+		sectionsOf(program).forEach((zone, z) => {
 			const list = this.lists[z];
 			if (list === undefined) {
 				return;
@@ -436,7 +437,7 @@ export class CardsView {
 		});
 	}
 
-	private moveCard(id: string, zone: Zone, index: number): void {
+	private moveCard(id: string, zone: Place, index: number): void {
 		// Une tournée modifiée annule l'exécution en cours, même en pause
 		this.onMove();
 		if (this.session.move(id, zone, index)) {
@@ -533,7 +534,7 @@ export class CardsView {
 		drag.mark?.remove();
 		drag.mark = null;
 		drag.target = null;
-		const home = String(this.session.zoneOf(drag.id));
+		const home = String(this.session.sectionOf(drag.id));
 		for (const list of [...this.lists, this.aside]) {
 			// Une carte ne quitte pas sa routine : seule sa liste l'accueille
 			if (

@@ -2,7 +2,7 @@
 // les feuilles et les marques des maisons. Le dessin se fait à la taille du
 // pack, agrandi d'un facteur entier : le pixel art reste net.
 
-import type { Mood } from "../application/messages.ts";
+import type { Mood } from "../application/moods.ts";
 import type { Cells, Direction, Street, TheaState } from "../domaine/street.ts";
 import type { Atlas } from "./assets.ts";
 import {

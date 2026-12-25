@@ -107,7 +107,6 @@ describe("Animator", () => {
 		const spec = level(0);
 		const animator = new Animator(runLevel(spec, solutionOf(spec)), recorder());
 		const first = animator.play();
-		expect(animator.playing).toBe(true);
 		expect(await animator.play()).toBe("paused");
 		expect(await first).toBe("done");
 	});

@@ -1,12 +1,13 @@
 // Outils partagés par les tests : écrire une rue ou un programme comme dans un
 // niveau, en une ligne.
 
-import { parseCard, type CardSpec } from "../src/domaine/cards.ts";
+import { parseCard } from "../src/domaine/card-parser.ts";
+import type { CardSpec } from "../src/domaine/cards.ts";
 import {
 	parseStreet,
 	type ObstacleChooser,
-	type Street,
-} from "../src/domaine/street.ts";
+} from "../src/domaine/street-parser.ts";
+import type { Street } from "../src/domaine/street.ts";
 
 export function street(text: string, chooseObstacle?: ObstacleChooser): Street {
 	const parsed = parseStreet(text, chooseObstacle);

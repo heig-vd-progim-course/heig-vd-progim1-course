@@ -4,11 +4,20 @@ import {
 	cellAt,
 	count,
 	isInside,
-	parseStreet,
 	turnLeft,
 	turnRight,
 } from "../src/domaine/street.ts";
+import { parseStreet } from "../src/domaine/street-parser.ts";
 import { street } from "./helpers.ts";
+
+describe("parseStreet, les mots de JavaScript", () => {
+	it("ne confond pas un symbole avec une propriété d'objet", () => {
+		expect(parseStreet("T> constructor")).toEqual({
+			ok: false,
+			errors: [{ code: "UNKNOWN_SYMBOL", symbol: "constructor", line: 1 }],
+		});
+	});
+});
 
 describe("parseStreet", () => {
 	it("lit Théa, sa direction et chaque sorte de case", () => {

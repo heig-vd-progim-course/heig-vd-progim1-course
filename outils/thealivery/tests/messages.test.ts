@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { levelErrorMessage, theaSays } from "../src/application/messages.ts";
-import type { CardFailureReason } from "../src/domaine/engine.ts";
+import { levelErrorMessage } from "../src/application/level-messages.ts";
+import { theaSays } from "../src/application/thea-messages.ts";
+import type { CardFailureReason } from "../src/domaine/trace.ts";
 
 describe("theaSays", () => {
 	it("annonce la réussite", () => {

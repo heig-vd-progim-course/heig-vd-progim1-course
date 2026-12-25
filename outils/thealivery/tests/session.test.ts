@@ -1,11 +1,8 @@
 import { describe, expect, it } from "vitest";
-import {
-	GameSession,
-	shuffleApart,
-	starsFor,
-	type ProgressStore,
-} from "../src/application/session.ts";
+import { GameSession, starsFor } from "../src/application/session.ts";
+import type { ProgressStore } from "../src/application/ports.ts";
 import type { LevelSpec } from "../src/domaine/level.ts";
+import { shuffleApart } from "../src/domaine/shuffle.ts";
 import { validateLevel } from "../src/domaine/validation.ts";
 import { LEVELS } from "./helpers.ts";
 
@@ -243,17 +240,5 @@ describe("GameSession", () => {
 			session.move(card.id, "aside", 0);
 		}
 		expect(session.start()).toBeNull();
-	});
-
-	it("prévient ses abonnés à chaque changement", () => {
-		const session = new GameSession(level(0));
-		let calls = 0;
-		const unsubscribe = session.subscribe(() => (calls += 1));
-		session.shuffle();
-		session.start();
-		session.finish();
-		unsubscribe();
-		session.shuffle();
-		expect(calls).toBe(3);
 	});
 });

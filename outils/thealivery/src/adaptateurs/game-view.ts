@@ -3,15 +3,11 @@
 // qui connaît à la fois les vues et l'application.
 
 import { Animator } from "../application/animator.ts";
-import {
-	helpSays,
-	moodOf,
-	stepSays,
-	theaSays,
-	type Mood,
-} from "../application/messages.ts";
+import { moodOf, type Mood } from "../application/moods.ts";
+import type { Sound } from "../application/ports.ts";
+import { helpSays, stepSays, theaSays } from "../application/thea-messages.ts";
 import { GameSession } from "../application/session.ts";
-import type { Step, StepEvent } from "../domaine/engine.ts";
+import type { Step, StepEvent } from "../domaine/trace.ts";
 import { usesCups, type LevelSpec } from "../domaine/level.ts";
 import { cardCount } from "../domaine/program.ts";
 import type { Cells, Direction } from "../domaine/street.ts";
@@ -21,13 +17,7 @@ import { BoardView } from "./board-view.ts";
 import { BubbleView } from "./bubble-view.ts";
 import { CardsView } from "./cards-view.ts";
 import { localProgress } from "./progress-store.ts";
-import {
-	onSoundChange,
-	play,
-	setSound,
-	soundOn,
-	type Sound,
-} from "./sound-player.ts";
+import { onSoundChange, play, setSound, soundOn } from "./sound-player.ts";
 
 const SOUNDS: Partial<Record<StepEvent, Sound>> = {
 	move: "move",

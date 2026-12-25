@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { gridRows } from "../src/domaine/street-parser.ts";
 import {
 	CELL,
 	HOUSE_SHIFT,
 	MARGIN,
 	TILE,
 	cellCenter,
-	gridRows,
 	layoutStreet,
 	obstacleChooser,
 	widestCells,

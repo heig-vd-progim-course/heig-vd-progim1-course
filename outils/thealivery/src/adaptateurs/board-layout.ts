@@ -3,6 +3,7 @@
 // exécute sur un canevas. Les règles sont celles de
 // conception/jeu/niveaux/generer.py, tirage au hasard compris.
 
+import { gridRows } from "../domaine/street-parser.ts";
 import type { ObstacleKind, Position } from "../domaine/street.ts";
 import { seededRandom } from "./random.ts";
 
@@ -67,15 +68,6 @@ const INNER: readonly { tile: string; dy: number; dx: number }[] = [
 	{ tile: "16,9", dy: -1, dx: 1 },
 	{ tile: "17,9", dy: -1, dx: -1 },
 ];
-
-/** Les cases d'une grille, espaces normalisés. */
-export function gridRows(text: string): string[][] {
-	return text
-		.split("\n")
-		.map((line) => line.trim())
-		.filter((line) => line !== "")
-		.map((line) => line.split(/\s+/));
-}
 
 function seedOf(levelId: string, rows: readonly (readonly string[])[]): string {
 	return `${levelId}\n${rows.map((row) => row.join(" ")).join("\n")}`;

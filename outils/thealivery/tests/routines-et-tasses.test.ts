@@ -1,19 +1,16 @@
 import { describe, expect, it } from "vitest";
-import {
-	levelErrorMessage,
-	moodOf,
-	stepSays,
-	theaSays,
-} from "../src/application/messages.ts";
+import { levelErrorMessage } from "../src/application/level-messages.ts";
+import { moodOf } from "../src/application/moods.ts";
 import { GameSession } from "../src/application/session.ts";
-import { parseCard } from "../src/domaine/cards.ts";
+import { stepSays, theaSays } from "../src/application/thea-messages.ts";
+import { parseCard } from "../src/domaine/card-parser.ts";
 import { MAX_STEPS, run, runLevel } from "../src/domaine/engine.ts";
 import { usesCups, type LevelSpec } from "../src/domaine/level.ts";
 import {
 	cardCount,
 	cardNumbers,
-	homeZones,
-	zonesOf,
+	sectionByCard,
+	sectionsOf,
 } from "../src/domaine/program.ts";
 import { orderAt } from "../src/domaine/street.ts";
 import { validateLevel, type RawLevel } from "../src/domaine/validation.ts";
@@ -117,7 +114,7 @@ describe("les zones d'un programme", () => {
 	);
 
 	it("découpe le programme principal puis chaque routine", () => {
-		expect(zonesOf(cards)).toEqual([
+		expect(sectionsOf(cards)).toEqual([
 			{ header: null, start: 0, end: 2 },
 			{ header: cards[2], start: 3, end: 4 },
 			{ header: cards[4], start: 5, end: 6 },
@@ -125,7 +122,7 @@ describe("les zones d'un programme", () => {
 	});
 
 	it("donne la zone de chaque carte, en-têtes compris", () => {
-		expect([...homeZones(cards).values()]).toEqual([0, 0, 1, 1, 2, 2]);
+		expect([...sectionByCard(cards).values()]).toEqual([0, 0, 1, 1, 2, 2]);
 	});
 
 	it("numérote les cartes d'une zone à l'autre, sans les en-têtes", () => {
@@ -431,8 +428,8 @@ describe("GameSession, les routines", () => {
 		const program = ids(session);
 		expect(program.indexOf("demi-tour")).toBe(9);
 		expect(program.slice(10).sort()).toEqual(["@10", "@11"]);
-		expect(session.zoneOf("@10")).toBe(1);
-		expect(session.zoneOf("@0")).toBe(0);
+		expect(session.sectionOf("@10")).toBe(1);
+		expect(session.sectionOf("@0")).toBe(0);
 	});
 
 	it("ne sort pas une carte de sa routine, et ne déplace pas l'en-tête", () => {
@@ -454,7 +451,7 @@ describe("GameSession, les routines", () => {
 		session.move("@11", "aside", 0);
 		session.shuffle();
 		expect(session.aside).toEqual([]);
-		expect(session.zoneOf("@11")).toBe(1);
+		expect(session.sectionOf("@11")).toBe(1);
 		expect(ids(session).indexOf("demi-tour")).toBe(9);
 	});
 

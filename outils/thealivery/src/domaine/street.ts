@@ -33,44 +33,6 @@ export interface Street {
 	readonly start: TheaState;
 }
 
-/** Choisit la sorte d'un obstacle `~`. C'est le rendu qui en décide. */
-export type ObstacleChooser = (position: Position) => ObstacleKind;
-
-export type GridError =
-	| { readonly code: "EMPTY_GRID" }
-	| {
-			readonly code: "UNKNOWN_SYMBOL";
-			readonly symbol: string;
-			readonly line: number;
-	  }
-	| {
-			readonly code: "ROW_LENGTH";
-			readonly line: number;
-			readonly found: number;
-			readonly expected: number;
-	  }
-	| { readonly code: "THEA_COUNT"; readonly found: number };
-
-export type ParseStreetResult =
-	| { readonly ok: true; readonly street: Street }
-	| { readonly ok: false; readonly errors: readonly GridError[] };
-
-const THEA: Readonly<Record<string, Direction>> = {
-	"T^": "north",
-	"T>": "east",
-	Tv: "south",
-	"T<": "west",
-};
-
-const SYMBOLS: Readonly<Record<string, Cell | undefined>> = {
-	".": "free",
-	M: "house",
-	f: "leaves",
-};
-
-/** Une maison qui commande des tasses : M1 à M9. */
-const ORDER = /^M([1-9])$/u;
-
 const OFFSETS: Readonly<Record<Direction, Position>> = {
 	north: { row: -1, col: 0 },
 	east: { row: 0, col: 1 },
@@ -116,71 +78,18 @@ export function count(cells: Cells, cell: Cell): number {
 	return cells.flat().filter((c) => c === cell).length;
 }
 
-/**
- * Lit une grille écrite dans le format des niveaux : une ligne par rangée,
- * des cases séparées par des espaces. Rend toutes les erreurs trouvées, pour
- * que l'enseignant les corrige en une fois.
- */
-export function parseStreet(
-	text: string,
-	chooseObstacle: ObstacleChooser = () => "pond",
-): ParseStreetResult {
-	const lines = text
-		.split("\n")
-		.map((line) => line.trim())
-		.filter((line) => line !== "");
-	if (lines.length === 0) {
-		return { ok: false, errors: [{ code: "EMPTY_GRID" }] };
+/** Une copie des cases, où une seule a changé. */
+export function withCell(
+	cells: Cells,
+	position: Position,
+	cell: Cell | undefined,
+): Cells {
+	if (cell === undefined) {
+		return cells;
 	}
-
-	const errors: GridError[] = [];
-	const theas: TheaState[] = [];
-	const tokens = lines.map((line) => line.split(/\s+/));
-	const orders = tokens.map((row) =>
-		row.map((symbol) => Number(ORDER.exec(symbol)?.[1] ?? 0)),
+	return cells.map((line, row) =>
+		row === position.row
+			? line.map((old, col) => (col === position.col ? cell : old))
+			: line,
 	);
-	const expected = tokens[0]?.length ?? 0;
-
-	const cells = tokens.map((row, r) => {
-		if (row.length !== expected) {
-			errors.push({
-				code: "ROW_LENGTH",
-				line: r + 1,
-				found: row.length,
-				expected,
-			});
-		}
-		return row.map((symbol, c): Cell => {
-			const position = { row: r, col: c };
-			const direction = THEA[symbol];
-			if (direction !== undefined) {
-				theas.push({ position, direction, cups: 0 });
-				return "free";
-			}
-			if (symbol === "~") {
-				return chooseObstacle(position);
-			}
-			if (ORDER.test(symbol)) {
-				return "house";
-			}
-			const cell = SYMBOLS[symbol];
-			if (cell === undefined) {
-				errors.push({ code: "UNKNOWN_SYMBOL", symbol, line: r + 1 });
-				return "free";
-			}
-			return cell;
-		});
-	});
-
-	const start = theas[0];
-	if (theas.length !== 1 || start === undefined) {
-		errors.push({ code: "THEA_COUNT", found: theas.length });
-	}
-	if (errors.length > 0 || start === undefined) {
-		return { ok: false, errors };
-	}
-	return {
-		ok: true,
-		street: { rows: cells.length, cols: expected, cells, orders, start },
-	};
 }

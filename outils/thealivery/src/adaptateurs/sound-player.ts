@@ -1,21 +1,9 @@
 // Les bruitages du pack Ninja Adventure. Désactivés par défaut : une salle
 // entière joue en même temps. Le choix vaut pour tout le site.
 
+import type { Sound } from "../application/ports.ts";
 import { soundPreference } from "./progress-store.ts";
 import { vendorUrl } from "./assets.ts";
-
-export type Sound =
-	| "move"
-	| "turn"
-	| "pick-up"
-	| "deliver"
-	| "jump"
-	| "pond"
-	| "hole"
-	| "bump"
-	| "fail"
-	| "help"
-	| "success";
 
 const cache = new Map<Sound, HTMLAudioElement>();
 const listeners = new Set<(on: boolean) => void>();

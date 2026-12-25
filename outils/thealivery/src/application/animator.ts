@@ -2,7 +2,7 @@
 // décide de rien : il appelle la vue pour chaque étape, et sait s'arrêter
 // après une seule (Pas à pas) ou être interrompu.
 
-import type { LevelRun, Step } from "../domaine/engine.ts";
+import type { LevelRun, Step, Trace } from "../domaine/trace.ts";
 
 export interface AnimatorView {
 	/** Affiche une rue, Théa à son départ. */
@@ -13,28 +13,21 @@ export interface AnimatorView {
 	streetDone(index: number): Promise<void>;
 }
 
-export type PlayResult = "paused" | "done" | "stopped";
+type PlayResult = "paused" | "done" | "stopped";
 
 export class Animator {
+	private readonly traces: readonly Trace[];
+	private readonly view: AnimatorView;
 	private street = 0;
+	/** La prochaine étape à jouer, dans la rue courante. */
 	private next = 0;
 	private shown = -1;
 	private stopped = false;
 	private busy = false;
-	private readonly run: LevelRun;
-	private readonly view: AnimatorView;
 
 	constructor(run: LevelRun, view: AnimatorView) {
-		this.run = run;
+		this.traces = run.traces;
 		this.view = view;
-	}
-
-	get playing(): boolean {
-		return this.busy;
-	}
-
-	private isStopped(): boolean {
-		return this.stopped;
 	}
 
 	/** Interrompt l'animation au plus tôt, sans rien jouer de plus. */
@@ -59,47 +52,62 @@ export class Animator {
 	}
 
 	private async loop(stepping: boolean): Promise<PlayResult> {
-		const { traces } = this.run;
-		while (this.street < traces.length) {
-			const trace = traces[this.street];
-			if (trace === undefined || this.stopped) {
+		while (!this.stopped) {
+			await this.showStreet();
+			const played = await this.playNext();
+			if (this.isStopped()) {
 				break;
 			}
-			if (this.shown !== this.street) {
-				this.shown = this.street;
-				await this.view.showStreet(this.street);
+			const last = this.isLastStep();
+			await this.leaveStreet();
+			if (last) {
+				return "done";
 			}
-			const step = trace.steps[this.next];
-			if (step !== undefined) {
-				await this.view.playStep(step, this.street);
-				this.next += 1;
-				if (this.isStopped()) {
-					return "stopped";
-				}
-				const more =
-					this.next < trace.steps.length || this.street < traces.length - 1;
-				if (stepping && more) {
-					await this.endOfStreet(trace.steps.length);
-					return "paused";
-				}
-				continue;
+			if (stepping && played) {
+				return "paused";
 			}
-			if (
-				this.street === traces.length - 1 ||
-				trace.outcome.kind === "failure"
-			) {
-				break;
-			}
-			await this.endOfStreet(trace.steps.length);
 		}
-		return this.stopped ? "stopped" : "done";
+		return "stopped";
 	}
 
-	/** Passe à la rue suivante quand la rue courante est jouée et réussie. */
-	private async endOfStreet(length: number): Promise<void> {
-		const trace = this.run.traces[this.street];
-		const last = this.street === this.run.traces.length - 1;
-		if (this.next >= length && trace?.outcome.kind === "success" && !last) {
+	/** Relu après chaque attente : `stop` a pu être appelé entre-temps. */
+	private isStopped(): boolean {
+		return this.stopped;
+	}
+
+	private get steps(): readonly Step[] {
+		return this.traces[this.street]?.steps ?? [];
+	}
+
+	private get inLastStreet(): boolean {
+		return this.street >= this.traces.length - 1;
+	}
+
+	private isLastStep(): boolean {
+		return this.inLastStreet && this.next >= this.steps.length;
+	}
+
+	private async showStreet(): Promise<void> {
+		if (this.shown !== this.street) {
+			this.shown = this.street;
+			await this.view.showStreet(this.street);
+		}
+	}
+
+	/** Joue l'étape suivante. Rend faux s'il n'y en a plus dans cette rue. */
+	private async playNext(): Promise<boolean> {
+		const step = this.steps[this.next];
+		if (step === undefined) {
+			return false;
+		}
+		await this.view.playStep(step, this.street);
+		this.next += 1;
+		return true;
+	}
+
+	/** Passe à la rue suivante quand la rue courante est entièrement jouée. */
+	private async leaveStreet(): Promise<void> {
+		if (this.next >= this.steps.length && !this.inLastStreet) {
 			await this.view.streetDone(this.street);
 			this.street += 1;
 			this.next = 0;

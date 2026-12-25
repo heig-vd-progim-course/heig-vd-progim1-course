@@ -1,7 +1,7 @@
 // La bulle de Théa : son portrait, son émotion du moment, et ce qu'elle dit.
 // La région est annoncée par les lecteurs d'écran à chaque changement.
 
-import type { Mood } from "../application/messages.ts";
+import type { Mood } from "../application/moods.ts";
 import { vendorUrl } from "./assets.ts";
 
 export type Tone = "neutral" | "win" | "fail";
