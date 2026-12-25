@@ -38,6 +38,16 @@ if [ -f /workspace/.venv/bin/activate ]; then
 fi
 EOF
 
+## Install the Thealivery tools, with the browser of its interface tests
+(
+	cd outils/thealivery || exit
+	npm ci
+	npx playwright install --with-deps chromium
+)
+
+## Pre-pull the PlantUML image, used to draw the code of Thealivery
+docker pull plantuml/plantuml:1.2026 || true
+
 ## Pre-pull the Marp image so the first build is not the slow one
 docker pull marpteam/marp-cli:v4.1.1 || true
 

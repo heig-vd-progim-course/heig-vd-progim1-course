@@ -14,6 +14,10 @@
 			// Prefer the Maven wrapper when available
 			"installMaven": true,
 			"version": 21
+		},
+		// Necessaire pour construire et verifier le jeu Thealivery
+		"ghcr.io/devcontainers/features/node:1": {
+			"version": "26"
 		}
 	},
 	"customizations": {

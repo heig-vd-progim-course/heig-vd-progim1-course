@@ -31,11 +31,12 @@
 		"@eslint/js": "10.0.1",
 		"@lezer/highlight": "1.2.5",
 		"@playwright/test": "1.66.1",
-		"@stryker-mutator/core": "9.6.1",
-		"@stryker-mutator/vitest-runner": "9.6.1",
+		"@stryker-mutator/core": "10.2.0",
+		"@stryker-mutator/vitest-runner": "10.2.0",
 		"@types/jsdom": "30.0.0",
+		"@types/node": "26.6.12",
 		"@vitest/coverage-v8": "4.1.12",
-		"dependency-cruiser": "17.4.3",
+		"dependency-cruiser": "18.9.1",
 		"esbuild": "0.28.2",
 		"eslint": "10.15.0",
 		"eslint-plugin-sonarjs": "4.2.3",
@@ -49,6 +50,6 @@
 		"vitest": "4.1.12"
 	},
 	"engines": {
-		"node": ">=20.19"
+		"node": ">=22.12"
 	}
 }
