@@ -11,7 +11,7 @@ export const TILE = 16;
 export const CELL = 3;
 export const MARGIN = 1;
 
-export interface DrawOp {
+interface DrawOp {
 	readonly sprite: string;
 	/** En pixels, coin haut-gauche. */
 	readonly x: number;

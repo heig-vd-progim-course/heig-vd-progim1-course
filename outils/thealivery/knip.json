@@ -1,0 +1,7 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"entry": ["src/main.ts", "src/sandbox.ts", "scripts/*.{ts,mjs}"],
+	"project": ["src/**/*.ts", "tests/**/*.ts", "scripts/**/*"],
+	"ignoreDependencies": ["tplant"],
+	"ignoreBinaries": ["docker"]
+}

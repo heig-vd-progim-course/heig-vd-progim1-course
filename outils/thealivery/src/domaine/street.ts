@@ -23,7 +23,7 @@ export type Cell = "free" | ObstacleKind | "house" | "delivered" | "leaves";
 export type Cells = readonly (readonly Cell[])[];
 
 /** Le nombre de tasses commandées par chaque maison, 0 si elle n'en dit rien. */
-export type Orders = readonly (readonly number[])[];
+type Orders = readonly (readonly number[])[];
 
 export interface Street {
 	readonly rows: number;

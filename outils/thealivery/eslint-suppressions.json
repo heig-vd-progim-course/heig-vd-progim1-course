@@ -1,0 +1,197 @@
+{
+	".dependency-cruiser.cjs": {
+		"no-undef": {
+			"count": 1
+		}
+	},
+	"src/adaptateurs/board-layout.ts": {
+		"complexity": {
+			"count": 1
+		},
+		"max-depth": {
+			"count": 2
+		},
+		"max-lines-per-function": {
+			"count": 1
+		},
+		"max-statements": {
+			"count": 1
+		},
+		"sonarjs/cognitive-complexity": {
+			"count": 1
+		}
+	},
+	"src/adaptateurs/board-view.ts": {
+		"max-lines-per-function": {
+			"count": 1
+		},
+		"max-params": {
+			"count": 3
+		},
+		"max-statements": {
+			"count": 3
+		}
+	},
+	"src/adaptateurs/bubble-view.ts": {
+		"max-statements": {
+			"count": 1
+		}
+	},
+	"src/adaptateurs/cards-view.ts": {
+		"complexity": {
+			"count": 3
+		},
+		"max-lines": {
+			"count": 1
+		},
+		"max-lines-per-function": {
+			"count": 4
+		},
+		"max-statements": {
+			"count": 6
+		},
+		"sonarjs/cognitive-complexity": {
+			"count": 1
+		},
+		"sonarjs/no-nested-template-literals": {
+			"count": 1
+		},
+		"sonarjs/super-linear-regex": {
+			"count": 1
+		}
+	},
+	"src/adaptateurs/game-view.ts": {
+		"complexity": {
+			"count": 1
+		},
+		"max-lines": {
+			"count": 1
+		},
+		"max-lines-per-function": {
+			"count": 2
+		},
+		"max-params": {
+			"count": 1
+		},
+		"max-statements": {
+			"count": 5
+		},
+		"sonarjs/cognitive-complexity": {
+			"count": 1
+		},
+		"sonarjs/no-nested-conditional": {
+			"count": 5
+		}
+	},
+	"src/adaptateurs/markdown-reader.ts": {
+		"complexity": {
+			"count": 1
+		},
+		"max-lines-per-function": {
+			"count": 1
+		},
+		"max-statements": {
+			"count": 1
+		},
+		"sonarjs/argument-type": {
+			"count": 1
+		},
+		"sonarjs/super-linear-regex": {
+			"count": 3
+		}
+	},
+	"src/adaptateurs/mount.ts": {
+		"max-statements": {
+			"count": 1
+		}
+	},
+	"src/application/animator.ts": {
+		"complexity": {
+			"count": 1
+		},
+		"max-statements": {
+			"count": 1
+		},
+		"sonarjs/cognitive-complexity": {
+			"count": 1
+		}
+	},
+	"src/application/messages.ts": {
+		"complexity": {
+			"count": 2
+		}
+	},
+	"src/application/session.ts": {
+		"complexity": {
+			"count": 1
+		},
+		"max-statements": {
+			"count": 2
+		}
+	},
+	"src/domaine/cards.ts": {
+		"complexity": {
+			"count": 1
+		},
+		"max-lines-per-function": {
+			"count": 1
+		},
+		"max-statements": {
+			"count": 1
+		},
+		"sonarjs/cognitive-complexity": {
+			"count": 1
+		},
+		"sonarjs/super-linear-regex": {
+			"count": 2
+		}
+	},
+	"src/domaine/engine.ts": {
+		"complexity": {
+			"count": 1
+		},
+		"max-lines": {
+			"count": 1
+		},
+		"max-lines-per-function": {
+			"count": 1
+		},
+		"max-statements": {
+			"count": 1
+		}
+	},
+	"src/domaine/street.ts": {
+		"max-lines-per-function": {
+			"count": 1
+		},
+		"max-statements": {
+			"count": 2
+		}
+	},
+	"src/domaine/validation.ts": {
+		"complexity": {
+			"count": 2
+		},
+		"max-statements": {
+			"count": 2
+		}
+	},
+	"src/sandbox.ts": {
+		"max-lines-per-function": {
+			"count": 1
+		},
+		"max-statements": {
+			"count": 1
+		}
+	},
+	"tests/routines-et-tasses.test.ts": {
+		"sonarjs/no-alphabetical-sort": {
+			"count": 1
+		}
+	},
+	"tests/session.test.ts": {
+		"sonarjs/no-nested-assignment": {
+			"count": 1
+		}
+	}
+}

@@ -30,7 +30,7 @@ export interface Finish {
 }
 
 /** Au-delà de ce nombre d'essais ratés, l'aide place une carte par échec. */
-export const HELP_AFTER = 3;
+const HELP_AFTER = 3;
 
 export function starsFor(attempts: number, helped: boolean): number {
 	if (attempts === 1) {

@@ -6,7 +6,7 @@ import { vendorUrl } from "./assets.ts";
 
 export type Tone = "neutral" | "win" | "fail";
 
-export const READY_TEXT =
+const READY_TEXT =
 	"Je suis prête. Remettez ma tournée dans l'ordre, puis Exécuter.";
 
 export class BubbleView {

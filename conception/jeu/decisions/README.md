@@ -21,6 +21,7 @@ et le dit.
 | 0008 | [Le pixel art de Ninja Adventure](0008-pixel-art-ninja-adventure.md)                     | Acceptée |
 | 0009 | [Des diagrammes Mermaid dans la conception](0009-diagrammes-mermaid.md)                  | Acceptée |
 | 0010 | [Deux glisser-déposer séparés](0010-deux-glisser-deposer-separes.md)                     | Acceptée |
+| 0011 | [Des règles de code mesurées par des outils](0011-regles-mesurees-par-des-outils.md)     | Acceptée |
 
 ## Modèle
 

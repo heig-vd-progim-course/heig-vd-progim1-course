@@ -1,0 +1,230 @@
+@startuml
+title avant : adaptateurs
+left to right direction
+skinparam packageStyle rectangle
+package "adaptateurs/assets" {
+class "adaptateurs/assets.ts" as adaptateurs_assets_ts << (M,#f2c14e) module >> {
++vendorUrl(path: string): string
++scriptUrl(name: string): string
++loadAtlas(): Promise<Atlas>
+}
+interface Atlas {
+    +image: HTMLImageElement
+    +sprites: ReadonlyMap<string, readonly [number, number, number, number]>
+}
+}
+package "adaptateurs/board-layout" {
+class "adaptateurs/board-layout.ts" as adaptateurs_board_layout_ts << (M,#f2c14e) module >> {
++gridRows(text: string): string[][]
++seedOf(levelId: string, rows: readonly (readonly string[])[]): string
++drawObjects(levelId: string, rows: readonly (readonly string[])[]): { obstacles: Map<string, ObstacleKind>; houses: Map<string, string>; }
++obstacleChooser(levelId: string, gridText: string): (position: Position) => ObstacleKind
++widestCells(grids: readonly string[]): number
++cellCenter(position: Position): { x: number; y: number; }
++layoutStreet(levelId: string, gridText: string, minCellsW?: number): StreetLayout
+}
+interface DrawOp {
+    +sprite: string
+    +x: number
+    +y: number
+}
+interface StreetLayout {
+    +width: number
+    +height: number
+    +background: readonly DrawOp[]
+    +obstacles: ReadonlyMap<string, ObstacleKind>
+}
+}
+package "adaptateurs/board-view" {
+interface Sprite {
+    +row: number
+    +col: number
+    +direction: Direction
+    +scale: number
+    +alpha: number
+    +walking: boolean
+}
+class BoardView {
+    +canvas: HTMLCanvasElement
+    -atlas: Atlas
+    -layouts: readonly StreetLayout[]
+    -streets: readonly Street[]
+    -backgrounds: HTMLCanvasElement[]
+    -index: number
+    -cells: Cells
+    -thea: Sprite
+    -fx: "swim" | null
+    -mood: Mood | null
+    -tick: number
+    -frame: number
+    -visible: boolean
+    -observer: IntersectionObserver
+    +destroy(): void
+    -paint(layout: StreetLayout): HTMLCanvasElement
+    -sprite(ctx: CanvasRenderingContext2D, name: string, x: number, y: number, crop?: readonly [number, number, number, number] | undefined, size?: readonly [number, number] | undefined): void
+    +show(index: number): void
+    +setThea(state: TheaState): void
+    +face(direction: Direction): void
+    +setCells(cells: Cells): void
+    +setFx(fx: "swim" | null): void
+    +setMood(mood: Mood | null): void
+    +move(row: number, col: number, direction: Direction, scale?: number, alpha?: number): Promise<void>
+    -order(ctx: CanvasRenderingContext2D, n: number, x: number, y: number): void
+    -draw(): void
+}
+}
+package "adaptateurs/bubble-view" {
+class BubbleView {
+    +element: HTMLElement
+    -mood: HTMLImageElement
+    -face: HTMLElement
+    -text: HTMLElement
+    +say(text: string, tone?: Tone, mood?: Mood | null): void
+    +reset(): void
+}
+}
+package "adaptateurs/cards-view" {
+class "adaptateurs/cards-view.ts" as adaptateurs_cards_view_ts << (M,#f2c14e) module >> {
++cups(n: number): string
++el(tag: K, className: string, text?: string | undefined): HTMLElementTagNameMap[K]
+}
+interface CardLook {
+    +icon: string
+    +width: number
+    +height: number
+    +text: (target: string, card: CardSpec) => string
+}
+interface Drag {
+    +id: string
+    +startX: number
+    +startY: number
+    +dx: number
+    +dy: number
+    +moved: boolean
+    +ghost: HTMLElement | null
+    +mark: HTMLElement | null
+    +target: { zone: Zone; index: number; } | null
+}
+class CardsView {
+    +element: HTMLElement
+    -session: GameSession
+    -lists: HTMLOListElement[]
+    -wrap: HTMLElement
+    -aside: HTMLOListElement | null
+    -arrows: SVGSVGElement | null
+    -count: HTMLElement
+    -onMove: () => void
+    -jumpIds: readonly string[]
+    -disabled: boolean
+    -current: number | null
+    -failed: number | null
+    -activeJump: string | null
+    -drag: Drag | null
+    -resize: ResizeObserver
+    +destroy(): void
+    +setDisabled(disabled: boolean): void
+    +setCurrent(index: number | null, activeJump?: string | null): void
+    +setFailed(index: number | null): void
+    -cardText(card: CardSpec): string
+    -jumpColor(card: CardSpec): string
+    -headerNode(card: CardSpec): HTMLLIElement
+    -cardNode(card: CardSpec, index: number | null, number: number | null): HTMLLIElement
+    +render(focusId?: string | null): void
+    -drawArrows(): void
+    -moveCard(id: string, zone: Zone, index: number): void
+    -keydown(e: KeyboardEvent): void
+    -pointerdown(e: PointerEvent): void
+    -pointermove(e: PointerEvent): void
+    -pointerup(): void
+}
+}
+package "adaptateurs/game-view" {
+class "adaptateurs/game-view.ts" as adaptateurs_game_view_ts << (M,#f2c14e) module >> {
++button(label: string, className?: string): HTMLButtonElement
+}
+class GameView {
+    +element: HTMLElement
+    -session: GameSession
+    -board: BoardView
+    -bubble: BubbleView
+    -cards: CardsView
+    -streetButtons: HTMLElement
+    -runButton: HTMLButtonElement
+    -stepButton: HTMLButtonElement
+    -resetButton: HTMLButtonElement
+    -soundButton: HTMLButtonElement
+    -attempts: HTMLSpanElement
+    -stars: HTMLSpanElement
+    -hint: HTMLParagraphElement
+    -slate: HTMLElement | null
+    -animator: Animator | null
+    -animating: boolean
+    -streetState: ("" | "fail" | "done")[]
+    -unsubscribeSound: () => void
+    +destroy(): void
+    -renderSound(): void
+    -renderStars(): void
+    -renderStreets(): void
+    -showStreet(index: number): void
+    -renderSlate(cups: number, changed?: boolean): void
+    -updateButtons(): void
+    -reset(bubble: boolean): void
+    -play(stepping: boolean): Promise<void>
+    -enterHouse(row: number, col: number, direction: Direction, cells: Cells): Promise<void>
+    -playStep(step: Step): Promise<void>
+    -finish(): void
+}
+}
+package "adaptateurs/level-reader" {
+class "adaptateurs/level-reader.ts" as adaptateurs_level_reader_ts << (M,#f2c14e) module >> {
++readLevel(element: HTMLElement): RawLevel
+}
+}
+package "adaptateurs/markdown-reader" {
+class "adaptateurs/markdown-reader.ts" as adaptateurs_markdown_reader_ts << (M,#f2c14e) module >> {
++readMarkdownLevel(source: string, fallbackId: string): RawLevel
+}
+}
+package "adaptateurs/mount" {
+class "adaptateurs/mount.ts" as adaptateurs_mount_ts << (M,#f2c14e) module >> {
++mountLevel(container: HTMLElement, raw: RawLevel, usedIds?: ReadonlySet<string>): Promise<Mounted>
+}
+interface Mounted {
+    +destroy(): void
+}
+}
+package "adaptateurs/progress-store" {
+class "adaptateurs/progress-store.ts" as adaptateurs_progress_store_ts << (M,#f2c14e) module >> {
++read(key: string): string | null
++write(key: string, value: string): void
+}
+}
+package "adaptateurs/random" {
+class "adaptateurs/random.ts" as adaptateurs_random_ts << (M,#f2c14e) module >> {
++hash(text: string): number
++seededRandom(seed: string): Random
+}
+interface Random {
+    +random(): number
+    +choice(items: readonly T[]): T
+    +randrange(start: number, stop: number): number
+}
+}
+package "adaptateurs/sound-player" {
+class "adaptateurs/sound-player.ts" as adaptateurs_sound_player_ts << (M,#f2c14e) module >> {
++soundOn(): boolean
++setSound(on: boolean): void
++onSoundChange(listener: (on: boolean) => void): () => void
++play(sound: Sound): void
+}
+}
+StreetLayout --> "*" DrawOp
+BoardView --> "1" Atlas
+BoardView --> "*" StreetLayout
+BoardView --> "1" Sprite
+BoardView --> "1" StreetLayout
+CardsView --> "1" Drag
+GameView --> "1" BoardView
+GameView --> "1" BubbleView
+GameView --> "1" CardsView
+@enduml

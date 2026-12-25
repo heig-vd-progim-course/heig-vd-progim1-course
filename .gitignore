@@ -43,6 +43,10 @@ docs/presentations/
 # Dependances et rapports des essais dans `outils/`
 node_modules/
 coverage/
+.stryker-tmp/
+reports/
+test-results/
+playwright-report/
 
 ## Vidéos
 # Fichiers intermediaires de Manim dans `materiel/*/videos/` : seuls les MP4

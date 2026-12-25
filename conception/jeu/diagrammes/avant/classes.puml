@@ -1,0 +1,497 @@
+@startuml
+title avant : classes
+left to right direction
+skinparam packageStyle rectangle
+package "adaptateurs/assets" {
+class "adaptateurs/assets.ts" as adaptateurs_assets_ts << (M,#f2c14e) module >> {
++vendorUrl(path: string): string
++scriptUrl(name: string): string
++loadAtlas(): Promise<Atlas>
+}
+interface Atlas {
+    +image: HTMLImageElement
+    +sprites: ReadonlyMap<string, readonly [number, number, number, number]>
+}
+}
+package "adaptateurs/board-layout" {
+class "adaptateurs/board-layout.ts" as adaptateurs_board_layout_ts << (M,#f2c14e) module >> {
++gridRows(text: string): string[][]
++seedOf(levelId: string, rows: readonly (readonly string[])[]): string
++drawObjects(levelId: string, rows: readonly (readonly string[])[]): { obstacles: Map<string, ObstacleKind>; houses: Map<string, string>; }
++obstacleChooser(levelId: string, gridText: string): (position: Position) => ObstacleKind
++widestCells(grids: readonly string[]): number
++cellCenter(position: Position): { x: number; y: number; }
++layoutStreet(levelId: string, gridText: string, minCellsW?: number): StreetLayout
+}
+interface DrawOp {
+    +sprite: string
+    +x: number
+    +y: number
+}
+interface StreetLayout {
+    +width: number
+    +height: number
+    +background: readonly DrawOp[]
+    +obstacles: ReadonlyMap<string, ObstacleKind>
+}
+}
+package "adaptateurs/board-view" {
+interface Sprite {
+    +row: number
+    +col: number
+    +direction: Direction
+    +scale: number
+    +alpha: number
+    +walking: boolean
+}
+class BoardView {
+    +canvas: HTMLCanvasElement
+    -atlas: Atlas
+    -layouts: readonly StreetLayout[]
+    -streets: readonly Street[]
+    -backgrounds: HTMLCanvasElement[]
+    -index: number
+    -cells: Cells
+    -thea: Sprite
+    -fx: "swim" | null
+    -mood: Mood | null
+    -tick: number
+    -frame: number
+    -visible: boolean
+    -observer: IntersectionObserver
+    +destroy(): void
+    -paint(layout: StreetLayout): HTMLCanvasElement
+    -sprite(ctx: CanvasRenderingContext2D, name: string, x: number, y: number, crop?: readonly [number, number, number, number] | undefined, size?: readonly [number, number] | undefined): void
+    +show(index: number): void
+    +setThea(state: TheaState): void
+    +face(direction: Direction): void
+    +setCells(cells: Cells): void
+    +setFx(fx: "swim" | null): void
+    +setMood(mood: Mood | null): void
+    +move(row: number, col: number, direction: Direction, scale?: number, alpha?: number): Promise<void>
+    -order(ctx: CanvasRenderingContext2D, n: number, x: number, y: number): void
+    -draw(): void
+}
+}
+package "adaptateurs/bubble-view" {
+class BubbleView {
+    +element: HTMLElement
+    -mood: HTMLImageElement
+    -face: HTMLElement
+    -text: HTMLElement
+    +say(text: string, tone?: Tone, mood?: Mood | null): void
+    +reset(): void
+}
+}
+package "adaptateurs/cards-view" {
+class "adaptateurs/cards-view.ts" as adaptateurs_cards_view_ts << (M,#f2c14e) module >> {
++cups(n: number): string
++el(tag: K, className: string, text?: string | undefined): HTMLElementTagNameMap[K]
+}
+interface CardLook {
+    +icon: string
+    +width: number
+    +height: number
+    +text: (target: string, card: CardSpec) => string
+}
+interface Drag {
+    +id: string
+    +startX: number
+    +startY: number
+    +dx: number
+    +dy: number
+    +moved: boolean
+    +ghost: HTMLElement | null
+    +mark: HTMLElement | null
+    +target: { zone: Zone; index: number; } | null
+}
+class CardsView {
+    +element: HTMLElement
+    -session: GameSession
+    -lists: HTMLOListElement[]
+    -wrap: HTMLElement
+    -aside: HTMLOListElement | null
+    -arrows: SVGSVGElement | null
+    -count: HTMLElement
+    -onMove: () => void
+    -jumpIds: readonly string[]
+    -disabled: boolean
+    -current: number | null
+    -failed: number | null
+    -activeJump: string | null
+    -drag: Drag | null
+    -resize: ResizeObserver
+    +destroy(): void
+    +setDisabled(disabled: boolean): void
+    +setCurrent(index: number | null, activeJump?: string | null): void
+    +setFailed(index: number | null): void
+    -cardText(card: CardSpec): string
+    -jumpColor(card: CardSpec): string
+    -headerNode(card: CardSpec): HTMLLIElement
+    -cardNode(card: CardSpec, index: number | null, number: number | null): HTMLLIElement
+    +render(focusId?: string | null): void
+    -drawArrows(): void
+    -moveCard(id: string, zone: Zone, index: number): void
+    -keydown(e: KeyboardEvent): void
+    -pointerdown(e: PointerEvent): void
+    -pointermove(e: PointerEvent): void
+    -pointerup(): void
+}
+}
+package "adaptateurs/game-view" {
+class "adaptateurs/game-view.ts" as adaptateurs_game_view_ts << (M,#f2c14e) module >> {
++button(label: string, className?: string): HTMLButtonElement
+}
+class GameView {
+    +element: HTMLElement
+    -session: GameSession
+    -board: BoardView
+    -bubble: BubbleView
+    -cards: CardsView
+    -streetButtons: HTMLElement
+    -runButton: HTMLButtonElement
+    -stepButton: HTMLButtonElement
+    -resetButton: HTMLButtonElement
+    -soundButton: HTMLButtonElement
+    -attempts: HTMLSpanElement
+    -stars: HTMLSpanElement
+    -hint: HTMLParagraphElement
+    -slate: HTMLElement | null
+    -animator: Animator | null
+    -animating: boolean
+    -streetState: ("" | "fail" | "done")[]
+    -unsubscribeSound: () => void
+    +destroy(): void
+    -renderSound(): void
+    -renderStars(): void
+    -renderStreets(): void
+    -showStreet(index: number): void
+    -renderSlate(cups: number, changed?: boolean): void
+    -updateButtons(): void
+    -reset(bubble: boolean): void
+    -play(stepping: boolean): Promise<void>
+    -enterHouse(row: number, col: number, direction: Direction, cells: Cells): Promise<void>
+    -playStep(step: Step): Promise<void>
+    -finish(): void
+}
+}
+package "adaptateurs/level-reader" {
+class "adaptateurs/level-reader.ts" as adaptateurs_level_reader_ts << (M,#f2c14e) module >> {
++readLevel(element: HTMLElement): RawLevel
+}
+}
+package "adaptateurs/markdown-reader" {
+class "adaptateurs/markdown-reader.ts" as adaptateurs_markdown_reader_ts << (M,#f2c14e) module >> {
++readMarkdownLevel(source: string, fallbackId: string): RawLevel
+}
+}
+package "adaptateurs/mount" {
+class "adaptateurs/mount.ts" as adaptateurs_mount_ts << (M,#f2c14e) module >> {
++mountLevel(container: HTMLElement, raw: RawLevel, usedIds?: ReadonlySet<string>): Promise<Mounted>
+}
+interface Mounted {
+    +destroy(): void
+}
+}
+package "adaptateurs/progress-store" {
+class "adaptateurs/progress-store.ts" as adaptateurs_progress_store_ts << (M,#f2c14e) module >> {
++read(key: string): string | null
++write(key: string, value: string): void
+}
+}
+package "adaptateurs/random" {
+class "adaptateurs/random.ts" as adaptateurs_random_ts << (M,#f2c14e) module >> {
++hash(text: string): number
++seededRandom(seed: string): Random
+}
+interface Random {
+    +random(): number
+    +choice(items: readonly T[]): T
+    +randrange(start: number, stop: number): number
+}
+}
+package "adaptateurs/sound-player" {
+class "adaptateurs/sound-player.ts" as adaptateurs_sound_player_ts << (M,#f2c14e) module >> {
++soundOn(): boolean
++setSound(on: boolean): void
++onSoundChange(listener: (on: boolean) => void): () => void
++play(sound: Sound): void
+}
+}
+package "application/animator" {
+interface AnimatorView {
+    +showStreet(index: number): Promise<void>
+    +playStep(step: Step, street: number): Promise<void>
+    +streetDone(index: number): Promise<void>
+}
+class Animator {
+    -street: number
+    -next: number
+    -shown: number
+    -stopped: boolean
+    -busy: boolean
+    -run: LevelRun
+    -view: AnimatorView
+    +playing: boolean
+    -isStopped(): boolean
+    +stop(): void
+    +play(stepping?: boolean): Promise<PlayResult>
+    -loop(stepping: boolean): Promise<PlayResult>
+    -endOfStreet(length: number): Promise<void>
+}
+}
+package "application/messages" {
+class "application/messages.ts" as application_messages_ts << (M,#f2c14e) module >> {
++remaining(houses: number, leaves: number): string
++theaSays(outcome: Outcome, street?: number, streetCount?: number): string
++levelErrorMessage(error: LevelError, streetCount?: number): string
++describe(error: LevelError): string
++solutionFails(outcome: { readonly kind: "failure"; readonly reason: CardFailureReason; readonly cardIndex: number; } | { readonly kind: "failure"; readonly reason: "ROUND_NOT_FINISHED"; readonly houses: number; readonly leaves: number; } | { ...; }, card: number | null): string
++cups(card: CardSpec): string
++stepSays(step: Step, program: readonly CardSpec[], withCups?: boolean): string | null
++moodOf(outcome: Outcome): Mood
++helpSays(locked: number): string
+}
+}
+package "application/session" {
+class "application/session.ts" as application_session_ts << (M,#f2c14e) module >> {
++starsFor(attempts: number, helped: boolean): number
++shuffleApart(cards: readonly CardSpec[], solution: readonly CardSpec[], random: () => number): CardSpec[]
+}
+interface ProgressStore {
+    +getStars(levelId: string): number
+    +setStars(levelId: string, stars: number): void
+}
+interface Finish {
+    +outcome: Outcome
+    +streetIndex: number
+    +attempts: number
+    +stars: number | null
+    +helped: boolean
+    +failedCard: number | null
+}
+class GameSession {
+    +level: LevelSpec
+    -solution: readonly CardSpec[]
+    -random: () => number
+    -store: ProgressStore | null
+    -homes: ReadonlyMap<string, number>
+    -headers: readonly (CardSpec | null)[]
+    -listeners: (() => void)[]
+    -_program: CardSpec[]
+    -_aside: CardSpec[]
+    -_state: SessionState
+    -_attempts: number
+    -_locked: Set<string>
+    -lastRun: LevelRun | null
+    +program: readonly CardSpec[]
+    +aside: readonly CardSpec[]
+    +state: SessionState
+    +attempts: number
+    +locked: number
+    +stars: number
+    +isLocked(id: string): boolean
+    +zoneOf(id: string): number
+    +subscribe(listener: () => void): () => void
+    -changed(): void
+    -inZone(list: readonly CardSpec[], zone: number): CardSpec[]
+    -assemble(bodies: readonly (readonly CardSpec[])[]): void
+    +move(id: string, zone: Zone, index: number): boolean
+    +shuffle(): void
+    +start(): LevelRun | null
+    +cancel(): void
+    +finish(): Finish | null
+    -help(): boolean
+}
+}
+package "domaine/cards" {
+class "domaine/cards.ts" as domaine_cards_ts << (M,#f2c14e) module >> {
++isJump(type: CardType): boolean
++isHeader(card: CardSpec): boolean
++parseCard(text: string, index: number): ParseCardResult
+}
+interface CardSpec {
+    +id: string
+    +type: CardType
+    +trap: boolean
+    +target?: string
+    +amount?: number
+}
+}
+package "domaine/engine" {
+class "domaine/engine.ts" as domaine_engine_ts << (M,#f2c14e) module >> {
++jump(thea: TheaState, pc: number, target: number | undefined): Effect
++withCell(cells: Cells, thea: TheaState, cell: Cell | undefined): Cells
++run(street: Street, program: Program): Trace
++runLevel(level: LevelSpec, program: Program): LevelRun
+}
+interface Step {
+    +cardIndex: number
+    +event: StepEvent
+    +thea: TheaState
+    +cells: Cells
+    +jumped: boolean
+    +returnTo?: number
+}
+interface Trace {
+    +steps: readonly Step[]
+    +outcome: Outcome
+}
+interface Effect {
+    +event: StepEvent
+    +thea: TheaState
+    +cell?: Cell
+    +next: number
+    +failure?: CardFailureReason
+    +call?: Frame
+}
+interface Frame {
+    +header: number
+    +returnTo: number
+}
+interface Machine {
+    +street: Street
+    +thea: TheaState
+    +cells: Cells
+    +pc: number
+    +card: CardSpec
+    +indexOf: (id: string | undefined) => number | undefined
+}
+interface LevelRun {
+    +traces: readonly Trace[]
+    +outcome: Outcome
+    +streetIndex: number
+}
+}
+package "domaine/level" {
+class "domaine/level.ts" as domaine_level_ts << (M,#f2c14e) module >> {
++solutionOf(level: LevelSpec): readonly CardSpec[]
++usesCups(level: LevelSpec): boolean
++hasTraps(level: LevelSpec): boolean
+}
+interface LevelSpec {
+    +id: string
+    +instruction: string
+    +streets: readonly Street[]
+    +cards: readonly CardSpec[]
+}
+}
+package "domaine/program" {
+class "domaine/program.ts" as domaine_program_ts << (M,#f2c14e) module >> {
++zonesOf(program: readonly CardSpec[]): Zone[]
++homeZones(program: readonly CardSpec[]): Map<string, number>
++cardNumbers(program: readonly CardSpec[]): (number | null)[]
++cardCount(program: readonly CardSpec[]): number
+}
+interface Zone {
+    +header: CardSpec | null
+    +start: number
+    +end: number
+}
+}
+package "domaine/street" {
+class "domaine/street.ts" as domaine_street_ts << (M,#f2c14e) module >> {
++turnRight(direction: Direction): Direction
++turnLeft(direction: Direction): Direction
++ahead(position: Position, direction: Direction): Position
++isInside(street: Street, position: Position): boolean
++cellAt(cells: Cells, position: Position): Cell
++orderAt(street: Street, position: Position): number
++count(cells: Cells, cell: Cell): number
++parseStreet(text: string, chooseObstacle?: ObstacleChooser): ParseStreetResult
+}
+interface Position {
+    +row: number
+    +col: number
+}
+interface TheaState {
+    +position: Position
+    +direction: Direction
+    +cups: number
+}
+interface Street {
+    +rows: number
+    +cols: number
+    +cells: Cells
+    +orders: Orders
+    +start: TheaState
+}
+}
+package "domaine/validation" {
+class "domaine/validation.ts" as domaine_validation_ts << (M,#f2c14e) module >> {
++validateLevel(raw: RawLevel, options?: ValidationOptions): ValidationResult
++parseStreets(grids: readonly string[], options: ValidationOptions, errors: LevelError[]): Street[]
++parseCards(lines: readonly string[], errors: LevelError[]): CardSpec[]
++checkLabels(cards: readonly CardSpec[], errors: LevelError[]): void
++checkRoutines(cards: readonly CardSpec[], errors: LevelError[]): void
+}
+interface RawLevel {
+    +id: string | null
+    +instruction: string
+    +grids: readonly string[]
+    +cards: readonly string[]
+}
+interface ValidationOptions {
+    +usedIds?: ReadonlySet<string>
+    +chooseObstacle?: (street: number, position: Position) => ObstacleKind
+}
+}
+package "main" {
+class "main.ts" as main_ts << (M,#f2c14e) module >> {
++setupLevels(): void
+}
+}
+package "sandbox-example" {
+}
+package "sandbox" {
+class "sandbox.ts" as sandbox_ts << (M,#f2c14e) module >> {
++loadDraft(): string
++saveDraft(text: string): void
++setup(root: HTMLElement): void
++setupAll(): void
+}
+}
+TheaState --> "1" Position
+Street --> "1" TheaState
+StreetLayout --> "*" DrawOp
+Zone --> "1" CardSpec
+LevelSpec --> "*" Street
+LevelSpec --> "*" CardSpec
+Step --> "1" TheaState
+Trace --> "*" Step
+Effect --> "1" TheaState
+Effect --> "1" Frame
+Machine --> "1" Street
+Machine --> "1" TheaState
+Machine --> "1" CardSpec
+LevelRun --> "*" Trace
+ValidationOptions --> "1" Position
+BoardView --> "1" Atlas
+BoardView --> "*" StreetLayout
+BoardView --> "*" Street
+BoardView --> "1" Sprite
+BoardView --> "1" StreetLayout
+BoardView --> "1" TheaState
+GameSession --> "1" LevelSpec
+GameSession --> "*" CardSpec
+GameSession --> "1" ProgressStore
+GameSession --> "1" CardSpec
+GameSession --> "1" LevelRun
+GameSession --> "1" Zone
+GameSession --> "1" Finish
+CardLook --> "1" CardSpec
+Drag --> "1" Zone
+CardsView --> "1" GameSession
+CardsView --> "1" Drag
+CardsView --> "1" CardSpec
+CardsView --> "1" Zone
+AnimatorView --> "1" Step
+Animator --> "1" LevelRun
+Animator --> "1" AnimatorView
+GameView --> "1" GameSession
+GameView --> "1" BoardView
+GameView --> "1" BubbleView
+GameView --> "1" CardsView
+GameView --> "1" Animator
+GameView --> "1" Step
+@enduml

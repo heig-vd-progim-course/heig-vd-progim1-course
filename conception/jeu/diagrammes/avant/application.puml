@@ -1,0 +1,94 @@
+@startuml
+title avant : application
+left to right direction
+skinparam packageStyle rectangle
+package "application/animator" {
+interface AnimatorView {
+    +showStreet(index: number): Promise<void>
+    +playStep(step: Step, street: number): Promise<void>
+    +streetDone(index: number): Promise<void>
+}
+class Animator {
+    -street: number
+    -next: number
+    -shown: number
+    -stopped: boolean
+    -busy: boolean
+    -run: LevelRun
+    -view: AnimatorView
+    +playing: boolean
+    -isStopped(): boolean
+    +stop(): void
+    +play(stepping?: boolean): Promise<PlayResult>
+    -loop(stepping: boolean): Promise<PlayResult>
+    -endOfStreet(length: number): Promise<void>
+}
+}
+package "application/messages" {
+class "application/messages.ts" as application_messages_ts << (M,#f2c14e) module >> {
++remaining(houses: number, leaves: number): string
++theaSays(outcome: Outcome, street?: number, streetCount?: number): string
++levelErrorMessage(error: LevelError, streetCount?: number): string
++describe(error: LevelError): string
++solutionFails(outcome: { readonly kind: "failure"; readonly reason: CardFailureReason; readonly cardIndex: number; } | { readonly kind: "failure"; readonly reason: "ROUND_NOT_FINISHED"; readonly houses: number; readonly leaves: number; } | { ...; }, card: number | null): string
++cups(card: CardSpec): string
++stepSays(step: Step, program: readonly CardSpec[], withCups?: boolean): string | null
++moodOf(outcome: Outcome): Mood
++helpSays(locked: number): string
+}
+}
+package "application/session" {
+class "application/session.ts" as application_session_ts << (M,#f2c14e) module >> {
++starsFor(attempts: number, helped: boolean): number
++shuffleApart(cards: readonly CardSpec[], solution: readonly CardSpec[], random: () => number): CardSpec[]
+}
+interface ProgressStore {
+    +getStars(levelId: string): number
+    +setStars(levelId: string, stars: number): void
+}
+interface Finish {
+    +outcome: Outcome
+    +streetIndex: number
+    +attempts: number
+    +stars: number | null
+    +helped: boolean
+    +failedCard: number | null
+}
+class GameSession {
+    +level: LevelSpec
+    -solution: readonly CardSpec[]
+    -random: () => number
+    -store: ProgressStore | null
+    -homes: ReadonlyMap<string, number>
+    -headers: readonly (CardSpec | null)[]
+    -listeners: (() => void)[]
+    -_program: CardSpec[]
+    -_aside: CardSpec[]
+    -_state: SessionState
+    -_attempts: number
+    -_locked: Set<string>
+    -lastRun: LevelRun | null
+    +program: readonly CardSpec[]
+    +aside: readonly CardSpec[]
+    +state: SessionState
+    +attempts: number
+    +locked: number
+    +stars: number
+    +isLocked(id: string): boolean
+    +zoneOf(id: string): number
+    +subscribe(listener: () => void): () => void
+    -changed(): void
+    -inZone(list: readonly CardSpec[], zone: number): CardSpec[]
+    -assemble(bodies: readonly (readonly CardSpec[])[]): void
+    +move(id: string, zone: Zone, index: number): boolean
+    +shuffle(): void
+    +start(): LevelRun | null
+    +cancel(): void
+    +finish(): Finish | null
+    -help(): boolean
+}
+}
+GameSession --> "1" ProgressStore
+GameSession --> "1" Finish
+Animator --> "1" AnimatorView
+@enduml
