@@ -1,0 +1,151 @@
+@startuml
+title cible : modules, classes et dépendances prévus
+' Écrit à la main avant le refactor du 25 décembre 2026.
+left to right direction
+skinparam packageStyle rectangle
+
+package "domaine" {
+  package "domaine/cards" {
+    interface CardSpec
+  }
+  package "domaine/card-parser" {
+    class "parseCard()" as parseCard << (M,#f2c14e) >>
+  }
+  package "domaine/program" {
+    interface Section
+  }
+  package "domaine/street" {
+    interface Street
+    interface TheaState
+    interface Position
+  }
+  package "domaine/street-parser" {
+    class "parseStreet()" as parseStreet << (M,#f2c14e) >>
+  }
+  package "domaine/level" {
+    interface LevelSpec
+  }
+  package "domaine/trace" {
+    interface Step
+    interface Trace
+    interface LevelRun
+  }
+  package "domaine/effects" {
+    interface Situation
+    interface Effect
+    class "applyCard()" as applyCard << (M,#f2c14e) >>
+  }
+  package "domaine/engine" {
+    class Execution
+  }
+  package "domaine/shuffle" {
+    class "shuffleApart()" as shuffleApart << (M,#f2c14e) >>
+  }
+  package "domaine/round" {
+    class Round << agrégat >>
+    class ProgramShape
+  }
+  package "domaine/validation" {
+    interface RawLevel
+  }
+  package "domaine/jump-rules" {
+    class "checkJumps()" as checkJumps << (M,#f2c14e) >>
+  }
+}
+
+package "application" {
+  package "application/session" {
+    class GameSession
+    interface Finish
+  }
+  package "application/ports" {
+    interface ProgressStore
+    interface SoundPort
+  }
+  package "application/animator" {
+    class Animator
+    interface AnimatorView
+  }
+  package "application/french" {
+  }
+  package "application/moods" {
+  }
+  package "application/thea-messages" {
+  }
+  package "application/level-messages" {
+  }
+}
+
+package "adaptateurs" {
+  package "adaptateurs/jeu/game-view" {
+    class GameView
+  }
+  package "adaptateurs/jeu/game-controller" {
+    class GameController << médiateur >>
+  }
+  package "adaptateurs/jeu/step-player" {
+    class StepPlayer
+  }
+  package "adaptateurs/jeu/bubble-view" {
+    class BubbleView
+  }
+  package "adaptateurs/jeu/controls-view" {
+    class ControlsView
+  }
+  package "adaptateurs/jeu/street-tabs" {
+    class StreetTabs
+  }
+  package "adaptateurs/jeu/slate-view" {
+    class SlateView
+  }
+  package "adaptateurs/cartes/cards-view" {
+    class CardsView
+  }
+  package "adaptateurs/cartes/card-zones" {
+    class CardZones
+  }
+  package "adaptateurs/cartes/card-drag" {
+    class CardDrag
+  }
+  package "adaptateurs/cartes/jump-arrows" {
+    class JumpArrows
+  }
+  package "adaptateurs/plateau/board-view" {
+    class BoardView
+  }
+  package "adaptateurs/plateau/thea-sprite" {
+    class TheaSprite
+  }
+  package "adaptateurs/plateau/sprite-sheet" {
+    class SpriteSheet
+  }
+  package "adaptateurs/navigateur/sound-player" {
+    class SoundPlayer
+  }
+}
+
+GameController --> GameSession
+GameController --> Animator
+GameController --> StepPlayer
+GameController --> CardsView
+GameController --> SoundPort
+GameView --> GameController
+StepPlayer --> BoardView
+StepPlayer --> BubbleView
+StepPlayer --> SlateView
+CardsView --> CardZones
+CardsView --> CardDrag
+CardsView --> JumpArrows
+BoardView --> TheaSprite
+BoardView --> SpriteSheet
+SoundPlayer ..|> SoundPort
+Animator --> AnimatorView
+Animator --> LevelRun
+GameSession --> Round
+GameSession --> ProgressStore
+Round --> ProgramShape
+Round --> CardSpec
+Execution --> Street
+Trace --> Step
+LevelRun --> Trace
+@enduml
