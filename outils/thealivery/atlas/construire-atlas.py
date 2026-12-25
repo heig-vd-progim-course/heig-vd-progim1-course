@@ -64,6 +64,16 @@ def ripples_without_water():
     img.putdata([(0, 0, 0, 0) if px == water else px for px in img.getdata()])
     return img
 
+def dashes(vertical):
+    """Une tuile de la grille en tirets, dessinée ici : elle n'est pas dans le
+    pack. Les mêmes tirets que dans generer.py."""
+    img = Image.new("RGBA", (T, T))
+    for a in range(T):
+        if a % 8 < 5:
+            for b in (T // 2 - 1, T // 2):
+                img.putpixel((b, a) if vertical else (a, b), (62, 112, 48, 255))
+    return img
+
 # Tuiles de route : (colonne, ligne) dans TilesetFloor, comme dans generer.py
 PATH_TILES = [(12, 8), (12, 7), (12, 9), (13, 8), (11, 8), (11, 7), (13, 7), (11, 9), (13, 9),
               (14, 8), (12, 10), (14, 7), (14, 9), (11, 10), (13, 10), (14, 10),
@@ -73,6 +83,8 @@ sprites = {
     "grass": tile(FLOOR, 11, 12),
     **{f"grass-detail-{i}": tile(FLOOR, c, 12) for i, c in enumerate((12, 13, 14, 15))},
     **{f"floor:{c},{r}": tile(FLOOR, c, r) for c, r in PATH_TILES},
+    "grid-h": dashes(False),
+    "grid-v": dashes(True),
     # Boutique, maison de pierre, pignon orange
     **{f"house-{i}": tile(HOUSE, c, 0, 3, 3) for i, c in enumerate((16, 23, 26))},
     "pond": recolor(tile(WATER, 0, 6, 3, 3)),

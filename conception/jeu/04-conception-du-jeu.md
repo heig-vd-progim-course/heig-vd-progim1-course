@@ -453,7 +453,7 @@ novembre 2026 :
 | Obstacles  | Au hasard : une mare, où Théa tombe et nage, ou un trou, où elle tombe                           |
 | Feuilles   | `TeaLeaf`                                                                                        |
 | Charrette  | **Abandonnée** : le pack ne la dessine que d'un seul côté                                        |
-| Décor      | Au hasard : quatre arbres, une souche, et fleurs et herbes hautes tuile par tuile ; sans rochers |
+| Décor      | Au hasard : arbres aux croisements de la grille ; souche, fleurs, herbes hautes tuile par tuile  |
 
 Les images sont dans [`niveaux/`](niveaux/), produites par
 [`niveaux/generer.py`](niveaux/generer.py) à partir du pack. Les rues font trois
@@ -566,6 +566,13 @@ dessus, et leur porte ouvre sur l'intersection. Une **dalle** (tuile 3/15 de
 `Interior/TilesetInteriorFloor`, sans son fond brun clair) marque devant la
 porte l'endroit où Théa livre. La place au-dessus de chaque maison est réservée
 pour qu'aucun arbre ne pousse dans le toit.
+
+Le 25 décembre 2026, après une remarque (on ne voyait pas de combien Théa avance
+en une fois), une **grille en tirets** est tracée sur l'herbe. Ses lignes passent
+à mi-chemin entre deux intersections : un pas va d'un carreau au suivant. Les
+**arbres** apparaissent toujours au hasard, mais seulement aux croisements de la
+grille, une fois sur deux : ailleurs, ils cachaient les lignes et brouillaient
+la mesure. Les autres plantes restent n'importe où sur l'herbe.
 
 ## Fonctions et variables avec les sauts
 

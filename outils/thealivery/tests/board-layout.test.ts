@@ -87,6 +87,47 @@ describe("layoutStreet", () => {
 		}
 	});
 
+	it("trace la grille sur l'herbe seulement, à mi-chemin entre les intersections", () => {
+		const { background } = layoutStreet("s01", "T> . M\n. ~ .\n. . .");
+		const roads = new Set(
+			background
+				.filter((op) => op.sprite.startsWith("floor:"))
+				.map((op) => `${String(op.x)},${String(op.y)}`),
+		);
+		const grid = background.filter((op) => op.sprite.startsWith("grid-"));
+		const step =
+			cellCenter({ row: 0, col: 1 }).x - cellCenter({ row: 0, col: 0 }).x;
+		expect(grid.length).toBeGreaterThan(0);
+		for (const op of grid) {
+			expect(roads.has(`${String(op.x)},${String(op.y)}`)).toBe(false);
+			const middle = (op.sprite === "grid-v" ? op.x : op.y) + TILE / 2;
+			expect(
+				(middle + step / 2 - cellCenter({ row: 0, col: 0 }).x) % step,
+			).toBe(0);
+		}
+	});
+
+	it("ne plante des arbres qu'aux croisements de la grille, et pas à tous", () => {
+		const step = 2 * CELL * TILE;
+		let trees = 0;
+		let crossings = 0;
+		for (const id of ["a", "b", "c", "d", "e"]) {
+			const layout = layoutStreet(id, "T> . M\n. . .\nM . M");
+			crossings +=
+				Math.ceil(layout.width / step) * Math.ceil(layout.height / step);
+			for (const op of layout.background) {
+				if (/^decor-[0-3]$/u.test(op.sprite)) {
+					trees += 1;
+					// Le centre de l'arbre, 2 tuiles sur 2, est sur les deux lignes
+					expect((op.x + TILE) % step).toBe((CELL * TILE) / 2);
+					expect((op.y + TILE) % step).toBe((CELL * TILE) / 2);
+				}
+			}
+		}
+		expect(trees).toBeGreaterThan(0);
+		expect(trees).toBeLessThan(crossings);
+	});
+
 	it("tire les obstacles comme le domaine les voit", () => {
 		const grid = "T> ~ ~\n~ . ~";
 		const layout = layoutStreet("s03", grid);

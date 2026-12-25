@@ -63,10 +63,22 @@ def recolor(img):
 POND = recolor(tile(WATER, 0, 6, 3, 3))
 PIT = tile(HOLE, 0, 0, 3, 3)
 LEAF = Image.open(os.path.join(P, "Items", "Food", "TeaLeaf.png")).convert("RGBA")
-# Décor : quatre arbres (2 x 2), deux fleurs, une souche et deux touffes d'herbe
-# haute, chacune sur une seule tuile. Les rochers ont été retirés.
-DECOR = [tile(NATURE, 0, 0, 2, 2), tile(NATURE, 2, 0, 2, 2), tile(NATURE, 14, 0, 2, 2), tile(NATURE, 6, 8, 2, 2),
-         tile(NATURE, 0, 11), tile(NATURE, 1, 11), tile(NATURE, 4, 8), tile(NATURE, 4, 10), tile(NATURE, 5, 10)]
+# Décor : quatre arbres (2 x 2), seulement aux croisements de la grille ; deux
+# fleurs, une souche et deux touffes d'herbe haute, chacune sur une seule tuile.
+# Les rochers ont été retirés.
+TREES = [tile(NATURE, 0, 0, 2, 2), tile(NATURE, 2, 0, 2, 2), tile(NATURE, 14, 0, 2, 2), tile(NATURE, 6, 8, 2, 2)]
+PLANTS = [tile(NATURE, 0, 11), tile(NATURE, 1, 11), tile(NATURE, 4, 8), tile(NATURE, 4, 10), tile(NATURE, 5, 10)]
+TREE_CHANCE = 0.5   # la chance qu'un croisement porte un arbre
+# La grille en tirets : une tuile par sens, deux tirets de 5 pixels, 2 de large
+GRID_COLOR = (62, 112, 48, 255)
+def _dashes(vertical):
+    img = Image.new("RGBA", (T, T))
+    for a in range(T):
+        if a % 8 < 5:
+            for b in (T // 2 - 1, T // 2):
+                img.putpixel((b, a) if vertical else (a, b), GRID_COLOR)
+    return img
+GRID_V, GRID_H = _dashes(True), _dashes(False)
 HERO = Image.open(os.path.join(P, "Actor", "Character", "Cavegirl", "SpriteSheet.png")).convert("RGBA")
 HERO_COL = {">": 3, "<": 2, "^": 1, "v": 0}  # colonnes de la planche : bas, haut, gauche, droite
 
@@ -162,9 +174,17 @@ def render(level_id, grid_text, min_cells_w=0, moving_parts=True, meta=None):
     def cell_px(gr, gc):   # coin haut-gauche d'une case de la grille, en pixels
         return ((gc + MARGIN) * CELL * T, (gr + MARGIN) * CELL * T)
 
+    # La grille en tirets, sur l'herbe seulement : ses lignes passent à mi-chemin
+    # entre deux intersections, un pas va d'un carreau au suivant
+    for y in range(H):
+        for x in range(W):
+            if not dirt[y][x]:
+                if x % (2 * CELL) == 1:
+                    img.alpha_composite(GRID_V, (x * T, y * T))
+                if y % (2 * CELL) == 1:
+                    img.alpha_composite(GRID_H, (x * T, y * T))
+
     # Décor dans les pâtés et dans la marge, sans toucher la terre
-    def free(x, y, w, h):
-        return all(0 <= y + j < H and 0 <= x + i < W and not dirt[y + j][x + i] for j in range(h) for i in range(w))
     # Les cases des obstacles sont réservées : pas de décor dessous
     taken = set()
     for (r, c) in obstacles:
@@ -174,14 +194,19 @@ def render(level_id, grid_text, min_cells_w=0, moving_parts=True, meta=None):
     for (r, c) in houses:
         x0, y0 = (2 * c + MARGIN) * CELL, (2 * r + MARGIN) * CELL - HOUSE_SHIFT
         taken |= {(x0 + i, y0 + j) for i in range(CELL) for j in range(HOUSE_SHIFT)}
-    for _ in range(W * H // 6):
-        d = rnd.choice(DECOR)
-        w, h = d.width // T, d.height // T
-        x, y = rnd.randrange(0, W - w + 1), rnd.randrange(0, H - h + 1)
-        spots = {(x + i, y + j) for i in range(w) for j in range(h)}
-        if free(x, y, w, h) and not spots & taken:
-            img.alpha_composite(d, (x * T, y * T))
-            taken |= spots
+    # Un arbre, ou pas, à chaque croisement : toujours une case d'herbe entière,
+    # où l'arbre est centré, donc décalé d'une demi-tuile
+    for y0 in range(0, H, 2 * CELL):
+        for x0 in range(0, W, 2 * CELL):
+            if rnd.random() < TREE_CHANCE:
+                img.alpha_composite(rnd.choice(TREES), (x0 * T + T // 2, y0 * T + T // 2))
+                taken |= {(x0 + i, y0 + j) for i in range(CELL) for j in range(CELL)}
+    for _ in range(W * H // 11):
+        plant = rnd.choice(PLANTS)
+        x, y = rnd.randrange(0, W), rnd.randrange(0, H)
+        if not dirt[y][x] and (x, y) not in taken:
+            img.alpha_composite(plant, (x * T, y * T))
+            taken.add((x, y))
 
     # Objets et Théa sur les intersections
     for r, row in enumerate(rows):

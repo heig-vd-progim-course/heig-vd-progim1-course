@@ -26,18 +26,12 @@ export interface StreetLayout {
 	readonly obstacles: ReadonlyMap<string, ObstacleKind>;
 }
 
-/** Les sprites de l'atlas et leur taille, en tuiles. */
-const DECOR: readonly { name: string; w: number; h: number }[] = [
-	{ name: "decor-0", w: 2, h: 2 },
-	{ name: "decor-1", w: 2, h: 2 },
-	{ name: "decor-2", w: 2, h: 2 },
-	{ name: "decor-3", w: 2, h: 2 },
-	{ name: "decor-4", w: 1, h: 1 },
-	{ name: "decor-5", w: 1, h: 1 },
-	{ name: "decor-6", w: 1, h: 1 },
-	{ name: "decor-7", w: 1, h: 1 },
-	{ name: "decor-8", w: 1, h: 1 },
-];
+/** Les arbres : deux tuiles sur deux, seulement aux croisements de la grille. */
+const TREES = [0, 1, 2, 3].map((i) => `decor-${String(i)}`);
+/** Fleurs, souche et touffes d'herbe : une tuile, n'importe où sur l'herbe. */
+const PLANTS = [4, 5, 6, 7, 8].map((i) => `decor-${String(i)}`);
+/** La chance qu'un croisement de la grille porte un arbre. */
+const TREE_CHANCE = 0.5;
 const GRASS_DETAILS = [0, 1, 2, 3].map((i) => `grass-detail-${String(i)}`);
 const HOUSES = ["house-0", "house-1", "house-2"];
 const OBSTACLES: readonly ObstacleKind[] = ["pond", "hole"];
@@ -221,6 +215,23 @@ export function layoutStreet(
 		}
 	}
 
+	// La grille en tirets, sur l'herbe seulement : ses lignes passent à
+	// mi-chemin entre deux intersections, un pas va d'un carreau au suivant
+	const onLine = (tile: number): boolean => tile % (2 * CELL) === 1;
+	for (let y = 0; y < H; y += 1) {
+		for (let x = 0; x < W; x += 1) {
+			if (at(y, x)) {
+				continue;
+			}
+			if (onLine(x)) {
+				put("grid-v", x, y);
+			}
+			if (onLine(y)) {
+				put("grid-h", x, y);
+			}
+		}
+	}
+
 	// Décor dans les pâtés et dans la marge, jamais sur la terre ni sous un obstacle
 	const taken = new Set<string>();
 	for (const position of obstacles.keys()) {
@@ -244,23 +255,28 @@ export function layoutStreet(
 			}
 		}
 	}
-	for (let n = 0; n < Math.floor((W * H) / 6); n += 1) {
-		const d = rnd.choice(DECOR);
-		const x = rnd.randrange(0, W - d.w + 1);
-		const y = rnd.randrange(0, H - d.h + 1);
-		const spots: string[] = [];
-		let free = true;
-		for (let j = 0; j < d.h; j += 1) {
-			for (let i = 0; i < d.w; i += 1) {
-				spots.push(key(x + i, y + j));
-				if (at(y + j, x + i)) {
-					free = false;
+	// Un arbre, ou pas, à chaque croisement : toujours une case d'herbe entière,
+	// où l'arbre est centré, donc décalé d'une demi-tuile
+	for (let y0 = 0; y0 < H; y0 += 2 * CELL) {
+		for (let x0 = 0; x0 < W; x0 += 2 * CELL) {
+			if (rnd.random() >= TREE_CHANCE) {
+				continue;
+			}
+			put(rnd.choice(TREES), x0 + 0.5, y0 + 0.5);
+			for (let i = 0; i < CELL; i += 1) {
+				for (let j = 0; j < CELL; j += 1) {
+					taken.add(key(x0 + i, y0 + j));
 				}
 			}
 		}
-		if (free && !spots.some((s) => taken.has(s))) {
-			put(d.name, x, y);
-			spots.forEach((s) => taken.add(s));
+	}
+	for (let n = 0; n < Math.floor((W * H) / 11); n += 1) {
+		const plant = rnd.choice(PLANTS);
+		const x = rnd.randrange(0, W);
+		const y = rnd.randrange(0, H);
+		if (!at(y, x) && !taken.has(key(x, y))) {
+			put(plant, x, y);
+			taken.add(key(x, y));
 		}
 	}
 
