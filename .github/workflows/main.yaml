@@ -61,11 +61,39 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+    # Le jeu Thealivery : regles de code, tests, niveaux du site, fichier construit
+  check:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: outils/thealivery
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Installer Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: outils/thealivery/package-lock.json
+
+      # Sans les scripts d'installation : celui de tplant demande Java, et seuls
+      # les diagrammes en ont besoin
+      - name: Installer les outils de Thealivery
+        run: npm ci --ignore-scripts
+
+      - name: Installer le navigateur des tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Controler Thealivery
+        run: npm run check
+
   deploy:
     # Ne deployer que sur les push (`main`, les tags et la branche d'essai),
     # pas sur les pull requests
     if: github.event_name == 'push'
-    needs: build
+    needs: [build, check]
     runs-on: ubuntu-24.04
     environment:
       name: GitHub Pages
