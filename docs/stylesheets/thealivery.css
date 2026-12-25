@@ -323,8 +323,25 @@ svg.tl-arrows {
 	border-image-source: url("../vendor/thealivery/ui/panel-active.png");
 }
 
+/* La carte fautive : une teinte et une croix, posées sur le cadre dessiné, qui
+   cacherait une ombre ou un fond */
 .tl-card.tl-failed {
-	box-shadow: inset 0 0 0 999px rgb(220 70 50 / 0.22);
+	position: relative;
+}
+
+.tl-card.tl-failed::after {
+	content: "✗";
+	content: "✗" / "";
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center end;
+	padding-right: 0.8rem;
+	background: rgb(220 70 50 / 0.22);
+	color: #b3341f;
+	font-size: 1.4rem;
+	font-weight: 700;
+	pointer-events: none;
 }
 
 /* L'en-tête d'une routine n'a pas de cadre à colorer : un contour */

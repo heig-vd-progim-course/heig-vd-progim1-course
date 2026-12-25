@@ -187,3 +187,18 @@ test("un niveau invalide est remplacé par ses erreurs", async ({
 	]);
 	await expect(page.locator(".tl-game")).toHaveCount(1);
 });
+
+test("la carte fautive se voit, elle n'a pas seulement une classe", async ({
+	page,
+	open,
+}) => {
+	await open([FIRST]);
+	const game = new Game(page);
+	await game.arrange(["c", "a", "b"]);
+	await game.run.focus();
+	const before = await game.card("c").screenshot();
+	await game.run.click();
+	await expect(game.card("c")).toHaveClass(/tl-failed/);
+	const after = await game.card("c").screenshot();
+	expect(after.equals(before)).toBe(false);
+});

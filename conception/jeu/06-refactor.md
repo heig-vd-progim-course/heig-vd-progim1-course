@@ -67,7 +67,7 @@ Diagrammes d'après : [modules](diagrammes/apres/modules.svg),
 | Plus long fichier de `src/`, hors exemple              | 595 lignes | 234 lignes |
 | Erreurs glissées dans le domaine et vues par les tests |       87 % |       96 % |
 | Tests sans navigateur                                  |        221 |        266 |
-| Tests d'interface                                      |          0 |         32 |
+| Tests d'interface                                      |          0 |         33 |
 
 ### Prévu et obtenu
 
@@ -125,6 +125,7 @@ encore :
 - Les réussites comptaient comme des échecs pour déclencher l'aide.
 - Un glisser interrompu par une exécution laissait une copie de la carte.
 - Réussir au bac à sable pouvait donner les étoiles d'un vrai niveau.
+- La carte fautive n'était pas visible : sa teinte était cachée sous le cadre.
 - `npm run check` ne vérifiait ni les niveaux du site, ni que le fichier
   construit était à jour, alors que l'architecture l'annonçait.
 
